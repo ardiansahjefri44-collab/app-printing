@@ -41,6 +41,11 @@
       padding: 0;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg-body);
@@ -158,18 +163,25 @@
        LAYOUT UTAMA (2 KOLOM DESKTOP, 1 KOLOM MOBILE/TABLET)
        ========================================================================== */
     .main-container {
+      width: 100%;
       max-width: 1440px;
       margin: 0 auto;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 24px;
+      grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+      gap: 20px;
       align-items: start;
+    }
+
+    .main-container > aside,
+    .main-container > section {
+      min-width: 0;
+      width: 100%;
     }
 
     @media (max-width: 1024px) {
       .main-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -426,8 +438,8 @@
        ========================================================================== */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
       margin-bottom: 20px;
     }
 
@@ -530,7 +542,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-align: left;
     }
 
@@ -540,10 +552,11 @@
     }
 
     th {
-      padding: 11px 12px;
+      padding: 9px 8px;
       font-weight: 700;
       color: #334155;
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.25;
       user-select: none;
     }
 
@@ -556,7 +569,7 @@
     }
 
     td {
-      padding: 9px 12px;
+      padding: 8px 8px;
       border-bottom: 1px solid var(--border-color);
       vertical-align: middle;
     }
@@ -572,83 +585,122 @@
     }
 
     tfoot td {
-      padding: 12px;
+      padding: 10px 8px;
       border-bottom: none;
     }
 
     .num {
       text-align: right;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     /* Thumbnail halaman */
     .page-cell {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .page-source-name {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      max-width: 105px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1280px) {
+      .cov-mini-bg {
+        display: none;
+      }
+      .page-source-name {
+        max-width: 75px;
+      }
     }
 
     .thumb-img {
       width: 34px;
-      height: 48px;
+      height: 46px;
       object-fit: cover;
-      border: 1px solid #cbd5e1;
       border-radius: 4px;
-      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
       cursor: zoom-in;
       flex-shrink: 0;
     }
 
-    /* Badges Kategori & Jenis */
+    /* Badges Jenis & Kategori */
     .badge {
       display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
     .badge-bw {
       background-color: #e2e8f0;
-      color: #1e293b;
+      color: #334155;
     }
 
     .badge-color {
-      background-color: #dbeafe;
-      color: #1d4ed8;
+      background-color: var(--purple-soft);
+      color: var(--purple);
     }
 
     .badge-cat-teks {
       background-color: var(--success-soft);
-      color: #166534;
+      color: var(--success);
     }
 
     .badge-cat-ringan {
       background-color: var(--primary-soft);
-      color: #1e40af;
+      color: var(--primary);
     }
 
     .badge-cat-sedang {
       background-color: var(--warning-soft);
-      color: #92400e;
+      color: var(--warning);
     }
 
     .badge-cat-penuh {
       background-color: var(--danger-soft);
-      color: #991b1b;
+      color: var(--danger);
     }
 
-    /* Bar mini coverage di tabel */
+    /* Pill mini CMYK per baris */
+    .cmyk-pills {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 3px;
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .cmyk-pill {
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .cmyk-c { background: #e0f2fe; color: #0369a1; }
+    .cmyk-m { background: #fce7f3; color: #be185d; }
+    .cmyk-y { background: #fef9c3; color: #a16207; }
+    .cmyk-k { background: #f1f5f9; color: #334155; }
+
+    /* Bar mini coverage di dalam sel */
     .cov-bar-wrap {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 6px;
     }
 
     .cov-mini-bg {
-      width: 56px;
+      width: 42px;
       height: 6px;
       background: #e2e8f0;
       border-radius: 999px;
@@ -661,26 +713,27 @@
     }
 
     /* ==========================================================================
-       PANEL CARA HITUNG (COLLAPSIBLE) & MODAL PREVIEW THUMBNAIL
+       PANEL CARA HITUNG (ACCORDION / DETAILS)
        ========================================================================== */
     details.formula-panel {
-      background-color: var(--bg-card);
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 16px 20px;
-      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
     }
 
     details.formula-panel summary {
+      padding: 15px 20px;
       font-weight: 700;
-      font-size: 0.95rem;
       cursor: pointer;
-      color: var(--primary);
       list-style: none;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
     }
 
     details.formula-panel summary::-webkit-details-marker {
@@ -688,49 +741,39 @@
     }
 
     .formula-content {
-      margin-top: 14px;
-      padding-top: 14px;
+      padding: 16px 20px;
       border-top: 1px solid var(--border-color);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: #334155;
     }
 
-    .formula-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px;
+    .formula-content ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .formula-box h4 {
-      font-size: 0.85rem;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .formula-box code {
-      display: block;
-      background: #e2e8f0;
-      padding: 5px 8px;
+    .formula-code {
+      background-color: #f1f5f9;
+      padding: 2px 6px;
       border-radius: 4px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      margin: 6px 0;
+      font-size: 0.8rem;
       color: #0f172a;
     }
 
-    /* Modal Preview Halaman */
+    /* ==========================================================================
+       MODAL PREVIEW THUMBNAIL
+       ========================================================================== */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      display: none;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 999;
       align-items: center;
       justify-content: center;
-      z-index: 999;
       padding: 20px;
     }
 
@@ -738,33 +781,36 @@
       display: flex;
     }
 
-    .modal-content {
+    .modal-card {
       background: #ffffff;
       border-radius: var(--radius-lg);
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
-      padding: 16px;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
       text-align: center;
     }
 
-    .modal-content img {
-      max-width: 100%;
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-img {
       max-height: 70vh;
+      max-width: 100%;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
-      margin: 10px 0;
+      border-radius: var(--radius-sm);
     }
 
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
+      padding: 36px 20px;
       color: var(--text-muted);
-    }
-
-    .empty-state-icon {
-      font-size: 2.5rem;
-      margin-bottom: 8px;
     }
 
     .hidden {
@@ -774,42 +820,46 @@
 </head>
 <body>
 
-  <!-- HEADER APLIKASI -->
+  <!-- ========================================================================
+       HEADER APLIKASI
+       ======================================================================== -->
   <header class="app-header">
     <div class="header-container">
       <div class="header-title">
-        <h1>🖨️ Kalkulator Coverage Tinta &amp; Biaya Cetak Buku</h1>
-        <p>Analisis kepadatan tinta per halaman (PDF / Gambar) &amp; estimasi HPP cetak buku A5/A4/B5</p>
+        <h1>🖨️ Kalkulator Coverage CMYK &amp; Biaya Cetak Buku</h1>
+        <p>Analisis kepadatan tinta C-M-Y-K per halaman PDF/Gambar &amp; estimasi HPP cetak (100% Client-Side)</p>
       </div>
       <div class="header-actions">
-        <button type="button" id="btnExample" class="btn btn-white" title="Isi otomatis 150 halaman simulasi buku A5">
+        <button type="button" id="btnExample" class="btn btn-white" title="Isi simulasi 150 halaman A5 otomatis">
           ✨ Contoh Perhitungan
         </button>
-        <button type="button" id="btnReset" class="btn btn-ghost-light" title="Kembalikan pengaturan default & hapus data">
+        <button type="button" id="btnReset" class="btn btn-ghost-light" title="Kembalikan semua pengaturan ke awal">
           ↺ Reset
         </button>
       </div>
     </div>
   </header>
 
-  <!-- CONTAINER UTAMA -->
+  <!-- ========================================================================
+       KONTEN UTAMA (KOLOM KIRI: INPUT & PARAMETER | KOLOM KANAN: HASIL)
+       ======================================================================== -->
   <main class="main-container">
 
-    <!-- ======================================================================
-         KOLOM KIRI: UPLOAD FILE & PARAMETER INPUT
-         ====================================================================== -->
+    <!-- KOLOM KIRI: UPLOAD & FORM PARAMETER -->
     <aside>
-      <!-- KARTU 1: UPLOAD DOKUMEN -->
+      <!-- Kartu Upload Dokumen -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">1. Upload Dokumen</h2>
-          <span style="font-size: 0.75rem; color: var(--text-muted);">100% Lokal di Browser</span>
+          <h2 class="card-title">1. Sumber Dokumen</h2>
+          <button type="button" id="btnReanalyze" class="btn btn-outline btn-sm" disabled title="Analisis ulang file yang sudah diunggah dengan kualitas baru">
+            🔄 Analisis Ulang
+          </button>
         </div>
 
         <div id="dropZone" class="drop-zone">
           <div class="drop-zone-icon">📄🖼️</div>
-          <div class="drop-zone-title">Klik atau seret file PDF / Gambar ke sini</div>
-          <div class="drop-zone-sub">Mendukung PDF multi-halaman atau banyak gambar (JPG, PNG, WebP) sekaligus</div>
+          <div class="drop-zone-title">Klik atau Seret File PDF / Gambar ke Sini</div>
+          <div class="drop-zone-sub">Mendukung PDF multi-halaman atau banyak gambar (JPG, PNG, WebP). Tidak ada data dikirim ke server.</div>
           <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" multiple class="hidden" />
         </div>
 
@@ -817,32 +867,26 @@
           <div class="form-group" style="margin-bottom: 0;">
             <label for="renderQuality">Kualitas Analisis</label>
             <select id="renderQuality" class="form-control">
-              <option value="fast">Cepat (Skala 1.2x, maks 700px)</option>
-              <option value="accurate" selected>Akurat (Skala 1.8x, maks 1000px)</option>
+              <option value="fast">Cepat (maks 650 px)</option>
+              <option value="accurate" selected>Akurat (maks 1000 px)</option>
             </select>
           </div>
           <div class="form-group" style="margin-bottom: 0;">
-            <label for="bookCopies">Jumlah Oplah (Buku)</label>
+            <label for="bookCopies">Oplah Cetak (Buku)</label>
             <input type="number" id="bookCopies" class="form-control" min="1" step="1" value="1" />
           </div>
         </div>
 
         <label class="checkbox-inline">
           <input type="checkbox" id="cropMargin" />
-          <span>Abaikan margin tepi 1% (hindari noise pinggir scan)</span>
+          <span>Abaikan tepi/margin 1% (crop pinggir)</span>
         </label>
-
-        <div style="margin-top: 12px; display: flex; gap: 8px;">
-          <button type="button" id="btnReanalyze" class="btn btn-outline btn-sm" style="width: 100%;" disabled>
-            🔄 Analisis Ulang File Terakhir
-          </button>
-        </div>
       </div>
 
-      <!-- KARTU 2: PARAMETER KERTAS, TINTA, KATEGORI & OVERHEAD -->
+      <!-- Kartu Parameter Kertas, Tinta, Ambang & Overhead -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">2. Parameter Biaya &amp; Kertas</h2>
+          <h2 class="card-title">2. Parameter Biaya &amp; Kategori</h2>
         </div>
 
         <!-- A. UKURAN & KERTAS -->
@@ -867,91 +911,117 @@
             </div>
           </div>
 
-          <!-- Input ukuran custom jika dipilih -->
           <div id="customSizeRow" class="form-grid-2 hidden">
             <div class="form-group">
               <label for="customWidth">Lebar (mm)</label>
-              <input type="number" id="customWidth" class="form-control" min="50" max="1000" value="148" />
+              <input type="number" id="customWidth" class="form-control" min="10" max="2000" value="148" />
             </div>
             <div class="form-group">
               <label for="customHeight">Tinggi (mm)</label>
-              <input type="number" id="customHeight" class="form-control" min="50" max="1000" value="210" />
+              <input type="number" id="customHeight" class="form-control" min="10" max="2000" value="210" />
             </div>
           </div>
 
           <div class="form-grid-2">
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="paperPriceA4">Harga Kertas / Lembar A4 (Rp)</label>
+            <div class="form-group">
+              <label for="paperPriceA4">Harga Kertas / Lbr A4 (Rp)</label>
               <input type="number" id="paperPriceA4" class="form-control" min="0" step="1" value="110" />
             </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="paperWaste">Waste / Rusak Kertas (%)</label>
+            <div class="form-group">
+              <label for="paperWaste">Waste Kertas (%)</label>
               <input type="number" id="paperWaste" class="form-control" min="0" max="100" step="0.5" value="5" />
             </div>
           </div>
-          <div id="paperInfoText" class="help-text">
-            1 lembar A4 = 4 hal A5 (Duplex). Harga net/hal: Rp 28,88 (termasuk waste 5%).
+          <div class="help-text" id="paperInfoText">
+            1 lembar A4 = 4 hal A5 (Duplex). Biaya kertas/hal: Rp 28,88 (inc. waste 5%).
           </div>
         </div>
 
-        <!-- B. TINTA -->
+        <!-- B. TINTA (PER KANAL CMYK) -->
         <div class="section-group">
-          <span class="section-label">B. Tarif Tinta (Coverage 100% di A5)</span>
-
+          <span class="section-label" id="inkSectionLabel">B. Tarif Tinta CMYK (Coverage 100% per Warna di A5)</span>
           <div class="radio-group">
             <label class="radio-option">
               <input type="radio" name="inkMode" value="direct" checked />
               <div>
-                <div style="font-weight: 600; font-size: 0.82rem;">Mode 1: Biaya Langsung per Halaman Full (Rp)</div>
-                <div style="font-size: 0.74rem; color: var(--text-muted);">Biaya tinta = (Coverage% / 100) × Tarif Full</div>
+                <strong>Mode 1: Biaya Langsung (Rp / Hal 100%)</strong>
+                <div class="help-text">Biaya = (Cov% / 100) × Tarif Warna</div>
               </div>
             </label>
             <label class="radio-option">
               <input type="radio" name="inkMode" value="ml" />
               <div>
-                <div style="font-weight: 600; font-size: 0.82rem;">Mode 2: Berdasarkan Konsumsi Tinta (ml)</div>
-                <div style="font-size: 0.74rem; color: var(--text-muted);">Biaya tinta = (Coverage% / 100) × ml Full × Harga/ml</div>
+                <strong>Mode 2: Konsumsi ml &amp; Harga per ml</strong>
+                <div class="help-text">Biaya = (Cov% / 100) × ml_full × Harga/ml</div>
               </div>
             </label>
           </div>
 
-          <!-- Input Mode 1 (Direct Rp) -->
+          <!-- Input Mode 1: Biaya langsung per warna C, M, Y, K -->
           <div id="inkDirectInputs" class="form-grid-2">
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="inkCostBW">Full 100% Hitam Putih (Rp)</label>
-              <input type="number" id="inkCostBW" class="form-control" min="0" step="1" value="260" />
+            <div class="form-group">
+              <label for="inkCostC" style="color:#0284c7;">🔵 Cyan (C) Full (Rp)</label>
+              <input type="number" id="inkCostC" class="form-control" min="0" step="1" value="180" />
             </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="inkCostColor">Full 100% Warna (Rp)</label>
-              <input type="number" id="inkCostColor" class="form-control" min="0" step="1" value="520" />
+            <div class="form-group">
+              <label for="inkCostM" style="color:#db2777;">🟣 Magenta (M) Full (Rp)</label>
+              <input type="number" id="inkCostM" class="form-control" min="0" step="1" value="180" />
+            </div>
+            <div class="form-group">
+              <label for="inkCostY" style="color:#ca8a04;">🟡 Yellow (Y) Full (Rp)</label>
+              <input type="number" id="inkCostY" class="form-control" min="0" step="1" value="180" />
+            </div>
+            <div class="form-group">
+              <label for="inkCostK" style="color:#0f172a;">⚫ Black (K) Full (Rp)</label>
+              <input type="number" id="inkCostK" class="form-control" min="0" step="1" value="260" />
             </div>
           </div>
 
-          <!-- Input Mode 2 (ml) -->
+          <!-- Input Mode 2: ml & harga per ml untuk masing-masing C, M, Y, K -->
           <div id="inkMlInputs" class="hidden">
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="inkMlBW">Konsumsi Full HP (ml)</label>
-                <input type="number" id="inkMlBW" class="form-control" min="0" step="0.01" value="0.30" />
+                <label for="inkMlC" style="color:#0284c7;">🔵 Cyan Full (ml)</label>
+                <input type="number" id="inkMlC" class="form-control" min="0" step="0.01" value="0.25" />
               </div>
               <div class="form-group">
-                <label for="inkPricePerMlBW">Harga Tinta HP / ml (Rp)</label>
-                <input type="number" id="inkPricePerMlBW" class="form-control" min="0" step="10" value="867" />
+                <label for="inkPricePerMlC">Harga Cyan / ml (Rp)</label>
+                <input type="number" id="inkPricePerMlC" class="form-control" min="0" step="1" value="720" />
               </div>
             </div>
             <div class="form-grid-2">
-              <div class="form-group" style="margin-bottom: 0;">
-                <label for="inkMlColor">Konsumsi Full Warna (ml)</label>
-                <input type="number" id="inkMlColor" class="form-control" min="0" step="0.01" value="0.45" />
+              <div class="form-group">
+                <label for="inkMlM" style="color:#db2777;">🟣 Magenta Full (ml)</label>
+                <input type="number" id="inkMlM" class="form-control" min="0" step="0.01" value="0.25" />
               </div>
-              <div class="form-group" style="margin-bottom: 0;">
-                <label for="inkPricePerMlColor">Harga Tinta Warna / ml (Rp)</label>
-                <input type="number" id="inkPricePerMlColor" class="form-control" min="0" step="10" value="1156" />
+              <div class="form-group">
+                <label for="inkPricePerMlM">Harga Magenta / ml (Rp)</label>
+                <input type="number" id="inkPricePerMlM" class="form-control" min="0" step="1" value="720" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="inkMlY" style="color:#ca8a04;">🟡 Yellow Full (ml)</label>
+                <input type="number" id="inkMlY" class="form-control" min="0" step="0.01" value="0.25" />
+              </div>
+              <div class="form-group">
+                <label for="inkPricePerMlY">Harga Yellow / ml (Rp)</label>
+                <input type="number" id="inkPricePerMlY" class="form-control" min="0" step="1" value="720" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="inkMlK" style="color:#0f172a;">⚫ Black Full (ml)</label>
+                <input type="number" id="inkMlK" class="form-control" min="0" step="0.01" value="0.30" />
+              </div>
+              <div class="form-group">
+                <label for="inkPricePerMlK">Harga Black / ml (Rp)</label>
+                <input type="number" id="inkPricePerMlK" class="form-control" min="0" step="1" value="867" />
               </div>
             </div>
           </div>
-          <div id="scaleAreaInfo" class="help-text">
-            Skala luas terhadap A5: 1.00x (jika halaman A4, otomatis dikali 2.00x).
+          <div class="help-text" id="scaleAreaInfo">
+            Acuan tarif tinta mengikuti ukuran A: 1 halaman penuh A5.
           </div>
         </div>
 
@@ -959,21 +1029,21 @@
         <div class="section-group">
           <span class="section-label">C. Ambang Kategori Coverage (%)</span>
           <div class="form-grid-3">
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="threshText">Teks Maks (%)</label>
-              <input type="number" id="threshText" class="form-control" min="1" max="98" step="1" value="15" />
+            <div class="form-group">
+              <label for="threshText">Ringan (≤ %)</label>
+              <input type="number" id="threshText" class="form-control" min="1" max="98" value="15" />
             </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="threshLight">Ringan Maks (%)</label>
-              <input type="number" id="threshLight" class="form-control" min="2" max="99" step="1" value="40" />
+            <div class="form-group">
+              <label for="threshLight">Sedang (≤ %)</label>
+              <input type="number" id="threshLight" class="form-control" min="2" max="99" value="40" />
             </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="threshMedium">Sedang Maks (%)</label>
-              <input type="number" id="threshMedium" class="form-control" min="3" max="99" step="1" value="70" />
+            <div class="form-group">
+              <label for="threshMedium">Tinggi (≤ %)</label>
+              <input type="number" id="threshMedium" class="form-control" min="3" max="99" value="70" />
             </div>
           </div>
           <div class="help-text">
-            Di atas Sedang Maks otomatis dikategorikan sebagai <strong>Blok Warna Penuh</strong>.
+            Di atas batas "Tinggi" otomatis masuk kategori <strong>Sangat tinggi</strong>.
           </div>
         </div>
 
@@ -981,28 +1051,142 @@
         <div class="section-group">
           <span class="section-label">D. Overhead Operasional (Opsional)</span>
           <div class="form-group" style="margin-bottom: 0;">
-            <label for="overheadPerPage">Biaya Overhead per Halaman (Rp)</label>
+            <label for="overheadPerPage">Overhead per Halaman (Rp)</label>
             <input type="number" id="overheadPerPage" class="form-control" min="0" step="1" value="0" />
-            <div class="help-text">Listrik, penyusutan mesin, tenaga kerja (ditampilkan terpisah dari tinta).</div>
+            <div class="help-text">Listrik, tenaga kerja, &amp; maintenance. Ditampilkan terpisah dari biaya tinta.</div>
+          </div>
+        </div>
+
+        <!-- E. COVER & JILID BUKU (OPSIONAL) -->
+        <div class="section-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="section-label" style="margin-bottom:0;">E. Cover &amp; Jilid Buku</span>
+            <label class="checkbox-inline" style="margin-top:0;">
+              <input type="checkbox" id="enableCover" checked />
+              <span>Hitung Cover</span>
+            </label>
+          </div>
+
+          <div id="coverInputsWrapper">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="coverPaperCost">Kertas Cover / Buku (Rp)</label>
+                <input type="number" id="coverPaperCost" class="form-control" min="0" step="1" value="800" />
+              </div>
+              <div class="form-group">
+                <label for="coverLaminationCost">Laminasi / Buku (Rp)</label>
+                <input type="number" id="coverLaminationCost" class="form-control" min="0" step="1" value="500" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="coverBindingCost">Ongkos Jilid / Buku (Rp)</label>
+                <input type="number" id="coverBindingCost" class="form-control" min="0" step="1" value="1000" />
+              </div>
+              <div class="form-group">
+                <label for="coverOtherCost">Finishing Lain / Buku (Rp)</label>
+                <input type="number" id="coverOtherCost" class="form-control" min="0" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:4px;">
+              <label style="margin-bottom:6px;">Konsumsi Tinta Cover (per Buku)</label>
+              <div class="radio-group" style="margin-bottom:8px;">
+                <label class="radio-option" style="padding:6px 8px;">
+                  <input type="radio" name="coverInkMode" value="cmyk" checked />
+                  <div>
+                    <strong style="font-size:0.8rem;">Hitung dari File / Coverage CMYK Cover (%)</strong>
+                    <div class="help-text">Unggah file/gambar cover atau isi % CMYK × skala luas cover</div>
+                  </div>
+                </label>
+                <label class="radio-option" style="padding:6px 8px;">
+                  <input type="radio" name="coverInkMode" value="flat" />
+                  <div>
+                    <strong style="font-size:0.8rem;">Input Biaya Tinta Cover Langsung (Rp)</strong>
+                    <div class="help-text">Masukkan total biaya tinta cover per buku secara manual</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Input CMYK Cover (File Upload Cover + Persentase Manual) -->
+            <div id="coverInkCmykInputs">
+              <div id="coverDropZone" class="drop-zone" style="padding:12px 10px; margin-bottom:10px; border-radius:8px;">
+                <div style="font-size:1.25rem; margin-bottom:2px;">📘🖼️</div>
+                <div class="drop-zone-title" style="font-size:0.82rem;">Klik / Seret File PDF atau Gambar Cover</div>
+                <div class="drop-zone-sub" style="font-size:0.72rem;">Otomatis hitung % CMYK &amp; deteksi halaman cover (1 sisi / bolak-balik)</div>
+                <input type="file" id="coverFileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" multiple class="hidden" />
+              </div>
+
+              <div id="coverFilePreviewBox" class="hidden" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:6px; padding:6px 8px; margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  <img id="coverThumbImg" src="" alt="Preview Cover" class="thumb-img" style="width:30px; height:40px;" title="Klik untuk perbesar preview cover" />
+                  <div style="min-width:0;">
+                    <div id="coverFileName" style="font-size:0.76rem; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">cover.pdf</div>
+                    <div id="coverFileMeta" style="font-size:0.7rem; color:var(--text-muted);">1 halaman terdeteksi</div>
+                  </div>
+                </div>
+                <button type="button" id="btnClearCoverFile" class="btn btn-sm btn-outline" style="padding:3px 7px; font-size:0.72rem;" title="Hapus file cover">✕</button>
+              </div>
+
+              <div class="form-group">
+                <label for="coverAreaMultiplier">Skala Luas Cetak Cover terhadap Ukuran A</label>
+                <select id="coverAreaMultiplier" class="form-control">
+                  <option value="1">1× Halaman (1 Sisi Depan saja)</option>
+                  <option value="2" selected>2× Halaman (Depan + Belakang / Spread)</option>
+                  <option value="2.1">2,1× Halaman (Depan + Belakang + Punggung)</option>
+                  <option value="4">4× Halaman (Bolak-balik Luar Dalam)</option>
+                </select>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="coverCovC" style="color:#0284c7;">🔵 Cyan Cover (%)</label>
+                  <input type="number" id="coverCovC" class="form-control" min="0" max="100" step="0.1" value="40" />
+                </div>
+                <div class="form-group">
+                  <label for="coverCovM" style="color:#db2777;">🟣 Magenta Cover (%)</label>
+                  <input type="number" id="coverCovM" class="form-control" min="0" max="100" step="0.1" value="35" />
+                </div>
+                <div class="form-group">
+                  <label for="coverCovY" style="color:#ca8a04;">🟡 Yellow Cover (%)</label>
+                  <input type="number" id="coverCovY" class="form-control" min="0" max="100" step="0.1" value="30" />
+                </div>
+                <div class="form-group">
+                  <label for="coverCovK" style="color:#0f172a;">⚫ Black Cover (%)</label>
+                  <input type="number" id="coverCovK" class="form-control" min="0" max="100" step="0.1" value="25" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Input Tinta Cover Flat Rp -->
+            <div id="coverInkFlatInputs" class="hidden">
+              <div class="form-group">
+                <label for="coverInkFlatCost">Biaya Tinta Cover / Buku (Rp)</label>
+                <input type="number" id="coverInkFlatCost" class="form-control" min="0" step="1" value="600" />
+              </div>
+            </div>
+
+            <div class="help-text" id="coverSummaryHelper" style="background:var(--primary-soft); color:#1e3a8a; padding:8px 10px; border-radius:6px; font-weight:600;">
+              Biaya Cover &amp; Jilid / Buku: Rp 0 (Tinta: Rp 0)
+            </div>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- ======================================================================
-         KOLOM KANAN: RINGKASAN, GRAFIK, TABEL RINCIAN & CARA HITUNG
-         ====================================================================== -->
+    <!-- KOLOM KANAN: RINGKASAN, GRAFIK, TABEL RINCIAN & CARA HITUNG -->
     <section>
-      <!-- KOTAK PESAN ERROR / INFO -->
+      <!-- Kotak Pesan Error / Info -->
       <div id="alertBox" class="alert-box" role="alert">
-        <span id="alertMessage"></span>
-        <button type="button" id="btnCloseAlert" style="background:none;border:none;font-weight:700;cursor:pointer;color:inherit;">✕</button>
+        <div id="alertMessage"></div>
+        <button type="button" id="btnCloseAlert" class="btn btn-sm btn-outline">Tutup</button>
       </div>
 
-      <!-- PROGRESS BAR SAAT ANALISIS -->
+      <!-- Progress Bar Pemrosesan Halaman -->
       <div id="progressWrapper" class="progress-wrapper">
         <div class="progress-header">
-          <span id="progressText">Mempersiapkan dokumen...</span>
+          <span id="progressText">Memproses halaman 0 dari 0...</span>
           <span id="progressPercent">0%</span>
         </div>
         <div class="progress-bar-bg">
@@ -1010,76 +1194,81 @@
         </div>
       </div>
 
-      <!-- RINGKASAN KPI -->
-      <div class="summary-grid" id="summaryGrid">
+      <!-- 1. RINGKASAN KPI -->
+      <div class="summary-grid">
         <div class="kpi-card">
           <div class="kpi-label">Total Halaman</div>
           <div class="kpi-value" id="sumTotalPages">0 hal</div>
           <div class="kpi-sub" id="sumPageSplit">0 HP • 0 Warna</div>
         </div>
-
         <div class="kpi-card">
           <div class="kpi-label">Rata-rata Coverage</div>
           <div class="kpi-value" id="sumAvgCoverage">0,00%</div>
           <div class="kpi-sub" id="sumEHP">Total EHP: 0,00 hal penuh</div>
         </div>
-
         <div class="kpi-card">
-          <div class="kpi-label">Total Biaya Tinta</div>
+          <div class="kpi-label">Total Biaya Tinta (CMYK)</div>
           <div class="kpi-value" id="sumTotalInk">Rp 0</div>
-          <div class="kpi-sub" id="sumAvgInk">Rata-rata Rp 0 / hal</div>
+          <div class="kpi-sub" id="sumAvgInk">C: Rp 0 | M: Rp 0 | Y: Rp 0 | K: Rp 0</div>
         </div>
-
         <div class="kpi-card">
           <div class="kpi-label">Total Biaya Kertas</div>
           <div class="kpi-value" id="sumTotalPaper">Rp 0</div>
-          <div class="kpi-sub" id="sumSheetsNeeded">0 lembar A4 (inc. waste)</div>
+          <div class="kpi-sub" id="sumSheetsNeeded">0 lbr A4 (inc. waste)</div>
         </div>
-
-        <div class="kpi-card" id="kpiOverheadCard">
+        <div class="kpi-card">
           <div class="kpi-label">Total Overhead</div>
           <div class="kpi-value" id="sumTotalOverhead">Rp 0</div>
           <div class="kpi-sub" id="sumOverheadRate">Rp 0 / halaman</div>
         </div>
-
+        <div class="kpi-card">
+          <div class="kpi-label">Biaya Cover &amp; Jilid</div>
+          <div class="kpi-value" id="sumTotalCover">Rp 0</div>
+          <div class="kpi-sub" id="sumCoverBreakdown">Kertas, Laminasi, Jilid &amp; Tinta</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Isian (1 Buku)</div>
+          <div class="kpi-value" id="sumContentTotal">Rp 0</div>
+          <div class="kpi-sub" id="sumContentOrder">Oplah 1 buku: Rp 0</div>
+        </div>
         <div class="kpi-card highlight">
-          <div class="kpi-label">Grand Total (1 Buku)</div>
+          <div class="kpi-label">Grand Total (Isi + Cover)</div>
           <div class="kpi-value" id="sumGrandTotal">Rp 0</div>
           <div class="kpi-sub" id="sumOrderTotal">Oplah 1 buku: Rp 0</div>
         </div>
       </div>
 
-      <!-- PANEL GRAFIK COVERAGE PER HALAMAN -->
-      <div class="card" id="chartCard">
+      <!-- 2. GRAFIK BATANG COVERAGE PER HALAMAN -->
+      <div class="card">
         <div class="card-header">
-          <h2 class="card-title">📊 Grafik Coverage Tinta per Halaman</h2>
-          <span id="chartSubtitle" style="font-size: 0.78rem; color: var(--text-muted);">Belum ada data</span>
+          <h2 class="card-title">📊 Grafik Coverage Tinta per Halaman (%)</h2>
+          <span class="help-text" id="chartSubtitle">Belum ada data</span>
         </div>
         <div class="chart-container">
           <canvas id="coverageChart"></canvas>
         </div>
         <div class="chart-legend" id="chartLegend">
-          <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Teks (0–15%)</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Warna Ringan (&gt;15–40%)</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span>Warna Sedang (&gt;40–70%)</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Blok Warna Penuh (&gt;70%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Ringan (0–15%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Sedang (&gt;15–40%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span>Tinggi (&gt;40–70%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Sangat Tinggi (&gt;70%)</span>
         </div>
       </div>
 
-      <!-- TABEL RINCIAN PER HALAMAN -->
+      <!-- 3. TABEL RINCIAN PER HALAMAN -->
       <div class="card">
         <div class="table-toolbar">
           <div>
-            <h2 class="card-title">📋 Rincian Biaya &amp; Coverage per Halaman</h2>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">Klik thumbnail untuk memperbesar halaman. Klik judul kolom untuk mengurutkan.</div>
+            <h2 class="card-title">📋 Rincian Coverage CMYK &amp; Biaya per Halaman</h2>
+            <div class="help-text">Klik judul kolom untuk mengurutkan (sort) atau klik thumbnail untuk memperbesar halaman.</div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <select id="filterCategory" class="form-control" style="width: auto; padding: 6px 10px; font-size: 0.8rem;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="filterCategory" class="form-control" style="width:auto; padding:6px 10px; font-size:0.8rem;">
               <option value="ALL">Semua Kategori</option>
-              <option value="Teks">Teks</option>
-              <option value="Warna ringan">Warna ringan</option>
-              <option value="Warna sedang">Warna sedang</option>
-              <option value="Blok warna penuh">Blok warna penuh</option>
+              <option value="Ringan">Ringan</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Tinggi">Tinggi</option>
+              <option value="Sangat tinggi">Sangat tinggi</option>
             </select>
             <button type="button" id="btnExportCSV" class="btn btn-outline btn-sm" disabled>
               ⬇️ Export CSV
@@ -1091,11 +1280,8 @@
         </div>
 
         <div id="emptyTableState" class="empty-state">
-          <div class="empty-state-icon">📂</div>
-          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Belum ada dokumen yang dianalisis</div>
-          <div style="font-size: 0.85rem; max-width: 440px; margin: 0 auto 14px;">
-            Unggah file PDF / gambar di panel kiri, atau klik tombol <strong>"Contoh Perhitungan"</strong> di kanan atas untuk simulasi instan.
-          </div>
+          <p style="font-size:1rem; font-weight:600; color:#475569;">Belum ada dokumen yang dianalisis</p>
+          <p style="margin-top:4px;">Unggah file PDF atau gambar di sebelah kiri, atau klik tombol <strong>"✨ Contoh Perhitungan"</strong> di atas untuk melihat simulasi.</p>
         </div>
 
         <div id="tableWrapper" class="table-responsive hidden">
@@ -1104,11 +1290,12 @@
               <tr>
                 <th class="sortable" data-sort="pageNum">No <span id="sort-pageNum">▲</span></th>
                 <th class="sortable" data-sort="isColor">Jenis <span id="sort-isColor"></span></th>
-                <th class="num sortable" data-sort="coverage">Coverage (%) <span id="sort-coverage"></span></th>
+                <th class="sortable num" data-sort="coverage">Cov (%) <span id="sort-coverage"></span></th>
+                <th>Rincian CMYK (%)</th>
                 <th class="sortable" data-sort="category">Kategori <span id="sort-category"></span></th>
-                <th class="num sortable" data-sort="inkCost">Biaya Tinta (Rp) <span id="sort-inkCost"></span></th>
-                <th class="num sortable" data-sort="paperCost">Biaya Kertas (Rp) <span id="sort-paperCost"></span></th>
-                <th class="num sortable" data-sort="subtotal">Subtotal (Rp) <span id="sort-subtotal"></span></th>
+                <th class="sortable num" data-sort="inkCost">Tinta (Rp) <span id="sort-inkCost"></span></th>
+                <th class="sortable num" data-sort="paperCost">Kertas (Rp) <span id="sort-paperCost"></span></th>
+                <th class="sortable num" data-sort="subtotal">Subtotal (Rp) <span id="sort-subtotal"></span></th>
               </tr>
             </thead>
             <tbody id="pagesTableBody"></tbody>
@@ -1117,103 +1304,135 @@
         </div>
       </div>
 
-      <!-- PANEL PENJELASAN CARA HITUNG -->
+      <!-- 4. PANEL CARA HITUNG -->
       <details class="formula-panel" open>
         <summary>
-          <span>ℹ️ Cara Hitung &amp; Rumus Analisis Coverage Tinta</span>
-          <span style="font-size: 0.8rem; color: var(--text-muted);">Klik untuk buka/tutup</span>
+          <span>ℹ️ Cara Hitung Coverage CMYK &amp; Biaya Cetak</span>
+          <span style="font-size:0.8rem; color:var(--primary);">Klik untuk buka/tutup</span>
         </summary>
         <div class="formula-content">
-          <div class="formula-box">
-            <h4>1. Kepadatan Tinta per Piksel (Luminance)</h4>
-            <p>Setiap piksel dikonversi menjadi derajat keabuan (grayscale) menggunakan standar persepsi mata manusia:</p>
-            <code>Gray = 0.299×R + 0.587×G + 0.114×B</code>
-            <code>Ink Load = (255 - Gray) / 255</code>
-            <p>Putih murni bernilai <strong>0</strong> (tanpa tinta), hitam pekat bernilai <strong>1</strong> (100% tinta). Coverage halaman adalah rata-rata Ink Load seluruh piksel × 100%.</p>
-          </div>
-
-          <div class="formula-box">
-            <h4>2. Deteksi Halaman Berwarna vs Hitam Putih</h4>
-            <p>Aplikasi menghitung selisih kanal warna tertinggi dan terendah pada tiap piksel:</p>
-            <code>Saturasi = max(R, G, B) - min(R, G, B)</code>
-            <p>Jika lebih dari <strong>0,5%</strong> piksel memiliki saturasi &gt; 30, halaman otomatis ditandai <strong>Berwarna</strong> dan dihitung dengan tarif tinta warna.</p>
-          </div>
-
-          <div class="formula-box">
-            <h4>3. Ekuivalen Halaman Penuh (EHP) &amp; Biaya</h4>
-            <p>EHP menunjukkan setara berapa halaman blok 100% yang tercetak:</p>
-            <code>EHP = Total Coverage Seluruh Halaman / 100</code>
-            <code>Biaya Tinta = (Coverage / 100) × Tarif Full × Skala Luas</code>
-            <p>Biaya kertas dihitung dari jumlah halaman per lembar A4 (Duplex A5 = 4 hal/lembar, Simplex A5 = 2 hal/lembar) ditambah persentase waste.</p>
-          </div>
+          <ol>
+            <li>
+              <strong>Konversi Piksel RGB ke Tinta CMYK:</strong> Setiap piksel pada halaman dianalisis kebutuhan masing-masing warna tintanya menggunakan model konversi subtraktif standar (<span class="formula-code">R' = R/255, G' = G/255, B' = B/255</span>):
+              <br />• Hitam / Key: <span class="formula-code">K = 1 - max(R', G', B')</span>
+              <br />• Cyan: <span class="formula-code">C = (1 - R' - K) / (1 - K)</span>
+              <br />• Magenta: <span class="formula-code">M = (1 - G' - K) / (1 - K)</span>
+              <br />• Yellow: <span class="formula-code">Y = (1 - B' - K) / (1 - K)</span>
+              <br />Piksel putih bersih menghasilkan <span class="formula-code">C=0, M=0, Y=0, K=0</span>, sedangkan hitam murni menghasilkan <span class="formula-code">K=1</span>.
+            </li>
+            <li>
+              <strong>Deteksi Halaman Hitam Putih vs Berwarna:</strong> Dihitung persentase piksel dengan saturasi <span class="formula-code">max(R,G,B) - min(R,G,B) &gt; 30</span>. Jika <span class="formula-code">&gt; 0,5%</span> piksel bersaturasi warna, halaman ditandai <strong>Berwarna</strong> (memakai semua kanal C, M, Y, K). Jika tidak, ditandai <strong>Hitam Putih</strong> (kanal C, M, Y dinolkan dan hanya tinta K/Black yang dihitung, kecuali jika input merupakan abu-abu RGB).
+            </li>
+            <li>
+              <strong>Coverage Halaman (%) &amp; EHP:</strong> Coverage per warna adalah rata-rata ink load kanal tersebut × 100%. <em>Coverage Total Halaman (%)</em> merupakan kepadatan tinta efektif halaman (berbasis luminance &amp; total ink load CMYK), sedangkan <strong>Ekuivalen Halaman Penuh (EHP)</strong> = <span class="formula-code">Total Coverage Seluruh Halaman / 100</span>.
+            </li>
+            <li>
+              <strong>Biaya Tinta CMYK per Halaman:</strong> Masing-masing warna dihitung terpisah lalu dijumlahkan:
+              <br /><span class="formula-code">Biaya Tinta = [(Cov_C% × Tarif_C) + (Cov_M% × Tarif_M) + (Cov_Y% × Tarif_Y) + (Cov_K% × Tarif_K)] / 100</span>
+              <br />dengan <span class="formula-code">Tarif_Warna</span> langsung mengacu pada ukuran halaman yang dipilih pada Bagian A.
+            </li>
+            <li>
+              <strong>Biaya Kertas per Halaman:</strong> Menghitung berapa halaman yang muat dalam 1 lembar induk A4 (untuk A5: 4 hal/lembar pada <em>Duplex</em>, 2 hal/lembar pada <em>Simplex</em>), lalu ditambah cadangan <em>waste</em>:
+              <br /><span class="formula-code">Biaya Kertas = (Harga_A4 / Hal_per_A4) × (1 + Waste% / 100)</span>.
+            </li>
+          </ol>
         </div>
       </details>
     </section>
   </main>
 
   <!-- MODAL PREVIEW THUMBNAIL HALAMAN -->
-  <div id="previewModal" class="modal-backdrop">
-    <div class="modal-content">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
         <strong id="modalTitle">Preview Halaman</strong>
-        <button type="button" id="btnCloseModal" class="btn btn-outline btn-sm">Tutup ✕</button>
+        <button type="button" id="btnCloseModal" class="btn btn-sm btn-outline">✕ Tutup</button>
       </div>
-      <img id="modalImage" src="" alt="Preview Halaman" />
-      <div id="modalMeta" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+      <img id="modalImage" class="modal-img" src="" alt="Preview Halaman" />
+      <div id="modalMeta" class="help-text" style="margin-top:10px; font-size:0.82rem;"></div>
     </div>
   </div>
 
+  <!-- ========================================================================
+       LOGIKA JAVASCRIPT (CLIENT-SIDE PDF.JS & KALKULASI COVERAGE/BIAYA)
+       ======================================================================== -->
   <script>
     /**
      * ============================================================================
-     * KONFIGURASI DEFAULT (Ubah angka di bawah ini jika harga tinta/kertas berubah)
+     * OBJEK KONFIGURASI DEFAULT (UBAH NILAI DI SINI JIKA HARGA TINTA/KERTAS BERUBAH)
      * ============================================================================
      */
     const CONFIG = {
-      // Ukuran standar kertas dalam milimeter (mm)
+      // Konfigurasi PDF.js Worker CDN
+      PDF_WORKER_URL: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+
+      // Resolusi render maksimum (lebar piksel) untuk kecepatan & akurasi
+      RENDER_MAX_WIDTH_FAST: 650,
+      RENDER_MAX_WIDTH_ACCURATE: 1000,
+      THUMB_MAX_WIDTH: 140,
+
+      // Dimensi standar kertas dalam milimeter (lebar x tinggi)
       PAGE_SIZES_MM: {
-        A5: { width: 148, height: 210, label: 'A5' },
-        A4: { width: 210, height: 297, label: 'A4' },
-        B5: { width: 176, height: 250, label: 'B5' }
+        A5: { width: 148, height: 210 },
+        A4: { width: 210, height: 297 },
+        B5: { width: 176, height: 250 }
       },
-      // Default input kertas & cetak
+
+      // Nilai default Parameter A (Kertas)
       DEFAULT_PAGE_SIZE: 'A5',
-      DEFAULT_PRINT_MODE: 'duplex',     // 'duplex' atau 'simplex'
+      DEFAULT_PRINT_MODE: 'duplex',
       DEFAULT_PAPER_PRICE_A4: 110,      // Rp per lembar kertas A4
-      DEFAULT_PAPER_WASTE_PCT: 5,       // Persentase kertas terbuang/rusak (%)
+      DEFAULT_PAPER_WASTE_PCT: 5,       // % waste kertas
 
-      // Default input tinta (acuan 1 halaman A5 coverage 100%)
-      DEFAULT_INK_MODE: 'direct',       // 'direct' (Rp langsung) atau 'ml'
-      DEFAULT_INK_COST_BW: 260,         // Rp untuk 1 hal A5 full 100% Hitam Putih
-      DEFAULT_INK_COST_COLOR: 520,      // Rp untuk 1 hal A5 full 100% Warna
-      DEFAULT_INK_ML_BW: 0.30,          // ml tinta HP untuk 1 hal A5 full 100%
-      DEFAULT_INK_PRICE_ML_BW: 867,     // Rp per ml tinta HP
-      DEFAULT_INK_ML_COLOR: 0.45,       // ml tinta warna untuk 1 hal A5 full 100%
-      DEFAULT_INK_PRICE_ML_COLOR: 1156, // Rp per ml tinta warna
+      // Nilai default Parameter B (Tinta CMYK - Mode 1: Biaya langsung per halaman coverage 100%)
+      DEFAULT_INK_MODE: 'direct',       // 'direct' atau 'ml'
+      DEFAULT_INK_COST_C: 180,          // Rp per halaman penuh 100% Cyan
+      DEFAULT_INK_COST_M: 180,          // Rp per halaman penuh 100% Magenta
+      DEFAULT_INK_COST_Y: 180,          // Rp per halaman penuh 100% Yellow
+      DEFAULT_INK_COST_K: 260,          // Rp per halaman penuh 100% Black
 
-      // Default ambang batas kategori coverage (%)
-      DEFAULT_THRESH_TEXT: 15,          // 0 - 15% -> Teks
-      DEFAULT_THRESH_LIGHT: 40,         // >15 - 40% -> Warna ringan
-      DEFAULT_THRESH_MEDIUM: 70,        // >40 - 70% -> Warna sedang (>70% -> Blok warna penuh)
+      // Nilai default Parameter B (Tinta CMYK - Mode 2: ml & harga per ml)
+      DEFAULT_INK_ML_C: 0.25,
+      DEFAULT_INK_PRICE_ML_C: 720,
+      DEFAULT_INK_ML_M: 0.25,
+      DEFAULT_INK_PRICE_ML_M: 720,
+      DEFAULT_INK_ML_Y: 0.25,
+      DEFAULT_INK_PRICE_ML_Y: 720,
+      DEFAULT_INK_ML_K: 0.30,
+      DEFAULT_INK_PRICE_ML_K: 867,
 
-      // Default overhead & oplah
-      DEFAULT_OVERHEAD_PER_PAGE: 0,     // Rp per halaman (listrik, tenaga, maintenance)
-      DEFAULT_BOOK_COPIES: 1,           // Jumlah buku (oplah)
+      // Nilai default Parameter C (Ambang kategori coverage %)
+      DEFAULT_THRESH_TEXT: 15,
+      DEFAULT_THRESH_LIGHT: 40,
+      DEFAULT_THRESH_MEDIUM: 70,
 
-      // Parameter teknis analisis piksel & render
-      SATURATION_THRESHOLD: 30,         // Selisih max(RGB)-min(RGB) > 30 dianggap piksel berwarna
-      COLOR_PAGE_MIN_PCT: 0.5,          // Jika > 0.5% piksel berwarna -> halaman berstatus Warna
-      MARGIN_CROP_PCT: 0.01,            // Crop 1% tiap sisi jika opsi aktif
-      RENDER_PROFILES: {
-        fast: { scale: 1.2, maxWidth: 700 },
-        accurate: { scale: 1.8, maxWidth: 1000 }
-      }
+      // Nilai default Parameter D (Overhead & Oplah)
+      DEFAULT_OVERHEAD_PER_PAGE: 0,
+      DEFAULT_BOOK_COPIES: 1,
+
+      // Nilai default Parameter E (Cover & Jilid Buku)
+      DEFAULT_COVER_ENABLED: true,
+      DEFAULT_COVER_PAPER_COST: 800,
+      DEFAULT_COVER_LAMINATION_COST: 500,
+      DEFAULT_COVER_BINDING_COST: 1000,
+      DEFAULT_COVER_OTHER_COST: 0,
+      DEFAULT_COVER_INK_MODE: 'cmyk',   // 'cmyk' atau 'flat'
+      DEFAULT_COVER_AREA_MULT: 2,       // 2x halaman (depan + belakang)
+      DEFAULT_COVER_COV_C: 40,
+      DEFAULT_COVER_COV_M: 35,
+      DEFAULT_COVER_COV_Y: 30,
+      DEFAULT_COVER_COV_K: 25,
+      DEFAULT_COVER_INK_FLAT: 600,
+
+      // Parameter deteksi warna piksel
+      COLOR_SATURATION_THRESHOLD: 30,   // max(R,G,B) - min(R,G,B) > 30
+      COLOR_PAGE_PIXEL_RATIO_PCT: 0.5,  // > 0.5% piksel berwarna => halaman Warna
+      MARGIN_CROP_RATIO: 0.01           // 1% margin tiap sisi jika dicentang
     };
 
-    // Konfigurasi Worker PDF.js dari CDN
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    // Inisialisasi worker PDF.js jika library berhasil dimuat
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = CONFIG.PDF_WORKER_URL;
     }
 
     /**
@@ -1222,40 +1441,37 @@
      * ============================================================================
      */
     const state = {
-      files: [],              // Daftar File asli yang diunggah pengguna
-      rawPages: [],           // Hasil analisis piksel mentah: { pageNum, label, coverage, isColor, thumbUrl }
-      calculatedPages: [],    // Hasil gabungan dengan kalkulasi biaya terkini
-      sortField: 'pageNum',
-      sortDir: 'asc',
-      isExampleData: false
+      files: [],              // File mentah yang diunggah user
+      rawPages: [],           // Hasil analisis piksel mentah: { pageNum, sourceName, coverage, c, m, y, k, isColor, thumbUrl }
+      calculatedPages: [],    // Hasil perhitungan biaya per halaman
+      coverFileAnalysis: null,// Hasil analisis file/gambar cover jika diunggah
+      sortField: 'pageNum',   // Kolom pengurutan aktif
+      sortDir: 'asc',         // 'asc' atau 'desc'
+      isExampleData: false    // Penanda apakah sedang memakai data simulasi contoh
     };
 
     /**
      * ============================================================================
-     * HELPER PEMFORMATAN ANGKA & RUPIAH
+     * FUNGSI BANTUAN FORMAT ANGKA & RUPIAH
      * ============================================================================
      */
     function formatRupiah(amount, decimals = 0) {
-      const num = Number(amount) || 0;
-      return 'Rp ' + num.toLocaleString('id-ID', {
+      if (!isFinite(amount)) return 'Rp 0';
+      const formatted = amount.toLocaleString('id-ID', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
+      return `Rp ${formatted}`;
     }
 
-    function formatNumber(amount, decimals = 2) {
-      const num = Number(amount) || 0;
+    function formatNumber(num, decimals = 2) {
+      if (!isFinite(num)) return '0';
       return num.toLocaleString('id-ID', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
     }
 
-    /**
-     * ============================================================================
-     * MANAJEMEN PESAN ALERT & PROGRESS BAR
-     * ============================================================================
-     */
     function showAlert(message, type = 'error') {
       const box = document.getElementById('alertBox');
       const msgEl = document.getElementById('alertMessage');
@@ -1264,18 +1480,19 @@
     }
 
     function hideAlert() {
-      document.getElementById('alertBox').className = 'alert-box';
+      const box = document.getElementById('alertBox');
+      box.classList.remove('show');
     }
 
-    function updateProgress(current, total, text) {
+    function updateProgress(current, total, extraLabel = '') {
       const wrapper = document.getElementById('progressWrapper');
       const textEl = document.getElementById('progressText');
       const pctEl = document.getElementById('progressPercent');
       const fillEl = document.getElementById('progressBarFill');
 
       wrapper.classList.add('show');
-      const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
-      textEl.textContent = text || `Memproses halaman ${current} dari ${total}...`;
+      const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+      textEl.textContent = `Memproses halaman ${current} dari ${total}${extraLabel ? ' (' + extraLabel + ')' : ''}...`;
       pctEl.textContent = `${pct}%`;
       fillEl.style.width = `${pct}%`;
     }
@@ -1286,7 +1503,7 @@
 
     /**
      * ============================================================================
-     * PENGAMBILAN PARAMETER DARI FORM INPUT
+     * PEMBACAAN PARAMETER DARI FORM INPUT
      * ============================================================================
      */
     function getParams() {
@@ -1295,54 +1512,61 @@
       const paperPriceA4 = Math.max(0, parseFloat(document.getElementById('paperPriceA4').value) || 0);
       const paperWaste = Math.max(0, parseFloat(document.getElementById('paperWaste').value) || 0);
 
-      // Dimensi halaman terpilih (mm)
-      let widthMm = CONFIG.PAGE_SIZES_MM.A5.width;
-      let heightMm = CONFIG.PAGE_SIZES_MM.A5.height;
+      // Tentukan dimensi halaman dalam mm
+      let widthMm = 148;
+      let heightMm = 210;
       if (pageSizeKey === 'CUSTOM') {
-        widthMm = Math.max(20, parseFloat(document.getElementById('customWidth').value) || 148);
-        heightMm = Math.max(20, parseFloat(document.getElementById('customHeight').value) || 210);
+        widthMm = Math.max(10, parseFloat(document.getElementById('customWidth').value) || 148);
+        heightMm = Math.max(10, parseFloat(document.getElementById('customHeight').value) || 210);
       } else if (CONFIG.PAGE_SIZES_MM[pageSizeKey]) {
         widthMm = CONFIG.PAGE_SIZES_MM[pageSizeKey].width;
         heightMm = CONFIG.PAGE_SIZES_MM[pageSizeKey].height;
       }
 
-      const areaPage = widthMm * heightMm;
-      const areaA4 = CONFIG.PAGE_SIZES_MM.A4.width * CONFIG.PAGE_SIZES_MM.A4.height;
-      const areaA5 = CONFIG.PAGE_SIZES_MM.A5.width * CONFIG.PAGE_SIZES_MM.A5.height;
+      const areaMm2 = widthMm * heightMm;
+      const areaA4Mm2 = CONFIG.PAGE_SIZES_MM.A4.width * CONFIG.PAGE_SIZES_MM.A4.height;
 
-      // Berapa halaman masuk dalam 1 lembar A4 (berdasarkan rasio luas & mode simplex/duplex)
+      // Hitung jumlah halaman yang muat dalam 1 sisi lembar induk A4
+      let pagesPerSideA4 = areaA4Mm2 / areaMm2;
+      if (pageSizeKey === 'A5') pagesPerSideA4 = 2;
+      else if (pageSizeKey === 'A4') pagesPerSideA4 = 1;
+      else if (pageSizeKey === 'B5') pagesPerSideA4 = 1.41;
+
       const sidesMultiplier = printMode === 'duplex' ? 2 : 1;
-      // Untuk ukuran standar: A4 = 1x2=2 hal/lembar (duplex), A5 = 2x2=4 hal/lembar (duplex), B5 = ~1.41x2=2.82 hal/lembar
-      let pagesPerA4Sheet;
-      if (pageSizeKey === 'A5') {
-        pagesPerA4Sheet = 2 * sidesMultiplier; // 4 duplex, 2 simplex
-      } else if (pageSizeKey === 'A4') {
-        pagesPerA4Sheet = 1 * sidesMultiplier; // 2 duplex, 1 simplex
-      } else {
-        pagesPerA4Sheet = Math.max(0.1, (areaA4 / areaPage) * sidesMultiplier);
-      }
+      const pagesPerA4Sheet = Math.max(0.25, pagesPerSideA4 * sidesMultiplier);
 
-      // Rasio luas terhadap A5 (karena tarif tinta diinput per halaman A5 100%)
-      const inkAreaScale = areaPage / areaA5;
+      // Tarif tinta pada bagian B langsung mengikuti ukuran halaman yang dipilih pada bagian A
+      const inkAreaScale = 1;
 
-      // Parameter Tinta
+      // Mode tinta & tarif per 100% coverage per kanal CMYK
       const inkMode = document.querySelector('input[name="inkMode"]:checked').value;
-      let fullInkCostBW = 0;
-      let fullInkCostColor = 0;
+      let fullInkCostC = 0;
+      let fullInkCostM = 0;
+      let fullInkCostY = 0;
+      let fullInkCostK = 0;
 
       if (inkMode === 'direct') {
-        fullInkCostBW = Math.max(0, parseFloat(document.getElementById('inkCostBW').value) || 0);
-        fullInkCostColor = Math.max(0, parseFloat(document.getElementById('inkCostColor').value) || 0);
+        fullInkCostC = Math.max(0, parseFloat(document.getElementById('inkCostC').value) || 0);
+        fullInkCostM = Math.max(0, parseFloat(document.getElementById('inkCostM').value) || 0);
+        fullInkCostY = Math.max(0, parseFloat(document.getElementById('inkCostY').value) || 0);
+        fullInkCostK = Math.max(0, parseFloat(document.getElementById('inkCostK').value) || 0);
       } else {
-        const mlBW = Math.max(0, parseFloat(document.getElementById('inkMlBW').value) || 0);
-        const priceMlBW = Math.max(0, parseFloat(document.getElementById('inkPricePerMlBW').value) || 0);
-        const mlColor = Math.max(0, parseFloat(document.getElementById('inkMlColor').value) || 0);
-        const priceMlColor = Math.max(0, parseFloat(document.getElementById('inkPricePerMlColor').value) || 0);
-        fullInkCostBW = mlBW * priceMlBW;
-        fullInkCostColor = mlColor * priceMlColor;
+        const mlC = Math.max(0, parseFloat(document.getElementById('inkMlC').value) || 0);
+        const priceMlC = Math.max(0, parseFloat(document.getElementById('inkPricePerMlC').value) || 0);
+        const mlM = Math.max(0, parseFloat(document.getElementById('inkMlM').value) || 0);
+        const priceMlM = Math.max(0, parseFloat(document.getElementById('inkPricePerMlM').value) || 0);
+        const mlY = Math.max(0, parseFloat(document.getElementById('inkMlY').value) || 0);
+        const priceMlY = Math.max(0, parseFloat(document.getElementById('inkPricePerMlY').value) || 0);
+        const mlK = Math.max(0, parseFloat(document.getElementById('inkMlK').value) || 0);
+        const priceMlK = Math.max(0, parseFloat(document.getElementById('inkPricePerMlK').value) || 0);
+
+        fullInkCostC = mlC * priceMlC;
+        fullInkCostM = mlM * priceMlM;
+        fullInkCostY = mlY * priceMlY;
+        fullInkCostK = mlK * priceMlK;
       }
 
-      // Ambang kategori coverage
+      // Ambang kategori
       const threshText = Math.max(0, parseFloat(document.getElementById('threshText').value) || 15);
       const threshLight = Math.max(threshText, parseFloat(document.getElementById('threshLight').value) || 40);
       const threshMedium = Math.max(threshLight, parseFloat(document.getElementById('threshMedium').value) || 70);
@@ -1351,147 +1575,211 @@
       const overheadPerPage = Math.max(0, parseFloat(document.getElementById('overheadPerPage').value) || 0);
       const bookCopies = Math.max(1, parseInt(document.getElementById('bookCopies').value, 10) || 1);
 
+      // Parameter Cover & Jilid
+      const enableCover = document.getElementById('enableCover').checked;
+      const coverPaperCost = Math.max(0, parseFloat(document.getElementById('coverPaperCost').value) || 0);
+      const coverLaminationCost = Math.max(0, parseFloat(document.getElementById('coverLaminationCost').value) || 0);
+      const coverBindingCost = Math.max(0, parseFloat(document.getElementById('coverBindingCost').value) || 0);
+      const coverOtherCost = Math.max(0, parseFloat(document.getElementById('coverOtherCost').value) || 0);
+      const coverInkMode = document.querySelector('input[name="coverInkMode"]:checked').value;
+      const coverAreaMultiplier = Math.max(0.1, parseFloat(document.getElementById('coverAreaMultiplier').value) || 2);
+      const coverCovC = Math.max(0, Math.min(100, parseFloat(document.getElementById('coverCovC').value) || 0));
+      const coverCovM = Math.max(0, Math.min(100, parseFloat(document.getElementById('coverCovM').value) || 0));
+      const coverCovY = Math.max(0, Math.min(100, parseFloat(document.getElementById('coverCovY').value) || 0));
+      const coverCovK = Math.max(0, Math.min(100, parseFloat(document.getElementById('coverCovK').value) || 0));
+      const coverInkFlatCost = Math.max(0, parseFloat(document.getElementById('coverInkFlatCost').value) || 0);
+
+      let coverInkCost = 0;
+      if (coverInkMode === 'cmyk') {
+        const singleSideCoverInk =
+          (coverCovC / 100) * fullInkCostC +
+          (coverCovM / 100) * fullInkCostM +
+          (coverCovY / 100) * fullInkCostY +
+          (coverCovK / 100) * fullInkCostK;
+        coverInkCost = singleSideCoverInk * coverAreaMultiplier;
+      } else {
+        coverInkCost = coverInkFlatCost;
+      }
+
+      const coverTotalPerBook = enableCover
+        ? (coverPaperCost + coverLaminationCost + coverBindingCost + coverOtherCost + coverInkCost)
+        : 0;
+
+      // Kualitas render & margin crop
+      const renderQuality = document.getElementById('renderQuality').value;
+      const maxRenderWidth = renderQuality === 'fast'
+        ? CONFIG.RENDER_MAX_WIDTH_FAST
+        : CONFIG.RENDER_MAX_WIDTH_ACCURATE;
+      const cropMargin = document.getElementById('cropMargin').checked;
+
       return {
         pageSizeKey,
+        printMode,
         widthMm,
         heightMm,
-        printMode,
+        pagesPerA4Sheet,
         paperPriceA4,
         paperWaste,
-        pagesPerA4Sheet,
         inkAreaScale,
         inkMode,
-        fullInkCostBW,
-        fullInkCostColor,
+        fullInkCostC,
+        fullInkCostM,
+        fullInkCostY,
+        fullInkCostK,
         threshText,
         threshLight,
         threshMedium,
         overheadPerPage,
-        bookCopies
+        bookCopies,
+        enableCover,
+        coverPaperCost,
+        coverLaminationCost,
+        coverBindingCost,
+        coverOtherCost,
+        coverInkMode,
+        coverAreaMultiplier,
+        coverCovC,
+        coverCovM,
+        coverCovY,
+        coverCovK,
+        coverInkCost,
+        coverTotalPerBook,
+        maxRenderWidth,
+        cropMargin
       };
     }
 
     /**
      * ============================================================================
-     * ANALISIS PIKSEL CANVAS (INTI PERHITUNGAN COVERAGE & DETEKSI WARNA)
+     * ANALISIS PIKSEL CANVAS (LUMINANCE, INK LOAD, DETEKSI WARNA, THUMBNAIL)
      * ============================================================================
      */
-    function analyzeCanvasPixels(canvas, cropMarginEnabled) {
+    function analyzeCanvasPixels(canvas, cropMargin = false) {
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) {
-        throw new Error('Gagal menginisialisasi konteks 2D canvas pada browser.');
-      }
-
       const w = canvas.width;
       const h = canvas.height;
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const data = imgData.data;
 
-      // Tentukan batas area piksel jika opsi crop margin 1% diaktifkan
-      const marginX = cropMarginEnabled ? Math.floor(w * CONFIG.MARGIN_CROP_PCT) : 0;
-      const marginY = cropMarginEnabled ? Math.floor(h * CONFIG.MARGIN_CROP_PCT) : 0;
-      const startX = marginX;
-      const endX = Math.max(startX + 1, w - marginX);
-      const startY = marginY;
-      const endY = Math.max(startY + 1, h - marginY);
+      if (w === 0 || h === 0) {
+        throw new Error('Ukuran canvas tidak valid (0 piksel).');
+      }
 
-      let totalInkLoad = 0;
+      // Hitung area baca piksel (opsional crop 1% di setiap sisi)
+      const marginX = cropMargin ? Math.floor(w * CONFIG.MARGIN_CROP_RATIO) : 0;
+      const marginY = cropMargin ? Math.floor(h * CONFIG.MARGIN_CROP_RATIO) : 0;
+      const readW = Math.max(1, w - marginX * 2);
+      const readH = Math.max(1, h - marginY * 2);
+
+      const imageData = ctx.getImageData(marginX, marginY, readW, readH);
+      const data = imageData.data;
+      const totalPixels = readW * readH;
+
+      let totalLuminanceInk = 0;
+      let sumC = 0;
+      let sumM = 0;
+      let sumY = 0;
+      let sumK = 0;
       let colorPixelCount = 0;
-      let sampledPixels = 0;
 
-      for (let y = startY; y < endY; y++) {
-        const rowOffset = y * w * 4;
-        for (let x = startX; x < endX; x++) {
-          const idx = rowOffset + x * 4;
-          const r = data[idx];
-          const g = data[idx + 1];
-          const b = data[idx + 2];
-          const a = data[idx + 3];
+      // Iterasi setiap piksel (RGBA = 4 byte per piksel)
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
 
-          // Jika piksel transparan (misal PNG transparan), anggap sebagai kertas putih (ink load = 0)
-          if (a === 0) {
-            sampledPixels++;
-            continue;
-          }
+        // Jika piksel transparan (misalnya PNG tanpa latar), anggap putih (255,255,255)
+        const alphaFactor = a / 255;
+        const effR = r * alphaFactor + 255 * (1 - alphaFactor);
+        const effG = g * alphaFactor + 255 * (1 - alphaFactor);
+        const effB = b * alphaFactor + 255 * (1 - alphaFactor);
 
-          // Kompensasi alpha blending terhadap latar belakang putih (255)
-          const alphaNorm = a / 255;
-          const effR = r * alphaNorm + 255 * (1 - alphaNorm);
-          const effG = g * alphaNorm + 255 * (1 - alphaNorm);
-          const effB = b * alphaNorm + 255 * (1 - alphaNorm);
+        // 1. Luminance & kepadatan tinta efektif
+        const gray = 0.299 * effR + 0.587 * effG + 0.114 * effB;
+        totalLuminanceInk += (255 - gray) / 255;
 
-          // 1. Rumus Luminance standar
-          const gray = 0.299 * effR + 0.587 * effG + 0.114 * effB;
+        // 2. Konversi subtraktif RGB -> CMYK per piksel
+        const rNorm = effR / 255;
+        const gNorm = effG / 255;
+        const bNorm = effB / 255;
+        const k = 1 - Math.max(rNorm, gNorm, bNorm);
 
-          // 2. Ink load per piksel (0 = putih, 1 = hitam pekat)
-          const inkLoad = (255 - gray) / 255;
-          totalInkLoad += inkLoad;
+        let c = 0;
+        let m = 0;
+        let y = 0;
+        if (k < 0.9999) {
+          const invK = 1 - k;
+          c = (1 - rNorm - k) / invK;
+          m = (1 - gNorm - k) / invK;
+          y = (1 - bNorm - k) / invK;
+        }
 
-          // 4. Deteksi saturasi warna: max(R,G,B) - min(R,G,B) > 30
-          const maxCh = Math.max(effR, effG, effB);
-          const minCh = Math.min(effR, effG, effB);
-          if (maxCh - minCh > CONFIG.SATURATION_THRESHOLD) {
-            colorPixelCount++;
-          }
+        sumC += c;
+        sumM += m;
+        sumY += y;
+        sumK += k;
 
-          sampledPixels++;
+        // 3. Deteksi saturasi warna: max(R,G,B) - min(R,G,B) > 30
+        const maxRGB = Math.max(effR, effG, effB);
+        const minRGB = Math.min(effR, effG, effB);
+        if (maxRGB - minRGB > CONFIG.COLOR_SATURATION_THRESHOLD) {
+          colorPixelCount++;
         }
       }
 
-      if (sampledPixels === 0) {
-        return { coverage: 0, isColor: false };
-      }
+      const colorPixelPct = (colorPixelCount / totalPixels) * 100;
+      const isColor = colorPixelPct > CONFIG.COLOR_PAGE_PIXEL_RATIO_PCT;
 
-      // 3. Coverage halaman (%)
-      const coverage = (totalInkLoad / sampledPixels) * 100;
-      const colorPixelPct = (colorPixelCount / sampledPixels) * 100;
-      const isColor = colorPixelPct > CONFIG.COLOR_PAGE_MIN_PCT;
+      const avgC = (sumC / totalPixels) * 100;
+      const avgM = (sumM / totalPixels) * 100;
+      const avgY = (sumY / totalPixels) * 100;
+      const avgK = (sumK / totalPixels) * 100;
+      const coveragePct = (totalLuminanceInk / totalPixels) * 100;
+
+      // Jika halaman terdeteksi Hitam Putih (grayscale), kanal C, M, Y tidak dipakai
+      const finalC = isColor ? avgC : 0;
+      const finalM = isColor ? avgM : 0;
+      const finalY = isColor ? avgY : 0;
+      const finalK = isColor ? avgK : coveragePct;
+
+      // Buat thumbnail kecil untuk ditampilkan di tabel
+      const thumbCanvas = document.createElement('canvas');
+      const thumbScale = Math.min(1, CONFIG.THUMB_MAX_WIDTH / w);
+      thumbCanvas.width = Math.max(1, Math.round(w * thumbScale));
+      thumbCanvas.height = Math.max(1, Math.round(h * thumbScale));
+      const thumbCtx = thumbCanvas.getContext('2d');
+      thumbCtx.fillStyle = '#ffffff';
+      thumbCtx.fillRect(0, 0, thumbCanvas.width, thumbCanvas.height);
+      thumbCtx.drawImage(canvas, 0, 0, thumbCanvas.width, thumbCanvas.height);
 
       return {
-        coverage: Math.min(100, Math.max(0, coverage)),
-        isColor
+        coverage: coveragePct,
+        c: finalC,
+        m: finalM,
+        y: finalY,
+        k: finalK,
+        isColor,
+        thumbUrl: thumbCanvas.toDataURL('image/jpeg', 0.72)
       };
     }
 
     /**
-     * Membuat thumbnail kecil (dataURL JPEG) dari canvas untuk tabel rincian
-     */
-    function createThumbnail(sourceCanvas, maxThumbWidth = 140) {
-      const scale = Math.min(1, maxThumbWidth / sourceCanvas.width);
-      const thumbCanvas = document.createElement('canvas');
-      thumbCanvas.width = Math.max(1, Math.round(sourceCanvas.width * scale));
-      thumbCanvas.height = Math.max(1, Math.round(sourceCanvas.height * scale));
-      const tCtx = thumbCanvas.getContext('2d');
-      tCtx.fillStyle = '#ffffff';
-      tCtx.fillRect(0, 0, thumbCanvas.width, thumbCanvas.height);
-      tCtx.drawImage(sourceCanvas, 0, 0, thumbCanvas.width, thumbCanvas.height);
-      return thumbCanvas.toDataURL('image/jpeg', 0.72);
-    }
-
-    /**
      * ============================================================================
-     * PEMROSESAN FILE PDF & GAMBAR
+     * PEMROSESAN FILE UPLOAD (PDF MULTI-HALAMAN & BANYAK GAMBAR)
      * ============================================================================
      */
     async function processUploadedFiles(fileList) {
-      const files = Array.from(fileList || []);
+      hideAlert();
+      const files = Array.from(fileList);
       if (files.length === 0) return;
 
-      hideAlert();
-
       // Validasi tipe file
-      const validFiles = files.filter(f => {
-        const type = (f.type || '').toLowerCase();
-        const name = (f.name || '').toLowerCase();
-        return (
-          type === 'application/pdf' ||
-          name.endsWith('.pdf') ||
-          type.startsWith('image/jpeg') ||
-          type.startsWith('image/png') ||
-          type.startsWith('image/webp') ||
-          /\.(jpe?g|png|webp)$/i.test(name)
-        );
-      });
+      const validImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      const validFiles = files.filter(f =>
+        f.type === 'application/pdf' ||
+        f.name.toLowerCase().endsWith('.pdf') ||
+        validImageTypes.includes(f.type) ||
+        /\.(jpe?g|png|webp)$/i.test(f.name)
+      );
 
       if (validFiles.length === 0) {
         showAlert('Format file tidak didukung. Harap unggah file PDF atau gambar (JPG, PNG, WebP).', 'error');
@@ -1499,146 +1787,116 @@
       }
 
       if (validFiles.length < files.length) {
-        showAlert(`Sebagian file diabaikan karena bukan PDF/JPG/PNG/WebP. Memproses ${validFiles.length} file valid...`, 'info');
+        showAlert('Sebagian file dilewati karena bukan format PDF atau gambar (JPG/PNG/WebP).', 'info');
       }
 
+      const params = getParams();
       state.files = validFiles;
       state.isExampleData = false;
       document.getElementById('btnReanalyze').disabled = false;
 
-      const qualityKey = document.getElementById('renderQuality').value;
-      const profile = CONFIG.RENDER_PROFILES[qualityKey] || CONFIG.RENDER_PROFILES.accurate;
-      const cropMargin = document.getElementById('cropMargin').checked;
-
-      const results = [];
+      const analyzedResults = [];
       let globalPageCounter = 0;
 
-      // Hitung estimasi total langkah awal
-      let totalSteps = validFiles.length;
-      updateProgress(0, totalSteps, 'Membaca dokumen...');
+      // Canvas kerja reusable agar hemat memori browser
+      const workCanvas = document.createElement('canvas');
+      const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
 
       try {
-        for (let fIdx = 0; fIdx < validFiles.length; fIdx++) {
-          const file = validFiles[fIdx];
+        // Hitung estimasi total langkah dulu untuk progress bar
+        const pdfDocs = [];
+        let totalWorkItems = 0;
+
+        for (const file of validFiles) {
           const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-
           if (isPdf) {
-            if (!window.pdfjsLib) {
-              throw new Error('Library PDF.js gagal dimuat dari CDN. Periksa koneksi internet Anda.');
+            if (typeof pdfjsLib === 'undefined') {
+              throw new Error('Library PDF.js gagal dimuat dari CDN. Pastikan koneksi internet aktif untuk membuka file PDF.');
             }
-
             const arrayBuffer = await file.arrayBuffer();
-            let pdfDoc;
-            try {
-              pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-            } catch (pdfErr) {
-              if (pdfErr && pdfErr.name === 'PasswordException') {
-                throw new Error(`File PDF "${file.name}" dilindungi kata sandi (terenkripsi). Harap buka proteksinya terlebih dahulu.`);
-              }
-              throw new Error(`File PDF "${file.name}" rusak atau tidak dapat dibaca (${pdfErr.message || 'Error PDF'}).`);
-            }
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            const pdf = await loadingTask.promise;
+            pdfDocs.push({ type: 'pdf', file, pdf });
+            totalWorkItems += pdf.numPages;
+          } else {
+            pdfDocs.push({ type: 'image', file });
+            totalWorkItems += 1;
+          }
+        }
 
-            const numPages = pdfDoc.numPages;
-            // Sesuaikan totalSteps agar progress bar akurat untuk PDF multi-halaman
-            totalSteps = totalSteps - 1 + numPages;
-
-            for (let p = 1; p <= numPages; p++) {
+        // Proses satu per satu
+        for (const item of pdfDocs) {
+          if (item.type === 'pdf') {
+            const { pdf, file } = item;
+            for (let p = 1; p <= pdf.numPages; p++) {
               globalPageCounter++;
-              updateProgress(
-                globalPageCounter,
-                totalSteps,
-                `Memproses halaman ${globalPageCounter} dari ${totalSteps} (${file.name} - hal ${p})...`
-              );
+              updateProgress(globalPageCounter, totalWorkItems, `${file.name} - Hal ${p}`);
 
-              // Beri jeda singkat agar UI browser tetap responsif (tidak freeze)
-              await new Promise(r => setTimeout(r, 0));
+              const page = await pdf.getPage(p);
+              const baseViewport = page.getViewport({ scale: 1 });
+              // Hitung skala render agar lebar tidak melebihi maxRenderWidth (650px / 1000px)
+              const targetScale = Math.min(2.0, Math.max(0.5, params.maxRenderWidth / baseViewport.width));
+              const viewport = page.getViewport({ scale: targetScale });
 
-              const page = await pdfDoc.getPage(p);
-              const unscaledViewport = page.getViewport({ scale: 1 });
-              let renderScale = profile.scale;
-              if (unscaledViewport.width * renderScale > profile.maxWidth) {
-                renderScale = profile.maxWidth / unscaledViewport.width;
-              }
+              workCanvas.width = Math.max(1, Math.floor(viewport.width));
+              workCanvas.height = Math.max(1, Math.floor(viewport.height));
 
-              const viewport = page.getViewport({ scale: renderScale });
-              const canvas = document.createElement('canvas');
-              canvas.width = Math.max(1, Math.floor(viewport.width));
-              canvas.height = Math.max(1, Math.floor(viewport.height));
+              // Isi latar putih bersih sebelum render PDF
+              workCtx.fillStyle = '#ffffff';
+              workCtx.fillRect(0, 0, workCanvas.width, workCanvas.height);
 
-              const ctx = canvas.getContext('2d');
-              if (!ctx) throw new Error('Canvas gagal merender halaman PDF.');
+              await page.render({ canvasContext: workCtx, viewport }).promise;
 
-              // Isi latar putih sebelum render PDF (mengantisipasi PDF dengan background transparan)
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-              await page.render({ canvasContext: ctx, viewport }).promise;
-
-              const analysis = analyzeCanvasPixels(canvas, cropMargin);
-              const thumbUrl = createThumbnail(canvas);
-
-              results.push({
+              const metrics = analyzeCanvasPixels(workCanvas, params.cropMargin);
+              analyzedResults.push({
                 pageNum: globalPageCounter,
                 sourceName: `${file.name} (Hal ${p})`,
-                coverage: analysis.coverage,
-                isColor: analysis.isColor,
-                thumbUrl
+                ...metrics
               });
 
-              // Bersihkan memori halaman PDF
-              page.cleanup();
+              // Beri jeda singkat ke UI thread agar browser tetap responsif pada PDF tebal
+              if (globalPageCounter % 3 === 0) {
+                await new Promise(r => setTimeout(r, 0));
+              }
             }
           } else {
-            // Pemrosesan File Gambar (JPG / PNG / WebP)
+            // Proses file gambar (JPG / PNG / WebP)
             globalPageCounter++;
-            updateProgress(
-              globalPageCounter,
-              totalSteps,
-              `Memproses halaman ${globalPageCounter} dari ${totalSteps} (${file.name})...`
-            );
+            updateProgress(globalPageCounter, totalWorkItems, item.file.name);
 
-            await new Promise(r => setTimeout(r, 0));
+            const img = await loadImageFromFile(item.file);
+            const scale = Math.min(1, params.maxRenderWidth / img.naturalWidth);
+            workCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            workCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
 
-            const img = await loadImageFromFile(file);
-            let targetW = img.naturalWidth || img.width;
-            let targetH = img.naturalHeight || img.height;
+            workCtx.fillStyle = '#ffffff';
+            workCtx.fillRect(0, 0, workCanvas.width, workCanvas.height);
+            workCtx.drawImage(img, 0, 0, workCanvas.width, workCanvas.height);
 
-            if (targetW > profile.maxWidth) {
-              const ratio = profile.maxWidth / targetW;
-              targetW = Math.round(targetW * ratio);
-              targetH = Math.round(targetH * ratio);
-            }
-
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, targetW);
-            canvas.height = Math.max(1, targetH);
-            const ctx = canvas.getContext('2d');
-            if (!ctx) throw new Error(`Gagal merender gambar "${file.name}" ke canvas.`);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-            const analysis = analyzeCanvasPixels(canvas, cropMargin);
-            const thumbUrl = createThumbnail(canvas);
-
-            results.push({
+            const metrics = analyzeCanvasPixels(workCanvas, params.cropMargin);
+            analyzedResults.push({
               pageNum: globalPageCounter,
-              sourceName: file.name,
-              coverage: analysis.coverage,
-              isColor: analysis.isColor,
-              thumbUrl
+              sourceName: item.file.name,
+              ...metrics
             });
           }
         }
 
-        state.rawPages = results;
+        state.rawPages = analyzedResults;
+        hideProgress();
         recalculateAndRender();
       } catch (err) {
-        console.error(err);
-        showAlert(err.message || 'Terjadi kesalahan saat memproses dokumen.', 'error');
-      } finally {
         hideProgress();
+        console.error(err);
+        let friendlyMsg = 'Terjadi kesalahan saat memproses dokumen.';
+        if (err && err.name === 'PasswordException') {
+          friendlyMsg = 'File PDF dilindungi kata sandi (terenkripsi). Harap buka proteksi PDF terlebih dahulu.';
+        } else if (err && err.name === 'InvalidPDFException') {
+          friendlyMsg = 'File PDF rusak atau tidak valid.';
+        } else if (err && err.message) {
+          friendlyMsg = err.message;
+        }
+        showAlert(friendlyMsg, 'error');
       }
     }
 
@@ -1660,21 +1918,153 @@
 
     /**
      * ============================================================================
-     * DATA SIMULASI ("CONTOH PERHITUNGAN")
-     * 150 halaman: 140 teks coverage 8% (HP), 10 blok warna coverage 85% (Warna)
+     * PEMROSESAN FILE / GAMBAR KHUSUS COVER BUKU
      * ============================================================================
      */
-    function generateSvgThumbDataUrl(isColor, textLabel) {
-      const bg = isColor ? '#dbeafe' : '#f8fafc';
-      const accent = isColor ? '#dc2626' : '#64748b';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="112" viewBox="0 0 80 112">
-        <rect width="80" height="112" fill="${bg}"/>
-        <rect x="10" y="14" width="60" height="${isColor ? 54 : 6}" rx="2" fill="${accent}" opacity="0.8"/>
-        <rect x="10" y="76" width="48" height="5" rx="2" fill="#94a3b8"/>
-        <rect x="10" y="86" width="56" height="5" rx="2" fill="#94a3b8"/>
-        <text x="40" y="104" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#334155">${textLabel}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    async function processCoverFiles(fileList) {
+      hideAlert();
+      const files = Array.from(fileList);
+      if (files.length === 0) return;
+
+      const validImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      const validFiles = files.filter(f =>
+        f.type === 'application/pdf' ||
+        f.name.toLowerCase().endsWith('.pdf') ||
+        validImageTypes.includes(f.type) ||
+        /\.(jpe?g|png|webp)$/i.test(f.name)
+      );
+
+      if (validFiles.length === 0) {
+        showAlert('Format file cover tidak didukung. Harap unggah PDF atau gambar (JPG, PNG, WebP).', 'error');
+        return;
+      }
+
+      const params = getParams();
+      const workCanvas = document.createElement('canvas');
+      const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+      const coverPages = [];
+
+      try {
+        for (const file of validFiles) {
+          const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+          if (isPdf) {
+            if (typeof pdfjsLib === 'undefined') {
+              throw new Error('Library PDF.js gagal dimuat dari CDN. Pastikan koneksi internet aktif untuk membaca file PDF cover.');
+            }
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const baseViewport = page.getViewport({ scale: 1 });
+              const targetScale = Math.min(2.0, Math.max(0.5, params.maxRenderWidth / baseViewport.width));
+              const viewport = page.getViewport({ scale: targetScale });
+
+              workCanvas.width = Math.max(1, Math.floor(viewport.width));
+              workCanvas.height = Math.max(1, Math.floor(viewport.height));
+              workCtx.fillStyle = '#ffffff';
+              workCtx.fillRect(0, 0, workCanvas.width, workCanvas.height);
+
+              await page.render({ canvasContext: workCtx, viewport }).promise;
+              coverPages.push(analyzeCanvasPixels(workCanvas, params.cropMargin));
+            }
+          } else {
+            const img = await loadImageFromFile(file);
+            const scale = Math.min(1, params.maxRenderWidth / img.naturalWidth);
+            workCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            workCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+
+            workCtx.fillStyle = '#ffffff';
+            workCtx.fillRect(0, 0, workCanvas.width, workCanvas.height);
+            workCtx.drawImage(img, 0, 0, workCanvas.width, workCanvas.height);
+            coverPages.push(analyzeCanvasPixels(workCanvas, params.cropMargin));
+          }
+        }
+
+        if (coverPages.length === 0) return;
+
+        // Jika cover lebih dari 1 sisi/file (misal depan & belakang terpisah), ambil rata-rata CMYK per sisi
+        // dan sesuaikan skala luas cetak otomatis jika user mengunggah 2 halaman cover
+        const count = coverPages.length;
+        const avgC = coverPages.reduce((s, x) => s + x.c, 0) / count;
+        const avgM = coverPages.reduce((s, x) => s + x.m, 0) / count;
+        const avgY = coverPages.reduce((s, x) => s + x.y, 0) / count;
+        const avgK = coverPages.reduce((s, x) => s + x.k, 0) / count;
+        const avgCov = coverPages.reduce((s, x) => s + x.coverage, 0) / count;
+
+        document.getElementById('coverCovC').value = avgC.toFixed(1);
+        document.getElementById('coverCovM').value = avgM.toFixed(1);
+        document.getElementById('coverCovY').value = avgY.toFixed(1);
+        document.getElementById('coverCovK').value = avgK.toFixed(1);
+
+        // Pastikan mode tinta cover aktif di CMYK
+        document.querySelector('input[name="coverInkMode"][value="cmyk"]').checked = true;
+        document.getElementById('coverInkCmykInputs').classList.remove('hidden');
+        document.getElementById('coverInkFlatInputs').classList.add('hidden');
+
+        const displayName = validFiles.length === 1
+          ? validFiles[0].name
+          : `${validFiles[0].name} (+${validFiles.length - 1} file)`;
+
+        state.coverFileAnalysis = {
+          fileName: displayName,
+          pageCount: count,
+          thumbUrl: coverPages[0].thumbUrl,
+          coverage: avgCov,
+          c: avgC,
+          m: avgM,
+          y: avgY,
+          k: avgK
+        };
+
+        document.getElementById('coverThumbImg').src = coverPages[0].thumbUrl;
+        document.getElementById('coverFileName').textContent = displayName;
+        document.getElementById('coverFileMeta').textContent =
+          `${count} hal • Cov ${formatNumber(avgCov, 1)}% (C:${formatNumber(avgC, 0)}% M:${formatNumber(avgM, 0)}% Y:${formatNumber(avgY, 0)}% K:${formatNumber(avgK, 0)}%)`;
+        document.getElementById('coverFilePreviewBox').classList.remove('hidden');
+
+        recalculateAndRender();
+      } catch (err) {
+        console.error(err);
+        showAlert(err && err.message ? err.message : 'Gagal menganalisis file cover.', 'error');
+      }
+    }
+
+    function clearCoverFile() {
+      state.coverFileAnalysis = null;
+      document.getElementById('coverFileInput').value = '';
+      document.getElementById('coverFilePreviewBox').classList.add('hidden');
+      document.getElementById('coverThumbImg').src = '';
+    }
+
+    /**
+     * Membuat data URL thumbnail SVG sederhana untuk simulasi contoh perhitungan
+     */
+    function generateSvgThumbDataUrl(isColorBlock, labelText) {
+      const safeLabel = String(labelText || '').replace(/[<>&"]/g, '');
+      const svg = isColorBlock
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160">
+            <rect width="120" height="160" fill="#ffffff"/>
+            <rect x="10" y="12" width="100" height="86" rx="6" fill="#2563eb"/>
+            <rect x="18" y="20" width="38" height="32" rx="4" fill="#facc15"/>
+            <rect x="62" y="20" width="40" height="32" rx="4" fill="#ec4899"/>
+            <rect x="18" y="58" width="84" height="30" rx="4" fill="#06b6d4"/>
+            <rect x="12" y="108" width="96" height="8" rx="3" fill="#1e293b"/>
+            <rect x="12" y="122" width="76" height="6" rx="3" fill="#64748b"/>
+            <text x="60" y="148" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">${safeLabel}</text>
+          </svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160">
+            <rect width="120" height="160" fill="#ffffff"/>
+            <rect x="14" y="18" width="72" height="7" rx="3" fill="#1e293b"/>
+            <rect x="14" y="34" width="92" height="5" rx="2" fill="#475569"/>
+            <rect x="14" y="45" width="86" height="5" rx="2" fill="#475569"/>
+            <rect x="14" y="56" width="90" height="5" rx="2" fill="#475569"/>
+            <rect x="14" y="67" width="68" height="5" rx="2" fill="#475569"/>
+            <rect x="14" y="84" width="92" height="5" rx="2" fill="#475569"/>
+            <rect x="14" y="95" width="82" height="5" rx="2" fill="#475569"/>
+            <rect x="14" y="106" width="88" height="5" rx="2" fill="#475569"/>
+            <text x="60" y="142" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">${safeLabel}</text>
+          </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     }
 
     function loadExampleScenario() {
@@ -1690,8 +2080,10 @@
       document.querySelector('input[name="inkMode"][value="direct"]').checked = true;
       document.getElementById('inkDirectInputs').classList.remove('hidden');
       document.getElementById('inkMlInputs').classList.add('hidden');
-      document.getElementById('inkCostBW').value = 260;
-      document.getElementById('inkCostColor').value = 520;
+      document.getElementById('inkCostC').value = CONFIG.DEFAULT_INK_COST_C;
+      document.getElementById('inkCostM').value = CONFIG.DEFAULT_INK_COST_M;
+      document.getElementById('inkCostY').value = CONFIG.DEFAULT_INK_COST_Y;
+      document.getElementById('inkCostK').value = CONFIG.DEFAULT_INK_COST_K;
 
       document.getElementById('threshText').value = 15;
       document.getElementById('threshLight').value = 40;
@@ -1699,11 +2091,26 @@
       document.getElementById('overheadPerPage').value = 0;
       document.getElementById('bookCopies').value = 1;
 
+      document.getElementById('enableCover').checked = true;
+      document.getElementById('coverInputsWrapper').classList.remove('hidden');
+      document.getElementById('coverPaperCost').value = CONFIG.DEFAULT_COVER_PAPER_COST;
+      document.getElementById('coverLaminationCost').value = CONFIG.DEFAULT_COVER_LAMINATION_COST;
+      document.getElementById('coverBindingCost').value = CONFIG.DEFAULT_COVER_BINDING_COST;
+      document.getElementById('coverOtherCost').value = CONFIG.DEFAULT_COVER_OTHER_COST;
+      document.querySelector('input[name="coverInkMode"][value="cmyk"]').checked = true;
+      document.getElementById('coverInkCmykInputs').classList.remove('hidden');
+      document.getElementById('coverInkFlatInputs').classList.add('hidden');
+      document.getElementById('coverAreaMultiplier').value = CONFIG.DEFAULT_COVER_AREA_MULT;
+      document.getElementById('coverCovC').value = CONFIG.DEFAULT_COVER_COV_C;
+      document.getElementById('coverCovM').value = CONFIG.DEFAULT_COVER_COV_M;
+      document.getElementById('coverCovY').value = CONFIG.DEFAULT_COVER_COV_Y;
+      document.getElementById('coverCovK').value = CONFIG.DEFAULT_COVER_COV_K;
+
       const thumbBW = generateSvgThumbDataUrl(false, 'Teks 8%');
       const thumbColor = generateSvgThumbDataUrl(true, 'Blok 85%');
 
       const mockPages = [];
-      // Buat 150 halaman (misal halaman sisipan warna tersebar seperti buku pada umumnya, atau 140 teks + 10 blok warna)
+      // Buat 150 halaman: 140 halaman teks HP (C:0, M:0, Y:0, K:8%) + 10 halaman blok warna (C:45%, M:35%, Y:40%, K:20% -> cov 85%)
       const colorPageIndices = new Set([1, 15, 30, 45, 60, 75, 90, 105, 120, 150]);
 
       for (let i = 1; i <= 150; i++) {
@@ -1712,6 +2119,10 @@
           pageNum: i,
           sourceName: isColorBlock ? `Simulasi Sisipan Warna (Hal ${i})` : `Simulasi Teks Buku (Hal ${i})`,
           coverage: isColorBlock ? 85.0 : 8.0,
+          c: isColorBlock ? 45.0 : 0.0,
+          m: isColorBlock ? 35.0 : 0.0,
+          y: isColorBlock ? 40.0 : 0.0,
+          k: isColorBlock ? 20.0 : 8.0,
           isColor: isColorBlock,
           thumbUrl: isColorBlock ? thumbColor : thumbBW
         });
@@ -1723,7 +2134,7 @@
       document.getElementById('btnReanalyze').disabled = true;
 
       showAlert(
-        'Mode Contoh Perhitungan aktif: 150 halaman A5 (140 halaman teks HP coverage 8% + 10 halaman blok warna coverage 85%). Anda bebas mengubah harga kertas/tinta untuk melihat simulasi biaya.',
+        'Mode Contoh Perhitungan aktif: 150 halaman A5 (140 halaman teks K=8% + 10 halaman blok warna CMYK coverage 85%). Ubah tarif masing-masing tinta C, M, Y, K di panel kiri untuk simulasi.',
         'info'
       );
 
@@ -1737,34 +2148,52 @@
      */
     function getCategoryInfo(coverage, params) {
       if (coverage <= params.threshText) {
-        return { name: 'Teks', badgeClass: 'badge-cat-teks', color: '#16a34a' };
+        return { name: 'Ringan', badgeClass: 'badge-cat-teks', color: '#16a34a' };
       }
       if (coverage <= params.threshLight) {
-        return { name: 'Warna ringan', badgeClass: 'badge-cat-ringan', color: '#2563eb' };
+        return { name: 'Sedang', badgeClass: 'badge-cat-ringan', color: '#2563eb' };
       }
       if (coverage <= params.threshMedium) {
-        return { name: 'Warna sedang', badgeClass: 'badge-cat-sedang', color: '#d97706' };
+        return { name: 'Tinggi', badgeClass: 'badge-cat-sedang', color: '#d97706' };
       }
-      return { name: 'Blok warna penuh', badgeClass: 'badge-cat-penuh', color: '#dc2626' };
+      return { name: 'Sangat tinggi', badgeClass: 'badge-cat-penuh', color: '#dc2626' };
     }
 
     function updateHelperLabels(params) {
       // Info kertas per halaman
       const basePaperPerPage = params.paperPriceA4 / params.pagesPerA4Sheet;
       const netPaperPerPage = basePaperPerPage * (1 + params.paperWaste / 100);
+      const printModeLabel = params.printMode === 'duplex' ? 'Duplex' : 'Simplex';
+      const sheetQtyText = formatNumber(params.pagesPerA4Sheet, Number.isInteger(params.pagesPerA4Sheet) ? 0 : 2);
       document.getElementById('paperInfoText').textContent =
-        `1 lembar A4 = ${formatNumber(params.pagesPerA4Sheet, params.pagesPerA4Sheet % 1 === 0 ? 0 : 2)} hal ${params.pageSizeKey} (${params.printMode}). Biaya kertas/hal: ${formatRupiah(netPaperPerPage, 2)} (inc. waste ${params.paperWaste}%).`;
+        `1 lembar A4 = ${sheetQtyText} hal ${params.pageSizeKey} (${printModeLabel}). Biaya kertas/hal: ${formatRupiah(netPaperPerPage, 2)} (inc. waste ${params.paperWaste}%).`;
 
-      // Info skala luas tinta terhadap A5
+      // Update judul & info bagian B agar mengikuti ukuran halaman yang dipilih pada bagian A
+      const sizeDisplayName = params.pageSizeKey === 'CUSTOM'
+        ? `Custom (${params.widthMm} × ${params.heightMm} mm)`
+        : `${params.pageSizeKey} (${params.widthMm} × ${params.heightMm} mm)`;
+      document.getElementById('inkSectionLabel').textContent =
+        `B. Tarif Tinta CMYK (Coverage 100% per Warna di ${params.pageSizeKey})`;
       document.getElementById('scaleAreaInfo').textContent =
-        `Skala luas halaman terhadap A5: ${formatNumber(params.inkAreaScale, 2)}x (Tarif full 100% ukuran ini: HP ${formatRupiah(params.fullInkCostBW * params.inkAreaScale)} | Warna ${formatRupiah(params.fullInkCostColor * params.inkAreaScale)}).`;
+        `Acuan tarif tinta mengikuti ukuran A: 1 halaman penuh ${sizeDisplayName}.`;
+
+      // Update info ringkas Cover di panel kiri
+      const coverHelperEl = document.getElementById('coverSummaryHelper');
+      if (coverHelperEl) {
+        if (params.enableCover) {
+          coverHelperEl.textContent =
+            `Total Cover & Jilid / Buku: ${formatRupiah(params.coverTotalPerBook, 0)} (Tinta Cover: ${formatRupiah(params.coverInkCost, 0)})`;
+        } else {
+          coverHelperEl.textContent = 'Perhitungan cover dinonaktifkan (Rp 0)';
+        }
+      }
 
       // Update legenda grafik sesuai ambang input
       document.getElementById('chartLegend').innerHTML = `
-        <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Teks (0–${params.threshText}%)</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Warna Ringan (&gt;${params.threshText}–${params.threshLight}%)</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span>Warna Sedang (&gt;${params.threshLight}–${params.threshMedium}%)</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Blok Warna Penuh (&gt;${params.threshMedium}%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>Ringan (0–${params.threshText}%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>Sedang (&gt;${params.threshText}–${params.threshLight}%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span>Tinggi (&gt;${params.threshLight}–${params.threshMedium}%)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>Sangat Tinggi (&gt;${params.threshMedium}%)</span>
       `;
     }
 
@@ -1786,8 +2215,14 @@
 
       state.calculatedPages = state.rawPages.map(raw => {
         const cat = getCategoryInfo(raw.coverage, params);
-        const baseFullInk = raw.isColor ? params.fullInkCostColor : params.fullInkCostBW;
-        const inkCost = (raw.coverage / 100) * baseFullInk * params.inkAreaScale;
+
+        // Hitung biaya masing-masing kanal CMYK
+        const inkCostC = (raw.c / 100) * params.fullInkCostC * params.inkAreaScale;
+        const inkCostM = (raw.m / 100) * params.fullInkCostM * params.inkAreaScale;
+        const inkCostY = (raw.y / 100) * params.fullInkCostY * params.inkAreaScale;
+        const inkCostK = (raw.k / 100) * params.fullInkCostK * params.inkAreaScale;
+        const inkCost = inkCostC + inkCostM + inkCostY + inkCostK;
+
         const paperCost = paperCostPerPage;
         const overheadCost = params.overheadPerPage;
         const subtotal = inkCost + paperCost + overheadCost;
@@ -1797,6 +2232,10 @@
           category: cat.name,
           badgeClass: cat.badgeClass,
           barColor: cat.color,
+          inkCostC,
+          inkCostM,
+          inkCostY,
+          inkCostK,
           inkCost,
           paperCost,
           overheadCost,
@@ -1824,10 +2263,21 @@
       const avgCoverage = totalPages > 0 ? totalCoverage / totalPages : 0;
       const totalEHP = totalCoverage / 100;
 
-      const totalInk = pages.reduce((acc, p) => acc + p.inkCost, 0);
+      const totalInkC = pages.reduce((acc, p) => acc + p.inkCostC, 0);
+      const totalInkM = pages.reduce((acc, p) => acc + p.inkCostM, 0);
+      const totalInkY = pages.reduce((acc, p) => acc + p.inkCostY, 0);
+      const totalInkK = pages.reduce((acc, p) => acc + p.inkCostK, 0);
+      const totalInk = totalInkC + totalInkM + totalInkY + totalInkK;
+
       const totalPaper = pages.reduce((acc, p) => acc + p.paperCost, 0);
       const totalOverhead = pages.reduce((acc, p) => acc + p.overheadCost, 0);
-      const grandTotalPerBook = totalInk + totalPaper + totalOverhead;
+      const contentTotalPerBook = totalInk + totalPaper + totalOverhead;
+      const contentTotalOrder = contentTotalPerBook * params.bookCopies;
+
+      const coverPerBook = params.coverTotalPerBook;
+      const coverTotalOrder = coverPerBook * params.bookCopies;
+
+      const grandTotalPerBook = contentTotalPerBook + coverPerBook;
       const grandTotalOrder = grandTotalPerBook * params.bookCopies;
 
       const netSheetsA4 = totalPages > 0
@@ -1842,7 +2292,7 @@
 
       document.getElementById('sumTotalInk').textContent = formatRupiah(totalInk, 0);
       document.getElementById('sumAvgInk').textContent =
-        `Rata-rata ${formatRupiah(totalPages > 0 ? totalInk / totalPages : 0, 0)} / hal`;
+        `C: ${formatRupiah(totalInkC, 0)} | M: ${formatRupiah(totalInkM, 0)} | Y: ${formatRupiah(totalInkY, 0)} | K: ${formatRupiah(totalInkK, 0)}`;
 
       document.getElementById('sumTotalPaper').textContent = formatRupiah(totalPaper, 0);
       document.getElementById('sumSheetsNeeded').textContent =
@@ -1850,6 +2300,15 @@
 
       document.getElementById('sumTotalOverhead').textContent = formatRupiah(totalOverhead, 0);
       document.getElementById('sumOverheadRate').textContent = `${formatRupiah(params.overheadPerPage, 0)} / halaman`;
+
+      document.getElementById('sumTotalCover').textContent = formatRupiah(coverPerBook, 0);
+      document.getElementById('sumCoverBreakdown').textContent = params.enableCover
+        ? `Tinta: ${formatRupiah(params.coverInkCost, 0)} • Oplah ${params.bookCopies}: ${formatRupiah(coverTotalOrder, 0)}`
+        : 'Cover tidak dihitung';
+
+      document.getElementById('sumContentTotal').textContent = formatRupiah(contentTotalPerBook, 0);
+      document.getElementById('sumContentOrder').textContent =
+        `Oplah ${params.bookCopies} buku: ${formatRupiah(contentTotalOrder, 0)}`;
 
       document.getElementById('sumGrandTotal').textContent = formatRupiah(grandTotalPerBook, 0);
       document.getElementById('sumOrderTotal').textContent =
@@ -1920,7 +2379,7 @@
                 />
                 <div>
                   <strong>#${p.pageNum}</strong>
-                  <div style="font-size:0.72rem; color:var(--text-muted); max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${p.sourceName}">
+                  <div class="page-source-name" title="${p.sourceName}">
                     ${p.sourceName}
                   </div>
                 </div>
@@ -1935,27 +2394,44 @@
                 </div>
               </div>
             </td>
+            <td>
+              <div class="cmyk-pills">
+                <span class="cmyk-pill cmyk-c" title="Cyan: ${formatRupiah(p.inkCostC, 0)}">C:${formatNumber(p.c, 1)}%</span>
+                <span class="cmyk-pill cmyk-m" title="Magenta: ${formatRupiah(p.inkCostM, 0)}">M:${formatNumber(p.m, 1)}%</span>
+                <span class="cmyk-pill cmyk-y" title="Yellow: ${formatRupiah(p.inkCostY, 0)}">Y:${formatNumber(p.y, 1)}%</span>
+                <span class="cmyk-pill cmyk-k" title="Black: ${formatRupiah(p.inkCostK, 0)}">K:${formatNumber(p.k, 1)}%</span>
+              </div>
+            </td>
             <td><span class="badge ${p.badgeClass}">${p.category}</span></td>
-            <td class="num">${formatRupiah(p.inkCost, 0)}</td>
+            <td class="num" title="C: ${formatRupiah(p.inkCostC)} | M: ${formatRupiah(p.inkCostM)} | Y: ${formatRupiah(p.inkCostY)} | K: ${formatRupiah(p.inkCostK)}">
+              ${formatRupiah(p.inkCost, 0)}
+            </td>
             <td class="num">${formatRupiah(p.paperCost, 0)}</td>
             <td class="num"><strong>${formatRupiah(p.subtotal, 0)}</strong></td>
           </tr>
         `;
       }).join('');
 
-      tbody.innerHTML = rowsHtml || `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-muted);">Tidak ada halaman pada kategori "${filterCat}".</td></tr>`;
+      tbody.innerHTML = rowsHtml || `<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--text-muted);">Tidak ada halaman pada kategori "${filterCat}".</td></tr>`;
 
       // Hitung baris total untuk data yang ditampilkan
       const sumCov = filtered.reduce((s, p) => s + p.coverage, 0);
       const avgCov = filtered.length > 0 ? sumCov / filtered.length : 0;
+      const avgC = filtered.length > 0 ? filtered.reduce((s, p) => s + p.c, 0) / filtered.length : 0;
+      const avgM = filtered.length > 0 ? filtered.reduce((s, p) => s + p.m, 0) / filtered.length : 0;
+      const avgY = filtered.length > 0 ? filtered.reduce((s, p) => s + p.y, 0) / filtered.length : 0;
+      const avgK = filtered.length > 0 ? filtered.reduce((s, p) => s + p.k, 0) / filtered.length : 0;
       const sumInk = filtered.reduce((s, p) => s + p.inkCost, 0);
       const sumPaper = filtered.reduce((s, p) => s + p.paperCost, 0);
       const sumSub = filtered.reduce((s, p) => s + p.subtotal, 0);
 
       tfoot.innerHTML = `
         <tr>
-          <td colspan="2">TOTAL (${filtered.length} halaman${filterCat !== 'ALL' ? ' terfilter' : ''})</td>
+          <td colspan="2">TOTAL (${filtered.length} hal${filterCat !== 'ALL' ? ' terfilter' : ''})</td>
           <td class="num">Rata2: ${formatNumber(avgCov, 2)}%</td>
+          <td style="font-size:0.74rem; color:#475569;">
+            Rata2 C:${formatNumber(avgC, 1)}% M:${formatNumber(avgM, 1)}% Y:${formatNumber(avgY, 1)}% K:${formatNumber(avgK, 1)}%
+          </td>
           <td>EHP: ${formatNumber(sumCov / 100, 2)}</td>
           <td class="num">${formatRupiah(sumInk, 0)}</td>
           <td class="num">${formatRupiah(sumPaper, 0)}</td>
@@ -2104,9 +2580,17 @@
         'No Halaman',
         'Sumber File',
         'Jenis',
-        'Coverage (%)',
+        'Total Coverage (%)',
+        'Cyan (%)',
+        'Magenta (%)',
+        'Yellow (%)',
+        'Black/K (%)',
         'Kategori',
-        'Biaya Tinta (Rp)',
+        'Biaya Cyan (Rp)',
+        'Biaya Magenta (Rp)',
+        'Biaya Yellow (Rp)',
+        'Biaya Black (Rp)',
+        'Total Biaya Tinta (Rp)',
         'Biaya Kertas (Rp)',
         'Overhead (Rp)',
         'Subtotal (Rp)'
@@ -2119,7 +2603,15 @@
           `"${(p.sourceName || '').replace(/"/g, '""')}"`,
           p.isColor ? 'Warna' : 'Hitam Putih',
           p.coverage.toFixed(2),
+          p.c.toFixed(2),
+          p.m.toFixed(2),
+          p.y.toFixed(2),
+          p.k.toFixed(2),
           `"${p.category}"`,
+          Math.round(p.inkCostC),
+          Math.round(p.inkCostM),
+          Math.round(p.inkCostY),
+          Math.round(p.inkCostK),
           Math.round(p.inkCost),
           Math.round(p.paperCost),
           Math.round(p.overheadCost),
@@ -2128,7 +2620,7 @@
         lines.push(row.join(','));
       });
 
-      triggerDownload('rincian-coverage-tinta.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+      triggerDownload('rincian-coverage-cmyk.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
     }
 
     function exportSummaryText() {
@@ -2141,20 +2633,33 @@
       const totalCov = pages.reduce((s, p) => s + p.coverage, 0);
       const avgCov = totalCov / totalPages;
       const totalEHP = totalCov / 100;
-      const totalInk = pages.reduce((s, p) => s + p.inkCost, 0);
+
+      const totalInkC = pages.reduce((s, p) => s + p.inkCostC, 0);
+      const totalInkM = pages.reduce((s, p) => s + p.inkCostM, 0);
+      const totalInkY = pages.reduce((s, p) => s + p.inkCostY, 0);
+      const totalInkK = pages.reduce((s, p) => s + p.inkCostK, 0);
+      const totalInk = totalInkC + totalInkM + totalInkY + totalInkK;
+
+      const ehpC = pages.reduce((s, p) => s + p.c, 0) / 100;
+      const ehpM = pages.reduce((s, p) => s + p.m, 0) / 100;
+      const ehpY = pages.reduce((s, p) => s + p.y, 0) / 100;
+      const ehpK = pages.reduce((s, p) => s + p.k, 0) / 100;
+
       const totalPaper = pages.reduce((s, p) => s + p.paperCost, 0);
       const totalOverhead = pages.reduce((s, p) => s + p.overheadCost, 0);
-      const grandTotal = totalInk + totalPaper + totalOverhead;
+      const contentTotal = totalInk + totalPaper + totalOverhead;
+      const coverTotal = params.coverTotalPerBook;
+      const grandTotal = contentTotal + coverTotal;
 
       // Hitung jumlah per kategori
-      const catCounts = { 'Teks': 0, 'Warna ringan': 0, 'Warna sedang': 0, 'Blok warna penuh': 0 };
+      const catCounts = { 'Ringan': 0, 'Sedang': 0, 'Tinggi': 0, 'Sangat tinggi': 0 };
       pages.forEach(p => {
         if (catCounts[p.category] !== undefined) catCounts[p.category]++;
       });
 
       const report = [
         '====================================================',
-        'RINGKASAN ANALISIS COVERAGE TINTA & BIAYA CETAK BUKU',
+        'RINGKASAN ANALISIS COVERAGE CMYK & BIAYA CETAK BUKU',
         '====================================================',
         `Tanggal Analisis   : ${new Date().toLocaleString('id-ID')}`,
         `Ukuran Halaman     : ${params.pageSizeKey} (${params.widthMm} x ${params.heightMm} mm)`,
@@ -2162,26 +2667,48 @@
         `Harga Kertas A4    : ${formatRupiah(params.paperPriceA4)} / lembar (Waste ${params.paperWaste}%)`,
         `Oplah Cetak        : ${params.bookCopies} buku`,
         '',
-        '--- STATISTIK HALAMAN ---',
+        '--- STATISTIK HALAMAN ISIAN ---',
         `Total Halaman      : ${totalPages} halaman (${bwCount} Hitam Putih, ${colorCount} Warna)`,
         `Rata-rata Coverage : ${formatNumber(avgCov, 2)}%`,
-        `Total EHP          : ${formatNumber(totalEHP, 2)} halaman penuh`,
+        `Total EHP Gabungan : ${formatNumber(totalEHP, 2)} halaman penuh`,
+        `EHP per Warna CMYK : C = ${formatNumber(ehpC, 2)} | M = ${formatNumber(ehpM, 2)} | Y = ${formatNumber(ehpY, 2)} | K = ${formatNumber(ehpK, 2)} hal penuh`,
         `Distribusi Kategori:`,
-        `  - Teks (0-${params.threshText}%)              : ${catCounts['Teks']} hal`,
-        `  - Warna ringan (>${params.threshText}-${params.threshLight}%)     : ${catCounts['Warna ringan']} hal`,
-        `  - Warna sedang (>${params.threshLight}-${params.threshMedium}%)     : ${catCounts['Warna sedang']} hal`,
-        `  - Blok warna penuh (>${params.threshMedium}%)   : ${catCounts['Blok warna penuh']} hal`,
+        `  - Ringan (0-${params.threshText}%)              : ${catCounts['Ringan']} hal`,
+        `  - Sedang (>${params.threshText}-${params.threshLight}%)          : ${catCounts['Sedang']} hal`,
+        `  - Tinggi (>${params.threshLight}-${params.threshMedium}%)          : ${catCounts['Tinggi']} hal`,
+        `  - Sangat tinggi (>${params.threshMedium}%)       : ${catCounts['Sangat tinggi']} hal`,
         '',
-        '--- ESTIMASI BIAYA ---',
-        `Total Biaya Tinta  : ${formatRupiah(totalInk)}`,
-        `Total Biaya Kertas : ${formatRupiah(totalPaper)}`,
+        '--- ESTIMASI BIAYA ISIAN BUKU (PER BUKU) ---',
+        `Tinta Cyan (C)     : ${formatRupiah(totalInkC)}`,
+        `Tinta Magenta (M)  : ${formatRupiah(totalInkM)}`,
+        `Tinta Yellow (Y)   : ${formatRupiah(totalInkY)}`,
+        `Tinta Black (K)    : ${formatRupiah(totalInkK)}`,
+        `Total Tinta Isian  : ${formatRupiah(totalInk)}`,
+        `Total Kertas Isian : ${formatRupiah(totalPaper)}`,
         `Total Overhead     : ${formatRupiah(totalOverhead)}`,
+        `Subtotal Isian     : ${formatRupiah(contentTotal)}`,
+        '',
+        '--- ESTIMASI BIAYA COVER & JILID (PER BUKU) ---',
+        ...(params.enableCover ? [
+          `Kertas Cover       : ${formatRupiah(params.coverPaperCost)}`,
+          `Laminasi Cover     : ${formatRupiah(params.coverLaminationCost)}`,
+          `Ongkos Jilid       : ${formatRupiah(params.coverBindingCost)}`,
+          `Finishing Lain     : ${formatRupiah(params.coverOtherCost)}`,
+          `Tinta Cover        : ${formatRupiah(params.coverInkCost)}`,
+          `Subtotal Cover     : ${formatRupiah(coverTotal)}`
+        ] : [
+          `Status Cover       : Tidak dihitung (Rp 0)`
+        ]),
+        '',
+        '--- TOTAL KESELURUHAN ---',
         `GRAND TOTAL (1 Bk) : ${formatRupiah(grandTotal)}`,
+        `TOTAL ISIAN (${params.bookCopies} Bk): ${formatRupiah(contentTotal * params.bookCopies)}`,
+        `TOTAL COVER (${params.bookCopies} Bk): ${formatRupiah(coverTotal * params.bookCopies)}`,
         `TOTAL OPLAH (${params.bookCopies} Bk): ${formatRupiah(grandTotal * params.bookCopies)}`,
         '===================================================='
       ].join('\n');
 
-      triggerDownload('ringkasan-biaya-cetak.txt', report, 'text/plain;charset=utf-8;');
+      triggerDownload('ringkasan-biaya-cetak-cmyk.txt', report, 'text/plain;charset=utf-8;');
     }
 
     /**
@@ -2207,18 +2734,43 @@
       document.querySelector('input[name="inkMode"][value="direct"]').checked = true;
       document.getElementById('inkDirectInputs').classList.remove('hidden');
       document.getElementById('inkMlInputs').classList.add('hidden');
-      document.getElementById('inkCostBW').value = CONFIG.DEFAULT_INK_COST_BW;
-      document.getElementById('inkCostColor').value = CONFIG.DEFAULT_INK_COST_COLOR;
-      document.getElementById('inkMlBW').value = CONFIG.DEFAULT_INK_ML_BW;
-      document.getElementById('inkPricePerMlBW').value = CONFIG.DEFAULT_INK_PRICE_ML_BW;
-      document.getElementById('inkMlColor').value = CONFIG.DEFAULT_INK_ML_COLOR;
-      document.getElementById('inkPricePerMlColor').value = CONFIG.DEFAULT_INK_PRICE_ML_COLOR;
+      document.getElementById('inkCostC').value = CONFIG.DEFAULT_INK_COST_C;
+      document.getElementById('inkCostM').value = CONFIG.DEFAULT_INK_COST_M;
+      document.getElementById('inkCostY').value = CONFIG.DEFAULT_INK_COST_Y;
+      document.getElementById('inkCostK').value = CONFIG.DEFAULT_INK_COST_K;
 
+      document.getElementById('inkMlC').value = CONFIG.DEFAULT_INK_ML_C;
+      document.getElementById('inkPricePerMlC').value = CONFIG.DEFAULT_INK_PRICE_ML_C;
+      document.getElementById('inkMlM').value = CONFIG.DEFAULT_INK_ML_M;
+      document.getElementById('inkPricePerMlM').value = CONFIG.DEFAULT_INK_PRICE_ML_M;
+      document.getElementById('inkMlY').value = CONFIG.DEFAULT_INK_ML_Y;
+      document.getElementById('inkPricePerMlY').value = CONFIG.DEFAULT_INK_PRICE_ML_Y;
+      document.getElementById('inkMlK').value = CONFIG.DEFAULT_INK_ML_K;
+      document.getElementById('inkPricePerMlK').value = CONFIG.DEFAULT_INK_PRICE_ML_K;
+
+      document.getElementById('threshText').value = 15;
       document.getElementById('threshText').value = CONFIG.DEFAULT_THRESH_TEXT;
       document.getElementById('threshLight').value = CONFIG.DEFAULT_THRESH_LIGHT;
       document.getElementById('threshMedium').value = CONFIG.DEFAULT_THRESH_MEDIUM;
       document.getElementById('overheadPerPage').value = CONFIG.DEFAULT_OVERHEAD_PER_PAGE;
       document.getElementById('filterCategory').value = 'ALL';
+
+      document.getElementById('enableCover').checked = CONFIG.DEFAULT_COVER_ENABLED;
+      document.getElementById('coverInputsWrapper').classList.toggle('hidden', !CONFIG.DEFAULT_COVER_ENABLED);
+      document.getElementById('coverPaperCost').value = CONFIG.DEFAULT_COVER_PAPER_COST;
+      document.getElementById('coverLaminationCost').value = CONFIG.DEFAULT_COVER_LAMINATION_COST;
+      document.getElementById('coverBindingCost').value = CONFIG.DEFAULT_COVER_BINDING_COST;
+      document.getElementById('coverOtherCost').value = CONFIG.DEFAULT_COVER_OTHER_COST;
+      document.querySelector('input[name="coverInkMode"][value="cmyk"]').checked = true;
+      document.getElementById('coverInkCmykInputs').classList.remove('hidden');
+      document.getElementById('coverInkFlatInputs').classList.add('hidden');
+      document.getElementById('coverAreaMultiplier').value = CONFIG.DEFAULT_COVER_AREA_MULT;
+      document.getElementById('coverCovC').value = CONFIG.DEFAULT_COVER_COV_C;
+      document.getElementById('coverCovM').value = CONFIG.DEFAULT_COVER_COV_M;
+      document.getElementById('coverCovY').value = CONFIG.DEFAULT_COVER_COV_Y;
+      document.getElementById('coverCovK').value = CONFIG.DEFAULT_COVER_COV_K;
+      document.getElementById('coverInkFlatCost').value = CONFIG.DEFAULT_COVER_INK_FLAT;
+      clearCoverFile();
 
       state.files = [];
       state.rawPages = [];
@@ -2261,71 +2813,35 @@
         }
       });
 
-      // Analisis ulang jika user mengubah kualitas render / crop margin
-      document.getElementById('btnReanalyze').addEventListener('click', () => {
-        if (state.files.length > 0) {
-          processUploadedFiles(state.files);
+      // Klik & Drag-Drop Upload Khusus Cover
+      const coverDropZone = document.getElementById('coverDropZone');
+      const coverFileInput = document.getElementById('coverFileInput');
+      coverDropZone.addEventListener('click', () => coverFileInput.click());
+      coverFileInput.addEventListener('change', e => {
+        if (e.target.files && e.target.files.length > 0) {
+          processCoverFiles(e.target.files);
         }
       });
-
-      // Toggle ukuran custom
-      document.getElementById('pageSize').addEventListener('change', e => {
-        const isCustom = e.target.value === 'CUSTOM';
-        document.getElementById('customSizeRow').classList.toggle('hidden', !isCustom);
-        recalculateAndRender();
+      coverDropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        coverDropZone.classList.add('dragover');
       });
-
-      // Toggle mode tinta (Rp langsung vs ml)
-      document.querySelectorAll('input[name="inkMode"]').forEach(radio => {
-        radio.addEventListener('change', e => {
-          const isDirect = e.target.value === 'direct';
-          document.getElementById('inkDirectInputs').classList.toggle('hidden', !isDirect);
-          document.getElementById('inkMlInputs').classList.toggle('hidden', isDirect);
-          recalculateAndRender();
-        });
-      });
-
-      // Recalculate otomatis saat ada perubahan parameter biaya/kertas/ambang
-      const liveInputs = [
-        'bookCopies', 'printMode', 'customWidth', 'customHeight',
-        'paperPriceA4', 'paperWaste', 'inkCostBW', 'inkCostColor',
-        'inkMlBW', 'inkPricePerMlBW', 'inkMlColor', 'inkPricePerMlColor',
-        'threshText', 'threshLight', 'threshMedium', 'overheadPerPage', 'filterCategory'
-      ];
-      liveInputs.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener('input', recalculateAndRender);
-          el.addEventListener('change', recalculateAndRender);
+      coverDropZone.addEventListener('dragleave', () => coverDropZone.classList.remove('dragover'));
+      coverDropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        coverDropZone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+          processCoverFiles(e.dataTransfer.files);
         }
       });
-
-      // Sorting kolom tabel
-      document.querySelectorAll('th.sortable').forEach(th => {
-        th.addEventListener('click', () => {
-          const field = th.getAttribute('data-sort');
-          if (state.sortField === field) {
-            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
-          } else {
-            state.sortField = field;
-            state.sortDir = field === 'coverage' || field === 'subtotal' || field === 'inkCost' ? 'desc' : 'asc';
-          }
-          renderTable(state.calculatedPages, getParams());
-        });
-      });
-
-      // Modal Preview Thumbnail
-      document.getElementById('pagesTableBody').addEventListener('click', e => {
-        const img = e.target.closest('.thumb-img');
-        if (!img) return;
-        const pageNum = parseInt(img.getAttribute('data-page'), 10);
-        const pageObj = state.calculatedPages.find(p => p.pageNum === pageNum);
-        if (!pageObj) return;
-
-        document.getElementById('modalTitle').textContent = `Halaman #${pageObj.pageNum} — ${pageObj.sourceName}`;
-        document.getElementById('modalImage').src = pageObj.thumbUrl;
+      document.getElementById('btnClearCoverFile').addEventListener('click', clearCoverFile);
+      document.getElementById('coverThumbImg').addEventListener('click', () => {
+        if (!state.coverFileAnalysis) return;
+        const c = state.coverFileAnalysis;
+        document.getElementById('modalTitle').textContent = `Preview Cover — ${c.fileName}`;
+        document.getElementById('modalImage').src = c.thumbUrl;
         document.getElementById('modalMeta').textContent =
-          `Jenis: ${pageObj.isColor ? 'Warna' : 'Hitam Putih'} | Coverage: ${formatNumber(pageObj.coverage, 2)}% (${pageObj.category}) | Subtotal: ${formatRupiah(pageObj.subtotal)}`;
+          `Rata-rata Coverage Cover: ${formatNumber(c.coverage, 2)}% (C:${formatNumber(c.c, 1)}% M:${formatNumber(c.m, 1)}% Y:${formatNumber(c.y, 1)}% K:${formatNumber(c.k, 1)}%)`;
         document.getElementById('previewModal').classList.add('show');
       });
 
@@ -2336,6 +2852,96 @@
         if (e.target.id === 'previewModal') {
           document.getElementById('previewModal').classList.remove('show');
         }
+      });
+
+      // Tombol analisis ulang file yang sudah diunggah
+      document.getElementById('btnReanalyze').addEventListener('click', () => {
+        if (state.files && state.files.length > 0) {
+          processUploadedFiles(state.files);
+        }
+      });
+
+      // Perubahan ukuran halaman & mode tinta/cover
+      document.getElementById('pageSize').addEventListener('change', e => {
+        document.getElementById('customSizeRow').classList.toggle('hidden', e.target.value !== 'CUSTOM');
+        recalculateAndRender();
+      });
+
+      document.querySelectorAll('input[name="inkMode"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const isDirect = document.querySelector('input[name="inkMode"]:checked').value === 'direct';
+          document.getElementById('inkDirectInputs').classList.toggle('hidden', !isDirect);
+          document.getElementById('inkMlInputs').classList.toggle('hidden', isDirect);
+          recalculateAndRender();
+        });
+      });
+
+      document.getElementById('enableCover').addEventListener('change', e => {
+        document.getElementById('coverInputsWrapper').classList.toggle('hidden', !e.target.checked);
+        recalculateAndRender();
+      });
+
+      document.querySelectorAll('input[name="coverInkMode"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const isCmyk = document.querySelector('input[name="coverInkMode"]:checked').value === 'cmyk';
+          document.getElementById('coverInkCmykInputs').classList.toggle('hidden', !isCmyk);
+          document.getElementById('coverInkFlatInputs').classList.toggle('hidden', isCmyk);
+          recalculateAndRender();
+        });
+      });
+
+      // Perhitungan ulang real-time untuk seluruh input angka/select parameter
+      const paramIds = [
+        'bookCopies', 'printMode', 'customWidth', 'customHeight',
+        'paperPriceA4', 'paperWaste',
+        'inkCostC', 'inkCostM', 'inkCostY', 'inkCostK',
+        'inkMlC', 'inkPricePerMlC', 'inkMlM', 'inkPricePerMlM',
+        'inkMlY', 'inkPricePerMlY', 'inkMlK', 'inkPricePerMlK',
+        'threshText', 'threshLight', 'threshMedium',
+        'overheadPerPage',
+        'coverPaperCost', 'coverLaminationCost', 'coverBindingCost', 'coverOtherCost',
+        'coverAreaMultiplier', 'coverCovC', 'coverCovM', 'coverCovY', 'coverCovK',
+        'coverInkFlatCost'
+      ];
+      paramIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', recalculateAndRender);
+          el.addEventListener('change', recalculateAndRender);
+        }
+      });
+
+      // Filter kategori & sorting kolom tabel
+      document.getElementById('filterCategory').addEventListener('change', () => {
+        renderTable(state.calculatedPages, getParams());
+      });
+
+      document.querySelectorAll('th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const field = th.getAttribute('data-sort');
+          if (!field) return;
+          if (state.sortField === field) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortField = field;
+            state.sortDir = field === 'pageNum' ? 'asc' : 'desc';
+          }
+          renderTable(state.calculatedPages, getParams());
+        });
+      });
+
+      // Klik thumbnail di tabel untuk membuka modal preview
+      document.getElementById('pagesTableBody').addEventListener('click', e => {
+        const thumb = e.target.closest('.thumb-img');
+        if (!thumb) return;
+        const pageNum = parseInt(thumb.getAttribute('data-page'), 10);
+        const pageObj = state.calculatedPages.find(p => p.pageNum === pageNum);
+        if (!pageObj) return;
+        document.getElementById('modalTitle').textContent = `Preview Halaman #${pageObj.pageNum} — ${pageObj.sourceName}`;
+        document.getElementById('modalImage').src = pageObj.thumbUrl;
+        document.getElementById('modalMeta').textContent =
+          `Jenis: ${pageObj.isColor ? 'Warna' : 'Hitam Putih'} • Coverage: ${formatNumber(pageObj.coverage, 2)}% (C:${formatNumber(pageObj.c, 1)}% M:${formatNumber(pageObj.m, 1)}% Y:${formatNumber(pageObj.y, 1)}% K:${formatNumber(pageObj.k, 1)}%) • Subtotal: ${formatRupiah(pageObj.subtotal, 0)}`;
+        document.getElementById('previewModal').classList.add('show');
       });
 
       // Tombol aksi utama

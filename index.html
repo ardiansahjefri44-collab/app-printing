@@ -3687,45 +3687,49 @@
       y += totalBoxH + 12;
 
       // Tabel Rapi Harga Akhir per Buku (Setelah Diskon)
-      const perBookHeaderH = 30;
-      const perBookRowH = discountTotal > 0 ? 32 : 28;
-      const perBookTableH = perBookHeaderH + perBookRows.length * perBookRowH;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(pad, y, contentW, perBookTableH);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.strokeRect(pad, y, contentW, perBookTableH);
+      if (discountTotal > 0) {
+        const perBookHeaderH = 30;
+        const perBookRowH = 32;
+        const perBookTableH = perBookHeaderH + perBookRows.length * perBookRowH;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(pad, y, contentW, perBookTableH);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(pad, y, contentW, perBookTableH);
 
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(pad, y, contentW, perBookHeaderH);
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#0f172a';
-      ctx.font = `bold ${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
-      ctx.fillText('Rincian Harga Akhir per Buku (Setelah Diskon)', pad + 12, y + 20);
-      ctx.textAlign = 'right';
-      ctx.fillText('Harga / Buku', canvas.width - pad - 12, y + 20);
-
-      let pby = y + perBookHeaderH;
-      perBookRows.forEach(row => {
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.beginPath();
-        ctx.moveTo(pad, pby);
-        ctx.lineTo(pad + contentW, pby);
-        ctx.stroke();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(pad, y, contentW, perBookHeaderH);
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#334155';
-        ctx.font = `${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
-        const rowLabel = row.unitDisc > 0
-          ? `${row.label} [pot. ${formatRupiah(row.unitDisc)}/buku]`
-          : row.label;
-        ctx.fillText(rowLabel, pad + 12, pby + (discountTotal > 0 ? 21 : 19));
-        ctx.textAlign = 'right';
         ctx.fillStyle = '#0f172a';
-        ctx.font = `bold ${isMobile ? 14 : 13.5}px system-ui, sans-serif`;
-        ctx.fillText(`${formatRupiah(row.netUnit)} / buku`, canvas.width - pad - 12, pby + (discountTotal > 0 ? 21 : 19));
-        pby += perBookRowH;
-      });
+        ctx.font = `bold ${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
+        ctx.fillText('Rincian Harga Akhir per Buku (Setelah Diskon)', pad + 12, y + 20);
+        ctx.textAlign = 'right';
+        ctx.fillText('Harga / Buku', canvas.width - pad - 12, y + 20);
 
-      y += perBookTableH + 22;
+        let pby = y + perBookHeaderH;
+        perBookRows.forEach(row => {
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.moveTo(pad, pby);
+          ctx.lineTo(pad + contentW, pby);
+          ctx.stroke();
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#334155';
+          ctx.font = `${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
+          const rowLabel = row.unitDisc > 0
+            ? `${row.label} [pot. ${formatRupiah(row.unitDisc)}/buku]`
+            : row.label;
+          ctx.fillText(rowLabel, pad + 12, pby + 21);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `bold ${isMobile ? 14 : 13.5}px system-ui, sans-serif`;
+          ctx.fillText(`${formatRupiah(row.netUnit)} / buku`, canvas.width - pad - 12, pby + 21);
+          pby += perBookRowH;
+        });
+
+        y += perBookTableH + 22;
+      } else {
+        y += 10;
+      }
 
       // Nomor Rekening Pembayaran
       if (bankAccount) {

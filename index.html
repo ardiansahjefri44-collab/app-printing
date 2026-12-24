@@ -2266,7 +2266,8 @@
           'sellPriceCover', 'sellExtraPerBook', 'bookCopies', 'analysisQuality', 'cropMargin',
           'receiptStoreName', 'receiptStoreContact', 'receiptBuyerName', 'receiptBuyerPhone',
           'receiptPaymentStatus', 'receiptDpAmount', 'receiptLayoutStyle', 'receiptNotes',
-          'receiptDiscount', 'receiptShipping'
+          'receiptDiscount', 'receiptShipping',
+          'receiptSizeMode', 'receiptDiscountMode', 'receiptBankAccount'
         ];
         const data = {};
         ids.forEach(id => {
@@ -2293,58 +2294,70 @@
       const ym = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
       let seq = 1;
       try {
-        const raw = localStorage.getItem(INVOICE_SEQ_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.ym === ym) seq = (parsed.seq || 0) + 1;
+        const raw = JSON.parse(localStorage.getItem(INVOICE_SEQ_KEY) || '{}');
+        if (raw && raw.ym === ym && Number.isFinite(raw.seq)) {
+          seq = raw.seq + 1;
         }
       } catch (e) {}
       return `INV/${ym}/${String(seq).padStart(3, '0')}`;
     }
 
-    function commitInvoiceSeq(invNo) {
+    function commitInvoiceSeq(invoiceNo) {
       const now = new Date();
       const ym = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+      let seq = 1;
       try {
-        const raw = localStorage.getItem(INVOICE_SEQ_KEY);
-        let seq = 1;
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.ym === ym) seq = (parsed.seq || 0) + 1;
+        const raw = JSON.parse(localStorage.getItem(INVOICE_SEQ_KEY) || '{}');
+        if (raw && raw.ym === ym && Number.isFinite(raw.seq)) {
+          seq = raw.seq + 1;
         }
-        if (String(invNo || '').includes(ym)) {
-          localStorage.setItem(INVOICE_SEQ_KEY, JSON.stringify({ ym, seq }));
+      } catch (e) {}
+      const match = String(invoiceNo || '').match(/(\d+)$/);
+      if (match) {
+        const parsedSeq = parseInt(match[1], 10);
+        if (Number.isFinite(parsedSeq) && parsedSeq >= seq) {
+          seq = parsedSeq;
         }
+      }
+      try {
+        localStorage.setItem(INVOICE_SEQ_KEY, JSON.stringify({ ym, seq }));
       } catch (e) {}
     }
 
     function updateCartUI() {
       const badge = document.getElementById('cartCountBadge');
-      const countEl = document.getElementById('receiptCartCount');
-      const sec = document.getElementById('receiptCartSection');
-      const list = document.getElementById('receiptCartList');
       if (badge) badge.textContent = String(receiptCart.length);
+
+      const section = document.getElementById('receiptCartSection');
+      const countEl = document.getElementById('receiptCartCount');
+      const list = document.getElementById('receiptCartList');
       if (countEl) countEl.textContent = String(receiptCart.length);
-      if (sec) sec.classList.toggle('hidden', receiptCart.length === 0);
-      if (list) {
-        list.innerHTML = receiptCart.map((it, idx) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px; background:#f8fafc; font-size:0.82rem;">
-            <div style="min-width:0; flex:1;">
-              <strong>${idx + 1}. ${it.title}</strong><br/>
-              <span style="color:#475569;">${it.pageDimLabel} (${it.printMode === 'duplex' ? 'Duplex' : 'Simplex'}) • ${it.copies} eks • ${it.pageCount} hal (HP: ${it.bwCount}, Warna: ${it.colorCount}) • ${formatRupiah(it.sellOrder)}</span>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm btn-remove-cart" data-id="${it.id}" style="padding:2px 7px;">✕</button>
-          </div>
-        `).join('');
-        list.querySelectorAll('.btn-remove-cart').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-id');
-            receiptCart = receiptCart.filter(x => x.id !== id);
-            updateCartUI();
-            renderSummary();
-          });
-        });
+      if (!section || !list) return;
+
+      if (receiptCart.length === 0) {
+        section.classList.add('hidden');
+        list.innerHTML = '';
+        return;
       }
+
+      section.classList.remove('hidden');
+      list.innerHTML = receiptCart.map(it => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:6px; font-size:0.8rem;">
+          <div style="min-width:0; flex:1;">
+            <strong>${it.title}</strong> <span class="help-text">(${it.pageDimLabel} • ${it.copies} eks • ${formatRupiah(it.sellOrder)})</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-remove-cart" data-id="${it.id}" style="padding:2px 7px;">✕</button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.btn-remove-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          receiptCart = receiptCart.filter(x => x.id !== id);
+          updateCartUI();
+          renderSummary();
+        });
+      });
     }
 
     function loadParamsFromStorage() {
@@ -3397,8 +3410,11 @@
       const storeContact = (document.getElementById('receiptStoreContact')?.value || '').trim();
       const buyerName = (document.getElementById('receiptBuyerName')?.value || 'Pelanggan').trim();
       const buyerPhone = (document.getElementById('receiptBuyerPhone')?.value || '-').trim();
-      const discount = Math.max(0, parseNum('receiptDiscount', 0));
+      const sizeMode = document.getElementById('receiptSizeMode')?.value || 'paper';
+      const discountMode = document.getElementById('receiptDiscountMode')?.value || 'total';
+      const discountInput = Math.max(0, parseNum('receiptDiscount', 0));
       const shipping = Math.max(0, parseNum('receiptShipping', 0));
+      const bankAccount = (document.getElementById('receiptBankAccount')?.value || '').trim();
       const payStatus = document.getElementById('receiptPaymentStatus')?.value || 'LUNAS';
       const dpAmount = Math.max(0, parseNum('receiptDpAmount', 0));
       const layoutStyle = document.getElementById('receiptLayoutStyle')?.value || 'modern';
@@ -3411,20 +3427,33 @@
 
       const items = [];
       let subtotalOrder = 0;
+      let totalBooksCount = 0;
+      const perBookSummaries = [];
 
       if (useCart) {
         receiptCart.forEach((it, idx) => {
+          const copies = Math.max(1, Number(it.copies) || 1);
+          totalBooksCount += copies;
+          const unitDisc = discountMode === 'per_book' ? discountInput : 0;
+          const netUnit = Math.max(0, it.sellPerBook - unitDisc);
+          const itemTotal = netUnit * copies;
           items.push({
-            label: `${idx + 1}. ${it.title} (${it.pageDimLabel}, ${it.copies} eks × ${formatRupiah(it.sellPerBook)} | ${it.pageCount} hal: HP ${it.bwCount}, Warna ${it.colorCount})`,
-            val: it.sellOrder
+            label: `${idx + 1}. ${it.title} (${it.pageDimLabel}, ${copies} eks × ${formatRupiah(it.sellPerBook)} | ${it.pageCount} hal: HP ${it.bwCount}, Warna ${it.colorCount})`,
+            val: it.sellOrder,
+            unitDisc,
+            netUnit,
+            copies
           });
           subtotalOrder += it.sellOrder;
+          perBookSummaries.push(`${it.title}: ${formatRupiah(netUnit)}/buku`);
         });
       } else {
+        const copies = Math.max(1, t.params.copies);
+        totalBooksCount = copies;
         if (t.params.sellPriceMode === 'flat') {
-          const isiFlatOrder = t.pageCount * t.params.sellPriceFlat * t.params.copies;
+          const isiFlatOrder = t.pageCount * t.params.sellPriceFlat * copies;
           items.push({
-            label: `Cetak Isi Buku (${t.pageCount} hal × ${formatRupiah(t.params.sellPriceFlat)} × ${t.params.copies} buku)`,
+            label: `Cetak Isi Buku (${t.pageCount} hal × ${formatRupiah(t.params.sellPriceFlat)} × ${copies} buku)`,
             val: isiFlatOrder
           });
         } else {
@@ -3437,8 +3466,8 @@
           tiers.forEach(tr => {
             if (tr.count > 0) {
               items.push({
-                label: `Halaman ${tr.name} (${tr.count} hal × ${formatRupiah(tr.price)} × ${t.params.copies} buku)`,
-                val: tr.count * tr.price * t.params.copies
+                label: `Halaman ${tr.name} (${tr.count} hal × ${formatRupiah(tr.price)} × ${copies} buku)`,
+                val: tr.count * tr.price * copies
               });
             }
           });
@@ -3446,34 +3475,45 @@
 
         if (t.params.enableCover && t.params.sellPriceCover > 0) {
           items.push({
-            label: `Cover & Jilid (${t.params.copies} buku × ${formatRupiah(t.params.sellPriceCover)})`,
-            val: t.params.sellPriceCover * t.params.copies
+            label: `Cover & Jilid (${copies} buku × ${formatRupiah(t.params.sellPriceCover)})`,
+            val: t.params.sellPriceCover * copies
           });
         }
 
         if (t.params.sellExtraPerBook > 0) {
           items.push({
-            label: `Biaya Tambahan / Packing (${t.params.copies} buku × ${formatRupiah(t.params.sellExtraPerBook)})`,
-            val: t.params.sellExtraPerBook * t.params.copies
+            label: `Biaya Tambahan / Packing (${copies} buku × ${formatRupiah(t.params.sellExtraPerBook)})`,
+            val: t.params.sellExtraPerBook * copies
           });
         }
         subtotalOrder = t.sellOrder;
       }
 
+      const discountTotal = discountMode === 'per_book'
+        ? (useCart ? items.reduce((s, it) => s + (it.unitDisc || 0) * (it.copies || 1), 0) : discountInput * totalBooksCount)
+        : discountInput;
+
       if (shipping > 0) {
         items.push({ label: 'Ongkos Kirim / Biaya Tambahan', val: shipping });
       }
-      if (discount > 0) {
-        items.push({ label: 'Diskon / Potongan Harga', val: -discount });
+      if (discountTotal > 0) {
+        const discLabel = discountMode === 'per_book'
+          ? `Diskon per Buku (${formatRupiah(discountInput)} × ${totalBooksCount} buku)`
+          : 'Diskon Keseluruhan';
+        items.push({ label: discLabel, val: -discountTotal });
       }
 
-      const finalTotal = Math.max(0, subtotalOrder + shipping - discount);
+      const finalTotal = Math.max(0, subtotalOrder + shipping - discountTotal);
+      const effectivePerBook = totalBooksCount > 0 ? Math.max(0, (subtotalOrder - discountTotal) / totalBooksCount) : 0;
 
+      const isMobile = sizeMode === 'mobile';
       const canvas = document.createElement('canvas');
-      canvas.width = 900;
-      canvas.height = Math.max(1120, 760 + items.length * 42);
+      canvas.width = isMobile ? 640 : 900;
+      canvas.height = Math.max(isMobile ? 1260 : 1120, (isMobile ? 860 : 790) + items.length * (isMobile ? 54 : 42));
       const ctx = canvas.getContext('2d');
 
+      const pad = isMobile ? 24 : 40;
+      const contentW = canvas.width - pad * 2;
       const isModern = layoutStyle === 'modern';
       const accentColor = isModern ? '#1d4ed8' : '#1e293b';
       const softBg = isModern ? '#eff6ff' : '#f8fafc';
@@ -3482,168 +3522,200 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Header Banner
+      const headerH = isMobile ? 136 : 120;
       ctx.fillStyle = accentColor;
-      ctx.fillRect(0, 0, canvas.width, isModern ? 120 : 96);
+      ctx.fillRect(0, 0, canvas.width, headerH);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 26px system-ui, sans-serif';
+      ctx.font = `bold ${isMobile ? 22 : 26}px system-ui, sans-serif`;
       ctx.textAlign = 'left';
-      ctx.fillText(storeName, 40, 48);
+      ctx.fillText(storeName, pad, 44);
 
-      ctx.font = '14px system-ui, sans-serif';
+      ctx.font = `${isMobile ? 14 : 14}px system-ui, sans-serif`;
       ctx.fillStyle = '#e2e8f0';
-      ctx.fillText(storeContact || 'KWITANSI / RINCIAN BIAYA CETAK', 40, 76);
-
-      ctx.textAlign = 'right';
-      ctx.font = 'bold 20px system-ui, sans-serif';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('KWITANSI CETAK', canvas.width - 40, 46);
+      ctx.fillText(storeContact || 'KWITANSI / RINCIAN BIAYA CETAK', pad, 72);
 
       const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-      ctx.font = '13px system-ui, sans-serif';
-      ctx.fillText(`No: ${invoiceNo}`, canvas.width - 40, 68);
-      ctx.fillText(`Tanggal: ${nowStr}`, canvas.width - 40, 88);
+      if (isMobile) {
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(`KWITANSI • No: ${invoiceNo}`, pad, 102);
+        ctx.font = '13px system-ui, sans-serif';
+        ctx.fillText(`Tanggal: ${nowStr}`, pad, 124);
+      } else {
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('KWITANSI CETAK', canvas.width - pad, 46);
+        ctx.font = '13px system-ui, sans-serif';
+        ctx.fillText(`No: ${invoiceNo}`, canvas.width - pad, 68);
+        ctx.fillText(`Tanggal: ${nowStr}`, canvas.width - pad, 88);
+      }
 
-      let y = 152;
+      let y = headerH + 30;
 
       // Info Pembeli
+      const buyerBoxH = isMobile ? 112 : 78;
       ctx.fillStyle = softBg;
-      ctx.fillRect(40, y - 22, canvas.width - 80, 78);
+      ctx.fillRect(pad, y - 20, contentW, buyerBoxH);
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 1;
-      ctx.strokeRect(40, y - 22, canvas.width - 80, 78);
+      ctx.strokeRect(pad, y - 20, contentW, buyerBoxH);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText(`Pembeli: ${buyerName}`, 58, y + 4);
-      ctx.fillText(`No. Telepon: ${buyerPhone}`, 470, y + 4);
-
-      ctx.font = '14px system-ui, sans-serif';
-      ctx.fillStyle = '#334155';
-      if (useCart) {
-        const totalEks = receiptCart.reduce((acc, it) => acc + it.copies, 0);
-        ctx.fillText(`Jenis Pesanan: Multi-Item (${receiptCart.length} judul buku)`, 58, y + 32);
-        ctx.fillText(`Total Oplah: ${totalEks} buku`, 470, y + 32);
+      ctx.font = `bold ${isMobile ? 15 : 14}px system-ui, sans-serif`;
+      if (isMobile) {
+        ctx.fillText(`Pembeli: ${buyerName}`, pad + 14, y + 6);
+        ctx.fillText(`No. HP: ${buyerPhone}`, pad + 14, y + 32);
+        ctx.font = '14px system-ui, sans-serif';
+        ctx.fillStyle = '#334155';
+        if (useCart) {
+          ctx.fillText(`Multi-Item (${receiptCart.length} judul) • Total ${totalBooksCount} buku`, pad + 14, y + 58);
+        } else {
+          ctx.fillText(`${t.params.pageDim.label} (${t.params.printMode === 'duplex' ? 'Duplex' : 'Simplex'}) • ${t.params.copies} buku`, pad + 14, y + 58);
+        }
       } else {
-        ctx.fillText(`Ukuran: ${t.params.pageDim.label} (${t.params.printMode === 'duplex' ? 'Duplex' : 'Simplex'})`, 58, y + 32);
-        ctx.fillText(`Oplah: ${t.params.copies} buku`, 470, y + 32);
+        ctx.fillText(`Pembeli: ${buyerName}`, pad + 18, y + 4);
+        ctx.fillText(`No. Telepon: ${buyerPhone}`, pad + 430, y + 4);
+        ctx.font = '14px system-ui, sans-serif';
+        ctx.fillStyle = '#334155';
+        if (useCart) {
+          ctx.fillText(`Jenis Pesanan: Multi-Item (${receiptCart.length} judul buku)`, pad + 18, y + 32);
+          ctx.fillText(`Total Oplah: ${totalBooksCount} buku`, pad + 430, y + 32);
+        } else {
+          ctx.fillText(`Ukuran: ${t.params.pageDim.label} (${t.params.printMode === 'duplex' ? 'Duplex' : 'Simplex'})`, pad + 18, y + 32);
+          ctx.fillText(`Oplah: ${t.params.copies} buku`, pad + 430, y + 32);
+        }
       }
 
-      y += 88;
+      y += buyerBoxH + 14;
 
       if (!useCart) {
         // Informasi Jumlah Halaman HP & Warna (mode 1 buku)
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 15px system-ui, sans-serif';
-        ctx.fillText('Informasi Halaman Buku', 40, y);
+        ctx.font = `bold ${isMobile ? 16 : 15}px system-ui, sans-serif`;
+        ctx.fillText('Informasi Halaman Buku', pad, y);
         y += 24;
 
-        ctx.font = '14px system-ui, sans-serif';
+        ctx.font = `${isMobile ? 14.5 : 14}px system-ui, sans-serif`;
         ctx.fillStyle = '#1e293b';
-        ctx.fillText(`• Total Halaman Isi: ${t.pageCount} halaman (Hitam Putih: ${t.bwCount} hal • Berwarna: ${t.colorCount} hal)`, 48, y);
-        y += 24;
-        ctx.fillText(`• Kategori Konsumsi Tinta: Ringan (${catCounts['Ringan']} hal), Sedang (${catCounts['Sedang']} hal), Tinggi (${catCounts['Tinggi']} hal), Sangat Tinggi (${catCounts['Sangat Tinggi']} hal)`, 48, y);
-        y += 34;
+        y = wrapCanvasText(ctx, `• Total Halaman Isi: ${t.pageCount} hal (HP: ${t.bwCount} • Warna: ${t.colorCount})`, pad + 8, y, contentW - 16, 22);
+        y = wrapCanvasText(ctx, `• Kategori: Ringan (${catCounts['Ringan']}), Sedang (${catCounts['Sedang']}), Tinggi (${catCounts['Tinggi']}), Sangat Tinggi (${catCounts['Sangat Tinggi']})`, pad + 8, y, contentW - 16, 22);
+        y += 12;
       }
 
       // Tabel Rincian Harga Jual
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 15px system-ui, sans-serif';
-      ctx.fillText('Rincian Harga Jual', 40, y);
+      ctx.font = `bold ${isMobile ? 16 : 15}px system-ui, sans-serif`;
+      ctx.fillText('Rincian Harga Jual', pad, y);
       y += 14;
 
       ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(40, y, canvas.width - 80, 34);
-      ctx.strokeRect(40, y, canvas.width - 80, 34);
+      ctx.fillRect(pad, y, contentW, 36);
+      ctx.strokeRect(pad, y, contentW, 36);
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 13px system-ui, sans-serif';
-      ctx.fillText('Uraian Item', 52, y + 22);
+      ctx.font = `bold ${isMobile ? 14 : 13}px system-ui, sans-serif`;
+      ctx.fillText('Uraian Item', pad + 12, y + 23);
       ctx.textAlign = 'right';
-      ctx.fillText('Subtotal', canvas.width - 52, y + 22);
-      y += 34;
+      ctx.fillText('Subtotal', canvas.width - pad - 12, y + 23);
+      y += 36;
 
-      ctx.font = '13px system-ui, sans-serif';
       items.forEach(it => {
+        const rowH = isMobile ? 56 : 40;
         ctx.strokeStyle = '#e2e8f0';
-        ctx.strokeRect(40, y, canvas.width - 80, 38);
+        ctx.strokeRect(pad, y, contentW, rowH);
         ctx.textAlign = 'left';
+        ctx.font = `${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
         ctx.fillStyle = it.val < 0 ? '#15803d' : '#1e293b';
-        ctx.fillText(it.label, 52, y + 24);
+        wrapCanvasText(ctx, it.label, pad + 12, y + 22, contentW - (isMobile ? 145 : 185), 18);
         ctx.textAlign = 'right';
+        ctx.font = `bold ${isMobile ? 14 : 13.5}px system-ui, sans-serif`;
         ctx.fillStyle = it.val < 0 ? '#15803d' : '#0f172a';
-        ctx.fillText(it.val < 0 ? `- ${formatRupiah(Math.abs(it.val))}` : formatRupiah(it.val), canvas.width - 52, y + 24);
-        y += 38;
+        ctx.fillText(it.val < 0 ? `- ${formatRupiah(Math.abs(it.val))}` : formatRupiah(it.val), canvas.width - pad - 12, y + 25);
+        y += rowH;
       });
 
-      // Total Tagihan & Harga Satuan (jika mode 1 buku oplah > 1)
-      y += 8;
-      const showUnitPrice = !useCart && t.params.copies > 1;
-      const totalBoxHeight = showUnitPrice ? 64 : 44;
+      // Total Tagihan & Harga per Buku Setelah Diskon
+      y += 10;
+      const showPerBookAfterDisc = totalBooksCount > 0 && (discountTotal > 0 || useCart || t.params.copies > 1);
+      const totalBoxHeight = showPerBookAfterDisc ? (isMobile ? 84 : 74) : 48;
       ctx.fillStyle = softBg;
-      ctx.fillRect(40, y, canvas.width - 80, totalBoxHeight);
+      ctx.fillRect(pad, y, contentW, totalBoxHeight);
       ctx.strokeStyle = '#cbd5e1';
-      ctx.strokeRect(40, y, canvas.width - 80, totalBoxHeight);
+      ctx.strokeRect(pad, y, contentW, totalBoxHeight);
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 15px system-ui, sans-serif';
-      ctx.fillText(useCart ? `Total Tagihan (${receiptCart.length} judul)` : `Total Tagihan (${t.params.copies} buku)`, 52, y + 27);
+      ctx.font = `bold ${isMobile ? 16 : 15}px system-ui, sans-serif`;
+      ctx.fillText(useCart ? `Total Tagihan (${receiptCart.length} judul)` : `Total Tagihan (${t.params.copies} buku)`, pad + 12, y + 29);
       ctx.textAlign = 'right';
       ctx.fillStyle = accentColor;
-      ctx.font = 'bold 16px system-ui, sans-serif';
-      ctx.fillText(formatRupiah(finalTotal), canvas.width - 52, y + 27);
+      ctx.font = `bold ${isMobile ? 18 : 17}px system-ui, sans-serif`;
+      ctx.fillText(formatRupiah(finalTotal), canvas.width - pad - 12, y + 29);
 
-      if (showUnitPrice) {
+      if (showPerBookAfterDisc) {
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#475569';
-        ctx.font = '13px system-ui, sans-serif';
-        ctx.fillText(`Harga Satuan per Buku (${t.params.copies} buku)`, 52, y + 50);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 13.5px system-ui, sans-serif';
-        ctx.fillText(`${formatRupiah(t.sellPerBook)} / buku`, canvas.width - 52, y + 50);
+        ctx.fillStyle = '#334155';
+        ctx.font = `bold ${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
+        const perBookText = useCart
+          ? `Harga/buku (net): ${perBookSummaries.join(' • ')}`
+          : `Harga per buku setelah diskon: ${formatRupiah(effectivePerBook)} / buku`;
+        wrapCanvasText(ctx, perBookText, pad + 12, y + 54, contentW - 24, 18);
       }
 
       y += totalBoxHeight + 24;
 
+      // Nomor Rekening Pembayaran
+      if (bankAccount) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${isMobile ? 15 : 14}px system-ui, sans-serif`;
+        ctx.fillText('Rekening Pembayaran:', pad + 8, y);
+        y += 22;
+        ctx.font = `${isMobile ? 14.5 : 14}px system-ui, sans-serif`;
+        ctx.fillStyle = '#1e293b';
+        y = wrapCanvasText(ctx, bankAccount, pad + 8, y, contentW - 16, 20);
+        y += 10;
+      }
+
       // Status Pembayaran (Lunas / DP / Belum Bayar)
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.font = `bold ${isMobile ? 15 : 14}px system-ui, sans-serif`;
       if (payStatus === 'DP') {
         const sisa = Math.max(0, finalTotal - dpAmount);
-        ctx.fillText(`Status Pembayaran: DP (Uang Muka)`, 48, y);
+        ctx.fillText(`Status Pembayaran: DP (Uang Muka)`, pad + 8, y);
         y += 24;
-        ctx.font = '14px system-ui, sans-serif';
-        ctx.fillText(`Nominal DP Diterima: ${formatRupiah(dpAmount)}`, 48, y);
+        ctx.font = `${isMobile ? 14.5 : 14}px system-ui, sans-serif`;
+        ctx.fillText(`Nominal DP Diterima: ${formatRupiah(dpAmount)}`, pad + 8, y);
         y += 24;
-        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.font = `bold ${isMobile ? 15 : 14}px system-ui, sans-serif`;
         ctx.fillStyle = '#b45309';
-        ctx.fillText(`Sisa Pembayaran: ${formatRupiah(sisa)}`, 48, y);
+        ctx.fillText(`Sisa Pembayaran: ${formatRupiah(sisa)}`, pad + 8, y);
         y += 30;
       } else if (payStatus === 'BELUM_BAYAR') {
         ctx.fillStyle = '#dc2626';
-        ctx.fillText('Status Pembayaran: BELUM BAYAR', 48, y);
+        ctx.fillText('Status Pembayaran: BELUM BAYAR', pad + 8, y);
         y += 24;
-        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.font = `bold ${isMobile ? 15 : 14}px system-ui, sans-serif`;
         ctx.fillStyle = '#b45309';
-        ctx.fillText(`Total Tagihan Belum Bayar: ${formatRupiah(finalTotal)}`, 48, y);
+        ctx.fillText(`Total Tagihan Belum Bayar: ${formatRupiah(finalTotal)}`, pad + 8, y);
         y += 30;
       } else {
         ctx.fillStyle = '#15803d';
-        ctx.fillText('Status Pembayaran: LUNAS', 48, y);
+        ctx.fillText('Status Pembayaran: LUNAS', pad + 8, y);
         y += 30;
       }
 
       if (notes) {
         ctx.fillStyle = '#334155';
-        ctx.font = '13px system-ui, sans-serif';
-        y = wrapCanvasText(ctx, `Catatan: ${notes}`, 48, y, canvas.width - 96, 20);
+        ctx.font = `${isMobile ? 14 : 13}px system-ui, sans-serif`;
+        y = wrapCanvasText(ctx, `Catatan: ${notes}`, pad + 8, y, contentW - 16, 20);
       }
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '12px system-ui, sans-serif';
+      ctx.font = '12.5px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('Terima kasih atas kepercayaan Anda.', canvas.width / 2, canvas.height - 32);
 
@@ -3989,11 +4061,6 @@
         updateCartUI();
         renderSummary();
         showToast('Keranjang nota dikosongkan.', 'info');
-      });
-      document.getElementById('btnClearCart')?.addEventListener('click', () => {
-        receiptCart = [];
-        updateCartUI();
-        renderSummary();
       });
 
       // Modal Tutup Siklus & Kalibrasi

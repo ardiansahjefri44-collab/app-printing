@@ -845,6 +845,19 @@
       text-align: left;
     }
 
+    .receipt-modal-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .receipt-modal-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .empty-state {
       text-align: center;
       padding: 38px 20px;
@@ -1706,96 +1719,96 @@
         <button type="button" id="btnCloseReceiptModal" class="btn btn-sm btn-outline">✕ Tutup</button>
       </div>
 
-      <div style="display:grid; grid-template-columns:minmax(0, 1.08fr) minmax(0, 0.92fr); gap:16px; align-items:start;">
+      <div class="receipt-modal-layout">
         <!-- KOLOM KIRI: FORM PENGATURAN -->
         <div style="min-width:0;">
           <div class="section-group" style="margin-bottom:12px; padding-bottom:12px;">
             <span class="section-label">1. Identitas Toko / Perusahaan &amp; Pembeli</span>
             <div class="receipt-editor-grid">
-          <div class="form-group">
-            <label for="receiptStoreName">Nama Toko / Perusahaan</label>
-            <input type="text" id="receiptStoreName" class="form-control" placeholder="Contoh: Percetakan Makmur Jaya" value="Percetakan &amp; Penerbitan A5" />
+              <div class="form-group">
+                <label for="receiptStoreName">Nama Toko / Perusahaan</label>
+                <input type="text" id="receiptStoreName" class="form-control" placeholder="Contoh: Percetakan Makmur Jaya" value="Percetakan &amp; Penerbitan A5" />
+              </div>
+              <div class="form-group">
+                <label for="receiptStoreContact">Alamat / Kontak Toko (Opsional)</label>
+                <input type="text" id="receiptStoreContact" class="form-control" placeholder="Jl. Contoh No. 12 • WA 0812..." value="" />
+              </div>
+              <div class="form-group">
+                <label for="receiptBuyerName">Nama Pembeli / Pelanggan</label>
+                <input type="text" id="receiptBuyerName" class="form-control" placeholder="Nama lengkap pelanggan" value="" />
+              </div>
+              <div class="form-group">
+                <label for="receiptBuyerPhone">Nomor Telepon / WA Pembeli</label>
+                <input type="text" id="receiptBuyerPhone" class="form-control" placeholder="08xxxxxxxxxx" value="" />
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="receiptStoreContact">Alamat / Kontak Toko (Opsional)</label>
-            <input type="text" id="receiptStoreContact" class="form-control" placeholder="Jl. Contoh No. 12 • WA 0812..." value="" />
-          </div>
-          <div class="form-group">
-            <label for="receiptBuyerName">Nama Pembeli / Pelanggan</label>
-            <input type="text" id="receiptBuyerName" class="form-control" placeholder="Nama lengkap pelanggan" value="" />
-          </div>
-          <div class="form-group">
-            <label for="receiptBuyerPhone">Nomor Telepon / WA Pembeli</label>
-            <input type="text" id="receiptBuyerPhone" class="form-control" placeholder="08xxxxxxxxxx" value="" />
-          </div>
-        </div>
-      </div>
 
-      <div id="receiptCartSection" class="section-group hidden" style="margin-bottom:12px; padding-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span class="section-label" style="margin:0;">Daftar Item di Keranjang Nota (<span id="receiptCartCount">0</span>)</span>
-          <button type="button" id="btnClearCart" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.75rem;">🗑️ Kosongkan</button>
-        </div>
-        <div id="receiptCartList" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto;"></div>
-      </div>
+          <div id="receiptCartSection" class="section-group hidden" style="margin-bottom:12px; padding-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="section-label" style="margin:0;">Daftar Item di Keranjang Nota (<span id="receiptCartCount">0</span>)</span>
+              <button type="button" id="btnClearCart" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.75rem;">🗑️ Kosongkan</button>
+            </div>
+            <div id="receiptCartList" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto;"></div>
+          </div>
 
-      <div class="section-group" style="margin-bottom:12px; padding-bottom:12px;">
-        <span class="section-label">2. Diskon, Ongkir &amp; Status Pembayaran</span>
-        <div class="receipt-editor-grid">
-          <div class="form-group">
-            <label for="receiptSizeMode">Ukuran Kwitansi</label>
-            <select id="receiptSizeMode" class="form-control">
-              <option value="paper" selected>Seukuran Kertas (900px)</option>
-              <option value="mobile">Seukuran Layar HP (640px - Font Besar)</option>
-            </select>
+          <div class="section-group" style="margin-bottom:12px; padding-bottom:12px;">
+            <span class="section-label">2. Diskon, Ongkir &amp; Status Pembayaran</span>
+            <div class="receipt-editor-grid">
+              <div class="form-group">
+                <label for="receiptSizeMode">Ukuran Kwitansi</label>
+                <select id="receiptSizeMode" class="form-control">
+                  <option value="paper" selected>Seukuran Kertas (900px)</option>
+                  <option value="mobile">Seukuran Layar HP (640px - Font Besar)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="receiptDiscountMode">Mode Diskon</label>
+                <select id="receiptDiscountMode" class="form-control">
+                  <option value="total" selected>Diskon Keseluruhan</option>
+                  <option value="per_book">Diskon per Buku</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="receiptDiscount">Nominal Diskon (Rp)</label>
+                <input type="number" id="receiptDiscount" class="form-control" min="0" step="1000" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="receiptShipping">Ongkos Kirim / Tambahan (Rp)</label>
+                <input type="number" id="receiptShipping" class="form-control" min="0" step="1000" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="receiptBankAccount">Nomor Rekening / Info Pembayaran (Opsional)</label>
+                <input type="text" id="receiptBankAccount" class="form-control" placeholder="Contoh: BCA 1234567890 a.n. Nama Anda" value="" />
+              </div>
+              <div class="form-group">
+                <label for="receiptPaymentStatus">Status Pembayaran</label>
+                <select id="receiptPaymentStatus" class="form-control">
+                  <option value="LUNAS" selected>Lunas</option>
+                  <option value="DP">DP (Uang Muka)</option>
+                  <option value="BELUM_BAYAR">Belum Bayar</option>
+                </select>
+              </div>
+              <div id="receiptDpAmountGroup" class="form-group hidden">
+                <label for="receiptDpAmount">Nominal DP / Uang Muka (Rp)</label>
+                <input type="number" id="receiptDpAmount" class="form-control" min="0" step="1000" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="receiptLayoutStyle">Tata Letak Kwitansi</label>
+                <select id="receiptLayoutStyle" class="form-control">
+                  <option value="modern" selected>Modern Biru (Rapi &amp; Tegas)</option>
+                  <option value="classic">Klasik Minimalis (Garis Bersih)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="receiptNotes">Catatan Tambahan (Opsional)</label>
+                <input type="text" id="receiptNotes" class="form-control" placeholder="Contoh: Estimasi selesai 3 hari kerja" value="" />
+              </div>
+            </div>
+            <div class="help-text">
+              Diskon keseluruhan akan dibagi rata ke seluruh jumlah buku yang dicetak (meskipun beda judul), sehingga harga akhir per buku setelah diskon tampil akurat.
+            </div>
           </div>
-          <div class="form-group">
-            <label for="receiptDiscountMode">Mode Diskon</label>
-            <select id="receiptDiscountMode" class="form-control">
-              <option value="total" selected>Diskon Keseluruhan</option>
-              <option value="per_book">Diskon per Buku</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="receiptDiscount">Nominal Diskon (Rp)</label>
-            <input type="number" id="receiptDiscount" class="form-control" min="0" step="1000" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="receiptShipping">Ongkos Kirim / Tambahan (Rp)</label>
-            <input type="number" id="receiptShipping" class="form-control" min="0" step="1000" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="receiptBankAccount">Nomor Rekening / Info Pembayaran (Opsional)</label>
-            <input type="text" id="receiptBankAccount" class="form-control" placeholder="Contoh: BCA 1234567890 a.n. Nama Anda" value="" />
-          </div>
-          <div class="form-group">
-            <label for="receiptPaymentStatus">Status Pembayaran</label>
-            <select id="receiptPaymentStatus" class="form-control">
-              <option value="LUNAS" selected>Lunas</option>
-              <option value="DP">DP (Uang Muka)</option>
-              <option value="BELUM_BAYAR">Belum Bayar</option>
-            </select>
-          </div>
-          <div id="receiptDpAmountGroup" class="form-group hidden">
-            <label for="receiptDpAmount">Nominal DP / Uang Muka (Rp)</label>
-            <input type="number" id="receiptDpAmount" class="form-control" min="0" step="1000" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="receiptLayoutStyle">Tata Letak Kwitansi</label>
-            <select id="receiptLayoutStyle" class="form-control">
-              <option value="modern" selected>Modern Biru (Rapi &amp; Tegas)</option>
-              <option value="classic">Klasik Minimalis (Garis Bersih)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="receiptNotes">Catatan Tambahan (Opsional)</label>
-            <input type="text" id="receiptNotes" class="form-control" placeholder="Contoh: Estimasi selesai 3 hari kerja" value="" />
-          </div>
-        </div>
-        <div class="help-text">
-          Jika keranjang nota berisi lebih dari 1 buku, semua buku akan digabung ke dalam 1 kwitansi PNG tanpa menampilkan HPP atau profit.
-        </div>
-      </div>
 
           <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btnCancelReceiptModal" class="btn btn-outline btn-sm">Batal</button>
@@ -2243,6 +2256,7 @@
           receiptCart = receiptCart.filter(x => x.id !== id);
           updateCartUI();
           renderSummary();
+          updateReceiptPreview();
         });
       });
     }
@@ -3264,6 +3278,7 @@
       if (modal) modal.classList.add('show');
       updateReceiptPreview();
     }
+
     function buildReceiptCanvas() {
       const t = computeTotals();
       const useCart = receiptCart.length > 0;
@@ -3295,28 +3310,31 @@
       const perBookRows = [];
 
       if (useCart) {
-        receiptCart.forEach((it, idx) => {
+        receiptCart.forEach((it) => {
           const copies = Math.max(1, Number(it.copies) || 1);
           totalBooksCount += copies;
           subtotalOrder += it.sellOrder;
         });
 
+        // Diskon keseluruhan dibagi rata ke total jumlah buku meskipun beda judul
+        const sharedUnitDisc = discountMode === 'per_book'
+          ? discountInput
+          : (totalBooksCount > 0 ? discountInput / totalBooksCount : 0);
+
         receiptCart.forEach((it, idx) => {
           const copies = Math.max(1, Number(it.copies) || 1);
-          const unitDisc = discountMode === 'per_book'
-            ? discountInput
-            : (subtotalOrder > 0 ? (discountInput * (it.sellOrder / subtotalOrder)) / copies : 0);
-          const netUnit = Math.max(0, it.sellPerBook - unitDisc);
+          const netUnit = Math.max(0, it.sellPerBook - sharedUnitDisc);
           items.push({
             label: `${idx + 1}. ${it.title} (${it.pageDimLabel}, ${copies} eks × ${formatRupiah(it.sellPerBook)} | ${it.pageCount} hal: HP ${it.bwCount}, Warna ${it.colorCount})`,
             val: it.sellOrder,
-            unitDisc,
+            unitDisc: sharedUnitDisc,
             netUnit,
             copies
           });
           perBookRows.push({
             label: `${it.title} (${copies} eks)`,
-            netUnit
+            netUnit,
+            unitDisc: sharedUnitDisc
           });
         });
       } else {
@@ -3364,6 +3382,7 @@
       const discountTotal = discountMode === 'per_book'
         ? discountInput * totalBooksCount
         : discountInput;
+      const avgDiscPerBook = totalBooksCount > 0 ? discountTotal / totalBooksCount : 0;
 
       if (shipping > 0) {
         items.push({ label: 'Ongkos Kirim / Biaya Tambahan', val: shipping });
@@ -3371,7 +3390,7 @@
       if (discountTotal > 0) {
         const discLabel = discountMode === 'per_book'
           ? `Diskon per Buku (${formatRupiah(discountInput)} × ${totalBooksCount} buku)`
-          : 'Diskon Keseluruhan';
+          : `Diskon Keseluruhan (${formatRupiah(avgDiscPerBook)} / buku × ${totalBooksCount} buku)`;
         items.push({ label: discLabel, val: -discountTotal });
       }
 
@@ -3381,7 +3400,8 @@
       if (!useCart) {
         perBookRows.push({
           label: `Harga Akhir per Buku (${totalBooksCount} eks)`,
-          netUnit: effectivePerBook
+          netUnit: effectivePerBook,
+          unitDisc: avgDiscPerBook
         });
       }
 
@@ -3389,7 +3409,7 @@
       const extraPerBookRows = Math.max(0, perBookRows.length - 1);
       const canvas = document.createElement('canvas');
       canvas.width = isMobile ? 640 : 900;
-      canvas.height = Math.max(isMobile ? 1280 : 1140, (isMobile ? 880 : 810) + items.length * (isMobile ? 54 : 42) + extraPerBookRows * 28);
+      canvas.height = Math.max(isMobile ? 1280 : 1140, (isMobile ? 880 : 810) + items.length * (isMobile ? 54 : 42) + extraPerBookRows * 30);
       const ctx = canvas.getContext('2d');
 
       const pad = isMobile ? 24 : 40;
@@ -3537,7 +3557,7 @@
 
       // Tabel Rapi Harga Akhir per Buku (Setelah Diskon)
       const perBookHeaderH = 30;
-      const perBookRowH = 28;
+      const perBookRowH = discountTotal > 0 ? 32 : 28;
       const perBookTableH = perBookHeaderH + perBookRows.length * perBookRowH;
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(pad, y, contentW, perBookTableH);
@@ -3563,11 +3583,14 @@
         ctx.textAlign = 'left';
         ctx.fillStyle = '#334155';
         ctx.font = `${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
-        ctx.fillText(row.label, pad + 12, pby + 19);
+        const rowLabel = row.unitDisc > 0
+          ? `${row.label} [pot. ${formatRupiah(row.unitDisc)}/buku]`
+          : row.label;
+        ctx.fillText(rowLabel, pad + 12, pby + (discountTotal > 0 ? 21 : 19));
         ctx.textAlign = 'right';
         ctx.fillStyle = '#0f172a';
         ctx.font = `bold ${isMobile ? 14 : 13.5}px system-ui, sans-serif`;
-        ctx.fillText(`${formatRupiah(row.netUnit)} / buku`, canvas.width - pad - 12, pby + 19);
+        ctx.fillText(`${formatRupiah(row.netUnit)} / buku`, canvas.width - pad - 12, pby + (discountTotal > 0 ? 21 : 19));
         pby += perBookRowH;
       });
 
@@ -4004,12 +4027,14 @@
         addToCartModal?.classList.remove('show');
         updateCartUI();
         renderSummary();
+        updateReceiptPreview();
         showToast(`"${title}" ditambahkan ke keranjang nota.`, 'success');
       });
       document.getElementById('btnClearCart')?.addEventListener('click', () => {
         receiptCart = [];
         updateCartUI();
         renderSummary();
+        updateReceiptPreview();
         showToast('Keranjang nota dikosongkan.', 'info');
       });
 

@@ -1700,19 +1700,18 @@
 
   <!-- MODAL PENGATURAN & EXPORT KWITANSI GAMBAR (TANPA HPP/PROFIT) -->
   <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:680px; text-align:left;">
+    <div class="modal-card" style="max-width:1080px; width:96%; text-align:left;">
       <div class="modal-header">
         <strong id="receiptModalTitle">🧾 Pengaturan Tata Letak &amp; Export Kwitansi (PNG)</strong>
         <button type="button" id="btnCloseReceiptModal" class="btn btn-sm btn-outline">✕ Tutup</button>
       </div>
 
-      <div class="section-group" style="margin-bottom:12px; padding-bottom:12px;">
-        <span class="section-label">1. Identitas Toko / Perusahaan &amp; Pembeli</span>
-        <div class="receipt-editor-grid">
-          <div class="form-group">
-            <label for="receiptInvoiceNo">Nomor Nota (Otomatis)</label>
-            <input type="text" id="receiptInvoiceNo" class="form-control" placeholder="INV/202612/001" value="" />
-          </div>
+      <div style="display:grid; grid-template-columns:minmax(0, 1.08fr) minmax(0, 0.92fr); gap:16px; align-items:start;">
+        <!-- KOLOM KIRI: FORM PENGATURAN -->
+        <div style="min-width:0;">
+          <div class="section-group" style="margin-bottom:12px; padding-bottom:12px;">
+            <span class="section-label">1. Identitas Toko / Perusahaan &amp; Pembeli</span>
+            <div class="receipt-editor-grid">
           <div class="form-group">
             <label for="receiptStoreName">Nama Toko / Perusahaan</label>
             <input type="text" id="receiptStoreName" class="form-control" placeholder="Contoh: Percetakan Makmur Jaya" value="Percetakan &amp; Penerbitan A5" />
@@ -1798,156 +1797,30 @@
         </div>
       </div>
 
-      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <button type="button" id="btnCancelReceiptModal" class="btn btn-outline btn-sm">Batal</button>
-        <button type="button" id="btnConfirmExportReceiptPng" class="btn btn-primary btn-sm">
-          🖼️ Download Kwitansi Gambar (PNG)
-        </button>
+          <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btnCancelReceiptModal" class="btn btn-outline btn-sm">Batal</button>
+            <button type="button" id="btnConfirmExportReceiptPng" class="btn btn-primary btn-sm">
+              🖼️ Download Kwitansi Gambar (PNG)
+            </button>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: PREVIEW KWITANSI REAL-TIME -->
+        <div style="min-width:0; position:sticky; top:0; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.84rem; color:var(--text-main);">👁️ Preview Kwitansi (Real-Time)</strong>
+            <span class="help-text" style="margin:0;">Sesuai hasil download PNG</span>
+          </div>
+          <div style="max-height:68vh; overflow-y:auto; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:#fff; text-align:center;">
+            <canvas id="receiptPreviewCanvas" style="width:100%; height:auto; display:block;"></canvas>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL PREVIEW THUMBNAIL HALAMAN -->
-  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <strong id="modalTitle">Preview Halaman</strong>
-        <button type="button" id="btnCloseModal" class="btn btn-sm btn-outline">✕ Tutup</button>
-      </div>
-      <img id="modalImage" class="modal-img" alt="Preview halaman diperbesar" />
-    </div>
-  </div>
-
-  <!-- MODAL TAMBAH PRINTER MANUAL -->
-  <div id="addPrinterModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align:left; max-width:440px;">
-      <div class="modal-header">
-        <strong>➕ Tambah Profil Printer Baru</strong>
-        <button type="button" id="btnCloseAddPrinterModal" class="btn btn-sm btn-outline">✕</button>
-      </div>
-      <div class="form-group">
-        <label for="newPrinterName">Nama Printer</label>
-        <input type="text" id="newPrinterName" class="form-control" placeholder="Contoh: Epson L1110 / Canon G3010" />
-      </div>
-      <div class="form-group">
-        <label for="newPrinterTankMl">Kapasitas Stok Awal per Kanal (ml)</label>
-        <input type="number" id="newPrinterTankMl" class="form-control" min="10" step="10" value="70" />
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-        <button type="button" id="btnCancelAddPrinter" class="btn btn-outline btn-sm">Batal</button>
-        <button type="button" id="btnConfirmAddPrinter" class="btn btn-primary btn-sm">Simpan Printer</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL CATAT KE SIKLUS TINTA -->
-  <div id="saveJobModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align:left; max-width:460px;">
-      <div class="modal-header">
-        <strong>💾 Catat ke Siklus Tinta Aktif</strong>
-        <button type="button" id="btnCloseSaveJobModal" class="btn btn-sm btn-outline">✕</button>
-      </div>
-      <div class="form-group">
-        <label for="jobTitleInput">Judul Buku / Nama Pesanan</label>
-        <input type="text" id="jobTitleInput" class="form-control" placeholder="Contoh: Modul Matematika Kelas 10" />
-      </div>
-      <div id="saveJobSummaryText" class="help-text" style="font-size:0.84rem; color:var(--text-main); margin-bottom:10px;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" id="btnCancelSaveJob" class="btn btn-outline btn-sm">Batal</button>
-        <button type="button" id="btnConfirmSaveJob" class="btn btn-primary btn-sm">Simpan &amp; Potong Stok Tinta</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL TUTUP SIKLUS & KALIBRASI -->
-  <div id="calibModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align:left; max-width:500px;">
-      <div class="modal-header">
-        <strong>⚖️ Tutup Siklus &amp; Kalibrasi Tinta Nyata</strong>
-        <button type="button" id="btnCloseCalibModal" class="btn btn-sm btn-outline">✕</button>
-      </div>
-      <div class="help-text" style="margin-bottom:10px;">
-        Masukkan total tinta nyata (ml) yang benar-benar habis pada siklus ini. Aplikasi akan menghitung faktor koreksi baru khusus untuk printer aktif.
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="realUsedC">Cyan Nyata Terpakai (ml)</label>
-          <input type="number" id="realUsedC" class="form-control" min="0" step="0.1" value="250" />
-        </div>
-        <div class="form-group">
-          <label for="realUsedM">Magenta Nyata Terpakai (ml)</label>
-          <input type="number" id="realUsedM" class="form-control" min="0" step="0.1" value="250" />
-        </div>
-        <div class="form-group">
-          <label for="realUsedY">Yellow Nyata Terpakai (ml)</label>
-          <input type="number" id="realUsedY" class="form-control" min="0" step="0.1" value="250" />
-        </div>
-        <div class="form-group">
-          <label for="realUsedK">Black Nyata Terpakai (ml)</label>
-          <input type="number" id="realUsedK" class="form-control" min="0" step="0.1" value="250" />
-        </div>
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
-        <button type="button" id="btnCancelCalib" class="btn btn-outline btn-sm">Batal</button>
-        <button type="button" id="btnConfirmCalib" class="btn btn-success btn-sm">Terapkan Kalibrasi &amp; Mulai Siklus Baru</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL SIKLUS BARU / REFILL -->
-  <div id="newCycleModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align:left; max-width:460px;">
-      <div class="modal-header">
-        <strong>➕ Mulai Siklus / Refill Tinta Baru</strong>
-        <button type="button" id="btnCloseNewCycleModal" class="btn btn-sm btn-outline">✕</button>
-      </div>
-      <div class="form-group">
-        <label for="newCycleName">Nama Siklus</label>
-        <input type="text" id="newCycleName" class="form-control" placeholder="Contoh: Siklus #2 - Refill 250ml" />
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="newCycleCapC">Stok Cyan (ml)</label>
-          <input type="number" id="newCycleCapC" class="form-control" min="1" step="1" value="250" />
-        </div>
-        <div class="form-group">
-          <label for="newCycleCapM">Stok Magenta (ml)</label>
-          <input type="number" id="newCycleCapM" class="form-control" min="1" step="1" value="250" />
-        </div>
-        <div class="form-group">
-          <label for="newCycleCapY">Stok Yellow (ml)</label>
-          <input type="number" id="newCycleCapY" class="form-control" min="1" step="1" value="250" />
-        </div>
-        <div class="form-group">
-          <label for="newCycleCapK">Stok Black (ml)</label>
-          <input type="number" id="newCycleCapK" class="form-control" min="1" step="1" value="250" />
-        </div>
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
-        <button type="button" id="btnCancelNewCycle" class="btn btn-outline btn-sm">Batal</button>
-        <button type="button" id="btnConfirmNewCycle" class="btn btn-primary btn-sm">Mulai Siklus Baru</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL TAMBAH ITEM KE KERANJANG NOTA -->
-  <div id="addToCartModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align:left; max-width:440px;">
-      <div class="modal-header">
-        <strong>➕ Tambah Buku ke Keranjang Nota</strong>
-        <button type="button" id="btnCloseAddToCartModal" class="btn btn-sm btn-outline">✕</button>
-      </div>
-      <div class="form-group">
-        <label for="cartItemTitleInput">Judul Buku / Nama Item</label>
-        <input type="text" id="cartItemTitleInput" class="form-control" placeholder="Contoh: Buku Matematika Kelas 10" />
-      </div>
-      <div id="addToCartSummaryText" class="help-text" style="font-size:0.84rem; color:var(--text-main); margin-bottom:10px;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" id="btnCancelAddToCart" class="btn btn-outline btn-sm">Batal</button>
-        <button type="button" id="btnConfirmAddToCart" class="btn btn-primary btn-sm">Tambahkan ke Nota</button>
-      </div>
-    </div>
-  </div>
+  <!-- CONTAINER TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- MODAL PENGATURAN CLOUD SYNC (FIREBASE) -->
   <div id="cloudSyncModal" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -1957,30 +1830,26 @@
         <button type="button" id="btnCloseCloudSyncModal" class="btn btn-sm btn-outline">✕</button>
       </div>
       <div class="help-text" style="font-size:0.84rem; margin-bottom:10px; color:var(--text-main);">
-        Tempelkan objek <code>firebaseConfig</code> (JSON) dari project Firebase Anda agar data profil printer, siklus tinta, riwayat cetak, dan kalibrasi otomatis sinkron di laptop &amp; HP.
+        Tempelkan konfigurasi JSON <code>firebaseConfig</code> Anda untuk sinkronisasi otomatis lintas perangkat.
       </div>
       <div class="form-group">
-        <label for="cloudSyncKeyInput">ID Dokumen / Ruang Pribadi</label>
-        <input type="text" id="cloudSyncKeyInput" class="form-control" placeholder="default-pribadi" value="default-pribadi" />
-        <div class="help-text">Gunakan ID yang sama di semua perangkat Anda.</div>
+        <label for="cloudSyncKeyInput">ID Dokumen Sinkronisasi</label>
+        <input type="text" id="cloudSyncKeyInput" class="form-control" value="default-pribadi" placeholder="contoh: toko-saya" />
       </div>
       <div class="form-group">
-        <label for="cloudFirebaseConfigInput">Firebase Config (JSON)</label>
-        <textarea id="cloudFirebaseConfigInput" class="form-control" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        <label for="cloudFirebaseConfigInput">JSON firebaseConfig</label>
+        <textarea id="cloudFirebaseConfigInput" class="form-control" rows="6" style="font-family:monospace; font-size:0.78rem;"></textarea>
       </div>
-      <div id="cloudSyncStatusText" class="help-text" style="font-size:0.84rem; font-weight:600; margin-bottom:10px;">Status: Belum terhubung ke cloud (menggunakan penyimpanan lokal).</div>
+      <div id="cloudSyncStatusText" class="help-text" style="margin-bottom:10px;">Status: Belum terhubung.</div>
       <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <button type="button" id="btnDisconnectCloudSync" class="btn btn-outline btn-sm">Putuskan Cloud</button>
+        <button type="button" id="btnDisconnectCloudSync" class="btn btn-outline btn-sm">Putuskan</button>
         <div style="display:flex; gap:8px;">
           <button type="button" id="btnCancelCloudSync" class="btn btn-outline btn-sm">Batal</button>
-          <button type="button" id="btnSaveCloudSync" class="btn btn-primary btn-sm">☁️ Simpan &amp; Sinkronkan</button>
+          <button type="button" id="btnSaveCloudSync" class="btn btn-primary btn-sm">Simpan &amp; Sinkronkan</button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- CONTAINER TOAST NOTIFICATION -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- PDF.JS DARI CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -2344,25 +2213,25 @@
 
     function updateCartUI() {
       const badge = document.getElementById('cartCountBadge');
-      if (badge) badge.textContent = String(receiptCart.length);
-
-      const section = document.getElementById('receiptCartSection');
       const countEl = document.getElementById('receiptCartCount');
+      const sec = document.getElementById('receiptCartSection');
       const list = document.getElementById('receiptCartList');
+      if (badge) badge.textContent = String(receiptCart.length);
       if (countEl) countEl.textContent = String(receiptCart.length);
-      if (!section || !list) return;
+      if (!sec || !list) return;
 
       if (receiptCart.length === 0) {
-        section.classList.add('hidden');
+        sec.classList.add('hidden');
         list.innerHTML = '';
         return;
       }
 
-      section.classList.remove('hidden');
-      list.innerHTML = receiptCart.map(it => `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:6px; font-size:0.8rem;">
+      sec.classList.remove('hidden');
+      list.innerHTML = receiptCart.map((it, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:var(--radius-sm); font-size:0.8rem;">
           <div style="min-width:0; flex:1;">
-            <strong>${it.title}</strong> <span class="help-text">(${it.pageDimLabel} • ${it.copies} eks • ${formatRupiah(it.sellOrder)})</span>
+            <strong>${idx + 1}. ${it.title}</strong>
+            <div class="help-text" style="margin:0;">${it.pageDimLabel} • ${it.copies} eks • ${formatRupiah(it.sellOrder)}</div>
           </div>
           <button type="button" class="btn btn-outline btn-sm btn-remove-cart" data-id="${it.id}" style="padding:2px 7px;">✕</button>
         </div>
@@ -3374,6 +3243,11 @@
       if (modal) modal.classList.remove('show');
     }
 
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      if (modal) modal.classList.remove('show');
+    }
+
     function openReceiptModal() {
       const t = computeTotals();
       if (t.pageCount === 0 && receiptCart.length === 0) {
@@ -3388,40 +3262,12 @@
       updateHelperLabels();
       const modal = document.getElementById('receiptModal');
       if (modal) modal.classList.add('show');
+      updateReceiptPreview();
     }
-
-    function closeReceiptModal() {
-      const modal = document.getElementById('receiptModal');
-      if (modal) modal.classList.remove('show');
-    }
-
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = String(text || '').split(/\s+/);
-      let line = '';
-      let curY = y;
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line ? line + ' ' + words[i] : words[i];
-        if (ctx.measureText(testLine).width > maxWidth && line) {
-          ctx.fillText(line, x, curY);
-          line = words[i];
-          curY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      if (line) {
-        ctx.fillText(line, x, curY);
-        curY += lineHeight;
-      }
-      return curY;
-    }
-
-    function exportReceiptPng() {
+    function buildReceiptCanvas() {
       const t = computeTotals();
       const useCart = receiptCart.length > 0;
-      if (!useCart && t.pageCount === 0) return;
-
-      saveParamsToStorage();
+      if (!useCart && t.pageCount === 0) return null;
 
       const invoiceNo = (document.getElementById('receiptInvoiceNo')?.value || generateNextInvoiceNo()).trim();
       const storeName = (document.getElementById('receiptStoreName')?.value || 'Percetakan & Penerbitan').trim();
@@ -3446,15 +3292,21 @@
       const items = [];
       let subtotalOrder = 0;
       let totalBooksCount = 0;
-      const perBookSummaries = [];
+      const perBookRows = [];
 
       if (useCart) {
         receiptCart.forEach((it, idx) => {
           const copies = Math.max(1, Number(it.copies) || 1);
           totalBooksCount += copies;
-          const unitDisc = discountMode === 'per_book' ? discountInput : 0;
+          subtotalOrder += it.sellOrder;
+        });
+
+        receiptCart.forEach((it, idx) => {
+          const copies = Math.max(1, Number(it.copies) || 1);
+          const unitDisc = discountMode === 'per_book'
+            ? discountInput
+            : (subtotalOrder > 0 ? (discountInput * (it.sellOrder / subtotalOrder)) / copies : 0);
           const netUnit = Math.max(0, it.sellPerBook - unitDisc);
-          const itemTotal = netUnit * copies;
           items.push({
             label: `${idx + 1}. ${it.title} (${it.pageDimLabel}, ${copies} eks × ${formatRupiah(it.sellPerBook)} | ${it.pageCount} hal: HP ${it.bwCount}, Warna ${it.colorCount})`,
             val: it.sellOrder,
@@ -3462,8 +3314,10 @@
             netUnit,
             copies
           });
-          subtotalOrder += it.sellOrder;
-          perBookSummaries.push(`${it.title}: ${formatRupiah(netUnit)}/buku`);
+          perBookRows.push({
+            label: `${it.title} (${copies} eks)`,
+            netUnit
+          });
         });
       } else {
         const copies = Math.max(1, t.params.copies);
@@ -3508,7 +3362,7 @@
       }
 
       const discountTotal = discountMode === 'per_book'
-        ? (useCart ? items.reduce((s, it) => s + (it.unitDisc || 0) * (it.copies || 1), 0) : discountInput * totalBooksCount)
+        ? discountInput * totalBooksCount
         : discountInput;
 
       if (shipping > 0) {
@@ -3524,10 +3378,18 @@
       const finalTotal = Math.max(0, subtotalOrder + shipping - discountTotal);
       const effectivePerBook = totalBooksCount > 0 ? Math.max(0, (subtotalOrder - discountTotal) / totalBooksCount) : 0;
 
+      if (!useCart) {
+        perBookRows.push({
+          label: `Harga Akhir per Buku (${totalBooksCount} eks)`,
+          netUnit: effectivePerBook
+        });
+      }
+
       const isMobile = sizeMode === 'mobile';
+      const extraPerBookRows = Math.max(0, perBookRows.length - 1);
       const canvas = document.createElement('canvas');
       canvas.width = isMobile ? 640 : 900;
-      canvas.height = Math.max(isMobile ? 1260 : 1120, (isMobile ? 860 : 790) + items.length * (isMobile ? 54 : 42));
+      canvas.height = Math.max(isMobile ? 1280 : 1140, (isMobile ? 880 : 810) + items.length * (isMobile ? 54 : 42) + extraPerBookRows * 28);
       const ctx = canvas.getContext('2d');
 
       const pad = isMobile ? 24 : 40;
@@ -3610,7 +3472,6 @@
       y += buyerBoxH + 14;
 
       if (!useCart) {
-        // Informasi Jumlah Halaman HP & Warna (mode 1 buku)
         ctx.fillStyle = '#0f172a';
         ctx.font = `bold ${isMobile ? 16 : 15}px system-ui, sans-serif`;
         ctx.fillText('Informasi Halaman Buku', pad, y);
@@ -3655,34 +3516,62 @@
         y += rowH;
       });
 
-      // Total Tagihan & Harga per Buku Setelah Diskon
+      // Box Total Tagihan
       y += 10;
-      const showPerBookAfterDisc = totalBooksCount > 0 && (discountTotal > 0 || useCart || t.params.copies > 1);
-      const totalBoxHeight = showPerBookAfterDisc ? (isMobile ? 84 : 74) : 48;
+      const totalBoxH = 48;
       ctx.fillStyle = softBg;
-      ctx.fillRect(pad, y, contentW, totalBoxHeight);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.strokeRect(pad, y, contentW, totalBoxHeight);
+      ctx.fillRect(pad, y, contentW, totalBoxH);
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pad, y, contentW, totalBoxH);
+      ctx.lineWidth = 1;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
       ctx.font = `bold ${isMobile ? 16 : 15}px system-ui, sans-serif`;
-      ctx.fillText(useCart ? `Total Tagihan (${receiptCart.length} judul)` : `Total Tagihan (${t.params.copies} buku)`, pad + 12, y + 29);
+      ctx.fillText(useCart ? `Total Tagihan (${receiptCart.length} judul • ${totalBooksCount} buku)` : `Total Tagihan (${t.params.copies} buku)`, pad + 14, y + 30);
       ctx.textAlign = 'right';
       ctx.fillStyle = accentColor;
-      ctx.font = `bold ${isMobile ? 18 : 17}px system-ui, sans-serif`;
-      ctx.fillText(formatRupiah(finalTotal), canvas.width - pad - 12, y + 29);
+      ctx.font = `bold ${isMobile ? 18 : 18}px system-ui, sans-serif`;
+      ctx.fillText(formatRupiah(finalTotal), canvas.width - pad - 14, y + 30);
+      y += totalBoxH + 12;
 
-      if (showPerBookAfterDisc) {
+      // Tabel Rapi Harga Akhir per Buku (Setelah Diskon)
+      const perBookHeaderH = 30;
+      const perBookRowH = 28;
+      const perBookTableH = perBookHeaderH + perBookRows.length * perBookRowH;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(pad, y, contentW, perBookTableH);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeRect(pad, y, contentW, perBookTableH);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(pad, y, contentW, perBookHeaderH);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `bold ${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
+      ctx.fillText('Rincian Harga Akhir per Buku (Setelah Diskon)', pad + 12, y + 20);
+      ctx.textAlign = 'right';
+      ctx.fillText('Harga / Buku', canvas.width - pad - 12, y + 20);
+
+      let pby = y + perBookHeaderH;
+      perBookRows.forEach(row => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(pad, pby);
+        ctx.lineTo(pad + contentW, pby);
+        ctx.stroke();
         ctx.textAlign = 'left';
         ctx.fillStyle = '#334155';
-        ctx.font = `bold ${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
-        const perBookText = useCart
-          ? `Harga/buku (net): ${perBookSummaries.join(' • ')}`
-          : `Harga per buku setelah diskon: ${formatRupiah(effectivePerBook)} / buku`;
-        wrapCanvasText(ctx, perBookText, pad + 12, y + 54, contentW - 24, 18);
-      }
+        ctx.font = `${isMobile ? 13.5 : 13}px system-ui, sans-serif`;
+        ctx.fillText(row.label, pad + 12, pby + 19);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${isMobile ? 14 : 13.5}px system-ui, sans-serif`;
+        ctx.fillText(`${formatRupiah(row.netUnit)} / buku`, canvas.width - pad - 12, pby + 19);
+        pby += perBookRowH;
+      });
 
-      y += totalBoxHeight + 24;
+      y += perBookTableH + 22;
 
       // Nomor Rekening Pembayaran
       if (bankAccount) {
@@ -3737,34 +3626,77 @@
       ctx.textAlign = 'center';
       ctx.fillText('Terima kasih atas kepercayaan Anda.', canvas.width / 2, canvas.height - 32);
 
+      return { canvas, invoiceNo, nowStr, buyerName, buyerPhone, finalTotal, payStatus, dpAmount, useCart, t };
+    }
+
+    function updateReceiptPreview() {
+      const modal = document.getElementById('receiptModal');
+      const previewCanvas = document.getElementById('receiptPreviewCanvas');
+      if (!modal || !modal.classList.contains('show') || !previewCanvas) return;
+      const built = buildReceiptCanvas();
+      if (!built) return;
+      previewCanvas.width = built.canvas.width;
+      previewCanvas.height = built.canvas.height;
+      const pctx = previewCanvas.getContext('2d');
+      pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      pctx.drawImage(built.canvas, 0, 0);
+    }
+
+    function exportReceiptPng() {
+      const built = buildReceiptCanvas();
+      if (!built) return;
+
+      saveParamsToStorage();
+
       const link = document.createElement('a');
-      link.download = `kwitansi-${invoiceNo.replace(/[^a-zA-Z0-9_-]/g, '-')}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `kwitansi-${built.invoiceNo.replace(/[^a-zA-Z0-9_-]/g, '-')}.png`;
+      link.href = built.canvas.toDataURL('image/png');
       link.click();
 
       // Simpan otomatis ke Arsip & Riwayat Nota
       if (!Array.isArray(printerDb.invoices)) printerDb.invoices = [];
       printerDb.invoices.push({
         id: 'inv-' + Date.now(),
-        invoiceNo,
-        date: nowStr,
-        buyerName,
-        buyerPhone,
-        summary: useCart
+        invoiceNo: built.invoiceNo,
+        date: built.nowStr,
+        buyerName: built.buyerName,
+        buyerPhone: built.buyerPhone,
+        summary: built.useCart
           ? `${receiptCart.length} judul buku (${receiptCart.map(x => x.title).join(', ')})`
-          : `Cetak ${t.params.pageDim.label} (${t.params.copies} eks • ${t.pageCount} hal)`,
-        total: finalTotal,
-        status: payStatus,
-        dpAmount
+          : `Cetak ${built.t.params.pageDim.label} (${built.t.params.copies} eks • ${built.t.pageCount} hal)`,
+        total: built.finalTotal,
+        status: built.payStatus,
+        dpAmount: built.dpAmount
       });
       savePrinterDb();
       renderInvoiceHistory();
 
-      commitInvoiceSeq(invoiceNo);
+      commitInvoiceSeq(built.invoiceNo);
       const invEl = document.getElementById('receiptInvoiceNo');
       if (invEl) invEl.value = '';
       closeReceiptModal();
-      showToast(`Kwitansi ${invoiceNo} diunduh & diarsipkan!`, 'success');
+      showToast(`Kwitansi ${built.invoiceNo} diunduh & diarsipkan!`, 'success');
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
     }
 
     function downloadTextFile(filename, content, mimeType) {
@@ -4269,6 +4201,7 @@
           }
           saveParamsToStorage();
           renderAll();
+          updateReceiptPreview();
         };
         el.addEventListener('input', handler);
         el.addEventListener('change', handler);

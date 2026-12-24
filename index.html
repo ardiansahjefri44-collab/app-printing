@@ -1,26 +1,36 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Coverage Tinta CMYK &amp; Kalkulator Biaya Cetak A5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f4f6f9;
+      --bg-page: #f1f5f9;
       --bg-card: #ffffff;
       --bg-subtle: #f8fafc;
       --text-main: #0f172a;
-      --text-muted: #475569;
-      --border-color: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
-      --success: #15803d;
-      --success-soft: #f0fdf4;
-      --warning: #b45309;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
       --warning-soft: #fffbeb;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
     }
 
     *, *::before, *::after {
@@ -33,18 +43,21 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
+      background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(5, 150, 105, 0.04) 0px, transparent 50%);
       color: var(--text-main);
       line-height: 1.5;
-      font-size: 15px;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-container {
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 14px 16px 36px;
+      padding: 18px 20px 44px;
       overflow-x: hidden;
     }
 
@@ -53,27 +66,29 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      gap: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
-      padding: 14px 18px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
     }
 
     .app-title-group h1 {
       margin: 0;
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     .app-title-group p {
-      margin: 3px 0 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: rgba(226, 232, 240, 0.9);
+      font-weight: 400;
     }
 
     .header-actions {
@@ -83,10 +98,22 @@
       align-items: center;
     }
 
+    .app-header .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+    }
+
+    .app-header .btn-outline:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -98,16 +125,16 @@
     .nav-tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
+      gap: 7px;
+      padding: 9px 16px;
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
 
     .nav-tab-btn:hover {
@@ -118,7 +145,7 @@
     .nav-tab-btn.active {
       background: var(--primary);
       color: #ffffff;
-      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
     }
 
     .tab-panel {
@@ -137,52 +164,62 @@
       justify-content: center;
       gap: 6px;
       padding: 8px 14px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
+      font-family: inherit;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
       white-space: nowrap;
       max-width: 100%;
     }
 
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
     }
 
     .btn-outline {
       background: var(--bg-card);
       color: var(--text-main);
-      border-color: var(--border-color);
+      border-color: var(--border-strong);
     }
 
     .btn-outline:hover:not(:disabled) {
       background: var(--bg-subtle);
+      border-color: #94a3b8;
     }
 
     .btn-success {
       background: var(--success);
       color: #fff;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.25);
     }
 
     .btn-success:hover:not(:disabled) {
-      filter: brightness(0.95);
+      background: #047857;
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.3);
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.85rem;
+      padding: 6px 12px;
+      font-size: 0.82rem;
     }
 
     .alert-banner {
@@ -190,14 +227,15 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 11px 15px;
       border-radius: var(--radius-md);
       margin-bottom: 12px;
       border: 1px solid #fecaca;
       background: var(--danger-soft);
       color: var(--danger);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
+      box-shadow: var(--shadow-sm);
     }
 
     .hidden {
@@ -206,8 +244,8 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: minmax(0, 355px) minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
       width: 100%;
     }
@@ -221,7 +259,7 @@
     .settings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 12px;
+      gap: 14px;
       align-items: start;
       width: 100%;
     }
@@ -230,14 +268,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
       min-width: 0;
       max-width: 100%;
+      transition: box-shadow 0.2s ease;
     }
 
     .card + .card {
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .settings-grid .card + .card {
@@ -250,21 +289,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text-main);
     }
 
     .section-group {
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px dashed #e2e8f0;
     }
 
@@ -276,82 +316,90 @@
 
     .section-label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
       color: var(--primary);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .form-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 8px;
     }
 
     .form-row-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 8px;
     }
 
     .form-row-4 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 8px;
     }
 
     .form-group {
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       min-width: 0;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: #334155;
       margin-bottom: 4px;
     }
 
     .form-control {
       width: 100%;
       max-width: 100%;
-      padding: 7px 10px;
-      font-size: 0.92rem;
-      border: 1px solid var(--border-color);
+      padding: 8px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: #fff;
       color: var(--text-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .form-control:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .radio-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-bottom: 7px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .radio-option {
       display: flex;
       align-items: flex-start;
-      gap: 7px;
-      font-size: 0.88rem;
+      gap: 8px;
+      font-size: 0.85rem;
       cursor: pointer;
       background: var(--bg-subtle);
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-color);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .radio-option:hover {
+      background: #f1f5f9;
+      border-color: var(--border-strong);
     }
 
     .radio-option input {
@@ -360,83 +408,73 @@
     }
 
     .help-text {
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 3px;
     }
 
-    .radio-option input {
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .help-text {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
     .upload-box {
       border: 2px dashed #93c5fd;
-      background: var(--primary-soft);
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
       border-radius: var(--radius-md);
-      padding: 12px 10px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
 
     .upload-box:hover, .upload-box.dragover {
       border-color: var(--primary);
       background: #dbeafe;
+      transform: translateY(-1px);
     }
 
     .upload-box strong {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: #1e3a8a;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .upload-box span {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
     .upload-box-sm {
-      padding: 9px 10px;
+      padding: 12px 12px;
       margin-top: 6px;
     }
 
     .cover-preview-box {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 6px 8px;
-      border: 1px solid #e2e8f0;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       background: var(--bg-subtle);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
     }
 
     .cover-preview-thumb {
-      width: 34px;
-      height: 46px;
+      width: 36px;
+      height: 48px;
       object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
       flex-shrink: 0;
       cursor: zoom-in;
       background: #fff;
     }
 
     .progress-wrap {
-      margin-top: 8px;
+      margin-top: 10px;
       background: var(--bg-subtle);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 10px 12px;
     }
 
     .progress-bar-bg {
@@ -445,107 +483,80 @@
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--primary);
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
       transition: width 0.2s ease;
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
     }
 
     .kpi-card {
       background: var(--bg-subtle);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 9px 10px;
+      padding: 11px 13px;
       min-width: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      box-shadow: var(--shadow-sm);
     }
 
     .kpi-card.highlight {
-      background: var(--primary-soft);
-      border-color: #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #93c5fd;
     }
 
     .kpi-card.success-highlight {
-      background: var(--success-soft);
-      border-color: #bbf7d0;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #6ee7b7;
     }
 
     .kpi-label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .kpi-value {
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text-main);
       word-break: break-word;
     }
 
+    .kpi-card.highlight .kpi-value {
+      color: #1e40af;
+    }
+
+    .kpi-card.success-highlight .kpi-value {
+      color: #065f46;
+    }
+
     .kpi-sub {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .cmyk-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .cmyk-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .cmyk-mini {
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      border: 1px solid #e2e8f0;
-      background: #fff;
-      font-size: 0.84rem;
-      min-width: 0;
-    }
-
-    .cmyk-mini .ch-name {
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .cmyk-mini .ch-val {
-      font-weight: 700;
-      font-size: 0.96rem;
       margin-top: 3px;
-      word-break: break-word;
-    }
-
-    .kpi-sub {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 2px;
+      font-weight: 500;
     }
 
     .cmyk-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     @media (max-width: 640px) {
@@ -555,13 +566,19 @@
     }
 
     .cmyk-mini {
-      border-radius: var(--radius-sm);
-      padding: 7px 9px;
-      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
       background: #fff;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       min-width: 0;
+      box-shadow: var(--shadow-sm);
     }
+
+    .cmyk-mini:nth-child(1) { border-top: 3px solid #0284c7; }
+    .cmyk-mini:nth-child(2) { border-top: 3px solid #db2777; }
+    .cmyk-mini:nth-child(3) { border-top: 3px solid #ca8a04; }
+    .cmyk-mini:nth-child(4) { border-top: 3px solid #0f172a; }
 
     .cmyk-mini .ch-name {
       font-weight: 700;
@@ -571,20 +588,20 @@
     }
 
     .cmyk-mini .ch-val {
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin-top: 2px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin-top: 4px;
       word-break: break-word;
     }
 
     .chart-container {
       position: relative;
       width: 100%;
-      height: 210px;
-      border: 1px solid #e2e8f0;
+      height: 220px;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       background: #fff;
-      padding: 6px;
+      padding: 8px;
     }
 
     .chart-container canvas {
@@ -596,10 +613,11 @@
     .chart-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 7px;
-      font-size: 0.73rem;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.76rem;
       color: var(--text-muted);
+      font-weight: 500;
     }
 
     .legend-item {
@@ -621,14 +639,14 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .table-wrap {
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
     }
 
@@ -637,20 +655,23 @@
       max-width: 100%;
       table-layout: fixed;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     table.data-table th {
       background: var(--bg-subtle);
-      color: var(--text-main);
+      color: #334155;
       font-weight: 700;
       text-align: left;
-      padding: 6px 5px;
+      padding: 9px 7px;
       border-bottom: 1px solid var(--border-color);
       user-select: none;
       white-space: normal;
       word-wrap: break-word;
       line-height: 1.25;
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     table.data-table th.sortable {
@@ -662,13 +683,13 @@
     }
 
     table.data-table td {
-      padding: 5px 5px;
+      padding: 7px 7px;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
       white-space: normal;
       word-wrap: break-word;
       overflow-wrap: anywhere;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     table.data-table tr:hover td {
@@ -690,15 +711,15 @@
     .thumb-cell {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
     .page-thumb {
       width: 24px;
       height: 32px;
       object-fit: cover;
-      border-radius: 3px;
-      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
       background: #fff;
       cursor: zoom-in;
       flex-shrink: 0;
@@ -709,13 +730,13 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2px;
       margin-top: 2px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-variant-numeric: tabular-nums;
     }
 
     .cmyk-tag {
-      padding: 1px 3px;
-      border-radius: 3px;
+      padding: 1px 4px;
+      border-radius: 4px;
       font-weight: 600;
       background: #f1f5f9;
       color: #334155;
@@ -724,9 +745,9 @@
 
     .badge {
       display: inline-block;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -764,8 +785,8 @@
     .formula-list {
       margin: 0;
       padding-left: 18px;
-      font-size: 0.9rem;
-      color: var(--text-main);
+      font-size: 0.87rem;
+      color: #334155;
     }
 
     .formula-list li {
@@ -775,7 +796,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -794,16 +816,19 @@
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 14px;
-      box-shadow: var(--shadow-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-lg);
       text-align: center;
+      border: 1px solid var(--border-color);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .modal-img {
@@ -822,8 +847,141 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 38px 20px;
       color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .printer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tank-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .tank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tank-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+    }
+
+    .tank-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0;
+    }
+
+    .tank-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .cloud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+      transition: all 0.15s ease;
+    }
+
+    .cloud-badge:hover {
+      background: #d1fae5;
+    }
+
+    /* Toast Notification Modern */
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast-item {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: auto;
+    }
+
+    .toast-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-item.toast-success {
+      background: #059669;
+    }
+
+    .toast-item.toast-warning {
+      background: #d97706;
+    }
+
+    .toast-item.toast-error {
+      background: #dc2626;
+    }
+
+    /* Responsif Tabel di Layar HP */
+    @media (max-width: 768px) {
+      .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      table.data-table {
+        min-width: 620px;
+      }
+      .app-header {
+        padding: 14px 16px;
+      }
+      .nav-tab-btn {
+        padding: 8px 11px;
+        font-size: 0.84rem;
+      }
     }
   </style>
 </head>
@@ -846,10 +1004,22 @@
       <button type="button" id="tabBtnDashboard" class="nav-tab-btn active" role="tab" aria-selected="true" data-tab="dashboard">
         📊 Dashboard Analisis
       </button>
+      <button type="button" id="tabBtnHistory" class="nav-tab-btn" role="tab" aria-selected="false" data-tab="history">
+        🧪 Siklus Tinta &amp; Riwayat
+      </button>
       <button type="button" id="tabBtnSettings" class="nav-tab-btn" role="tab" aria-selected="false" data-tab="settings">
         ⚙️ Parameter Biaya &amp; Harga Jual
       </button>
     </nav>
+
+    <!-- BAR PEMILIH PRINTER AKTIF -->
+    <div class="printer-bar">
+      <strong style="font-size:0.88rem; color:var(--text-main);">🖨️ Printer Aktif:</strong>
+      <select id="activePrinterSelect" class="form-control" style="width:auto; min-width:210px; font-weight:600;"></select>
+      <button type="button" id="btnAddPrinterModal" class="btn btn-outline btn-sm">➕ Tambah Printer</button>
+      <span id="activePrinterCalibInfo" class="help-text" style="margin:0; font-size:0.8rem;">Faktor Kalibrasi: C 1.00× • M 1.00× • Y 1.00× • K 1.00×</span>
+      <button type="button" id="cloudStatusBadge" class="cloud-badge" style="margin-left:auto; cursor:pointer;" title="Klik untuk mengatur sinkronisasi cloud Firebase">☁️ Cloud Sync</button>
+    </div>
 
     <!-- AREA PESAN ERROR / INFO -->
     <div id="alertBox" class="alert-banner hidden" role="alert">
@@ -957,6 +1127,8 @@
             <div class="card-header">
               <h2 class="card-title">📊 Ringkasan Perhitungan &amp; Harga Jual</h2>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" id="btnAddToCart" class="btn btn-outline btn-sm" disabled>➕ Tambah ke Nota (<span id="cartCountBadge">0</span>)</button>
+                <button type="button" id="btnSaveToCycle" class="btn btn-primary btn-sm" disabled>💾 Catat ke Siklus Tinta</button>
                 <button type="button" id="btnExportCsv" class="btn btn-outline btn-sm" disabled>⬇ Export CSV</button>
                 <button type="button" id="btnExportSummary" class="btn btn-outline btn-sm" disabled>📄 Export Ringkasan</button>
                 <button type="button" id="btnExportCustomerQuote" class="btn btn-success btn-sm" disabled>🧾 Export Kwitansi (PNG)</button>
@@ -1011,18 +1183,22 @@
               <div class="cmyk-mini">
                 <div class="ch-name"><span style="color:#0284c7;">● Cyan (C)</span><span id="cmykAvgC">0,00%</span></div>
                 <div class="ch-val" id="cmykCostC">Rp 0</div>
+                <div class="kpi-sub" id="cmykMlC">0,00 ml / oplah</div>
               </div>
               <div class="cmyk-mini">
                 <div class="ch-name"><span style="color:#db2777;">● Magenta (M)</span><span id="cmykAvgM">0,00%</span></div>
                 <div class="ch-val" id="cmykCostM">Rp 0</div>
+                <div class="kpi-sub" id="cmykMlM">0,00 ml / oplah</div>
               </div>
               <div class="cmyk-mini">
                 <div class="ch-name"><span style="color:#ca8a04;">● Yellow (Y)</span><span id="cmykAvgY">0,00%</span></div>
                 <div class="ch-val" id="cmykCostY">Rp 0</div>
+                <div class="kpi-sub" id="cmykMlY">0,00 ml / oplah</div>
               </div>
               <div class="cmyk-mini">
                 <div class="ch-name"><span style="color:#0f172a;">● Black (K)</span><span id="cmykAvgK">0,00%</span></div>
                 <div class="ch-val" id="cmykCostK">Rp 0</div>
+                <div class="kpi-sub" id="cmykMlK">0,00 ml / oplah</div>
               </div>
             </div>
           </div>
@@ -1112,7 +1288,119 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- MENU 2: PARAMETER BIAYA & HARGA JUAL (AUTO-SAVE LOCALSTORAGE)         -->
+    <!-- MENU BARU: SIKLUS TINTA (INK CYCLE) & RIWAYAT CETAK PER PRINTER       -->
+    <!-- ===================================================================== -->
+    <section id="tab-history" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnHistory">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧪 Siklus Tinta Aktif — <span id="cyclePrinterTitle">Epson WF-C5390</span></h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnStartNewCycle" class="btn btn-outline btn-sm">➕ Siklus / Refill Baru</button>
+            <button type="button" id="btnCloseCycleCalib" class="btn btn-primary btn-sm">⚖️ Tutup Siklus &amp; Kalibrasi</button>
+          </div>
+        </div>
+
+        <div id="activeCycleMeta" class="help-text" style="font-size:0.86rem; margin-bottom:10px; color:var(--text-main);"></div>
+
+        <div class="tank-grid">
+          <div class="tank-card">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#0284c7;">
+              <span>Cyan (C)</span><span id="tankRemainC">0 ml</span>
+            </div>
+            <div class="tank-bar-bg"><div id="tankBarC" class="tank-bar-fill" style="background:#0284c7; width:100%;"></div></div>
+            <div class="help-text" id="tankSubC">Terpakai 0 / 250 ml</div>
+          </div>
+          <div class="tank-card">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#db2777;">
+              <span>Magenta (M)</span><span id="tankRemainM">0 ml</span>
+            </div>
+            <div class="tank-bar-bg"><div id="tankBarM" class="tank-bar-fill" style="background:#db2777; width:100%;"></div></div>
+            <div class="help-text" id="tankSubM">Terpakai 0 / 250 ml</div>
+          </div>
+          <div class="tank-card">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#ca8a04;">
+              <span>Yellow (Y)</span><span id="tankRemainY">0 ml</span>
+            </div>
+            <div class="tank-bar-bg"><div id="tankBarY" class="tank-bar-fill" style="background:#ca8a04; width:100%;"></div></div>
+            <div class="help-text" id="tankSubY">Terpakai 0 / 250 ml</div>
+          </div>
+          <div class="tank-card">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#0f172a;">
+              <span>Black (K)</span><span id="tankRemainK">0 ml</span>
+            </div>
+            <div class="tank-bar-bg"><div id="tankBarK" class="tank-bar-fill" style="background:#0f172a; width:100%;"></div></div>
+            <div class="help-text" id="tankSubK">Terpakai 0 / 250 ml</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🗂️ Riwayat Cetak di Siklus &amp; Printer Ini</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnExportBackupJson" class="btn btn-outline btn-sm">⬇ Backup JSON</button>
+            <button type="button" id="btnImportBackupJson" class="btn btn-outline btn-sm">⬆ Restore JSON</button>
+            <input type="file" id="importBackupFileInput" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+        <div id="historyEmptyState" class="empty-state">
+          Belum ada catatan cetak pada printer ini. Analisis file di <strong>Dashboard Analisis</strong> lalu klik <strong>Catat ke Siklus Tinta</strong>.
+        </div>
+        <div id="historyTableWrap" class="table-wrap hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">Tanggal</th>
+                <th style="width:22%;">Judul / File</th>
+                <th style="width:12%;">Oplah / Hal</th>
+                <th style="width:23%;">Estimasi Tinta (ml)</th>
+                <th class="num" style="width:16%;">Harga Jual</th>
+                <th style="width:12%; text-align:center;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📈 Riwayat Kalibrasi Siklus Sebelumnya</h2>
+        </div>
+        <div id="calibLogEmpty" class="help-text">Belum ada siklus yang ditutup/dikalibrasi untuk printer ini.</div>
+        <div id="calibLogList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧾 Arsip &amp; Riwayat Nota (Invoice)</h2>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span id="invoiceSummaryOmzet" style="font-size:0.86rem; font-weight:700; color:var(--success);">Total Omzet: Rp 0</span>
+          </div>
+        </div>
+        <div id="invoiceHistoryEmpty" class="empty-state">
+          Belum ada nota yang tersimpan. Setiap kwitansi PNG yang Anda download akan otomatis diarsipkan di sini.
+        </div>
+        <div id="invoiceHistoryWrap" class="table-wrap hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:16%;">No. Nota / Tgl</th>
+                <th style="width:20%;">Pembeli</th>
+                <th style="width:26%;">Ringkasan Item</th>
+                <th class="num" style="width:14%;">Total Tagihan</th>
+                <th style="width:14%;">Status</th>
+                <th style="width:10%; text-align:center;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MENU 3: PARAMETER BIAYA & HARGA JUAL (AUTO-SAVE LOCALSTORAGE)         -->
     <!-- ===================================================================== -->
     <section id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSettings">
       <div class="settings-grid">
@@ -1422,6 +1710,10 @@
         <span class="section-label">1. Identitas Toko / Perusahaan &amp; Pembeli</span>
         <div class="receipt-editor-grid">
           <div class="form-group">
+            <label for="receiptInvoiceNo">Nomor Nota (Otomatis)</label>
+            <input type="text" id="receiptInvoiceNo" class="form-control" placeholder="INV/202612/001" value="" />
+          </div>
+          <div class="form-group">
             <label for="receiptStoreName">Nama Toko / Perusahaan</label>
             <input type="text" id="receiptStoreName" class="form-control" placeholder="Contoh: Percetakan Makmur Jaya" value="Percetakan &amp; Penerbitan A5" />
           </div>
@@ -1440,9 +1732,25 @@
         </div>
       </div>
 
+      <div id="receiptCartSection" class="section-group hidden" style="margin-bottom:12px; padding-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="section-label" style="margin:0;">Daftar Item di Keranjang Nota (<span id="receiptCartCount">0</span>)</span>
+          <button type="button" id="btnClearCart" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.75rem;">🗑️ Kosongkan</button>
+        </div>
+        <div id="receiptCartList" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto;"></div>
+      </div>
+
       <div class="section-group" style="margin-bottom:12px; padding-bottom:12px;">
-        <span class="section-label">2. Status Pembayaran &amp; Tata Letak Kwitansi</span>
+        <span class="section-label">2. Diskon, Ongkir &amp; Status Pembayaran</span>
         <div class="receipt-editor-grid">
+          <div class="form-group">
+            <label for="receiptDiscount">Diskon (Rp)</label>
+            <input type="number" id="receiptDiscount" class="form-control" min="0" step="1000" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="receiptShipping">Ongkos Kirim / Tambahan (Rp)</label>
+            <input type="number" id="receiptShipping" class="form-control" min="0" step="1000" value="0" />
+          </div>
           <div class="form-group">
             <label for="receiptPaymentStatus">Status Pembayaran</label>
             <select id="receiptPaymentStatus" class="form-control">
@@ -1468,7 +1776,7 @@
           </div>
         </div>
         <div class="help-text">
-          Info jumlah halaman Hitam Putih &amp; Warna akan otomatis dicantumkan pada kwitansi tanpa menampilkan HPP atau profit.
+          Jika keranjang nota berisi lebih dari 1 buku, semua buku akan digabung ke dalam 1 kwitansi PNG tanpa menampilkan HPP atau profit.
         </div>
       </div>
 
@@ -1492,6 +1800,170 @@
     </div>
   </div>
 
+  <!-- MODAL TAMBAH PRINTER MANUAL -->
+  <div id="addPrinterModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:440px;">
+      <div class="modal-header">
+        <strong>➕ Tambah Profil Printer Baru</strong>
+        <button type="button" id="btnCloseAddPrinterModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="newPrinterName">Nama Printer</label>
+        <input type="text" id="newPrinterName" class="form-control" placeholder="Contoh: Epson L1110 / Canon G3010" />
+      </div>
+      <div class="form-group">
+        <label for="newPrinterTankMl">Kapasitas Stok Awal per Kanal (ml)</label>
+        <input type="number" id="newPrinterTankMl" class="form-control" min="10" step="10" value="70" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="btnCancelAddPrinter" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmAddPrinter" class="btn btn-primary btn-sm">Simpan Printer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CATAT KE SIKLUS TINTA -->
+  <div id="saveJobModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:460px;">
+      <div class="modal-header">
+        <strong>💾 Catat ke Siklus Tinta Aktif</strong>
+        <button type="button" id="btnCloseSaveJobModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="jobTitleInput">Judul Buku / Nama Pesanan</label>
+        <input type="text" id="jobTitleInput" class="form-control" placeholder="Contoh: Modul Matematika Kelas 10" />
+      </div>
+      <div id="saveJobSummaryText" class="help-text" style="font-size:0.84rem; color:var(--text-main); margin-bottom:10px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="btnCancelSaveJob" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmSaveJob" class="btn btn-primary btn-sm">Simpan &amp; Potong Stok Tinta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TUTUP SIKLUS & KALIBRASI -->
+  <div id="calibModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:500px;">
+      <div class="modal-header">
+        <strong>⚖️ Tutup Siklus &amp; Kalibrasi Tinta Nyata</strong>
+        <button type="button" id="btnCloseCalibModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="help-text" style="margin-bottom:10px;">
+        Masukkan total tinta nyata (ml) yang benar-benar habis pada siklus ini. Aplikasi akan menghitung faktor koreksi baru khusus untuk printer aktif.
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="realUsedC">Cyan Nyata Terpakai (ml)</label>
+          <input type="number" id="realUsedC" class="form-control" min="0" step="0.1" value="250" />
+        </div>
+        <div class="form-group">
+          <label for="realUsedM">Magenta Nyata Terpakai (ml)</label>
+          <input type="number" id="realUsedM" class="form-control" min="0" step="0.1" value="250" />
+        </div>
+        <div class="form-group">
+          <label for="realUsedY">Yellow Nyata Terpakai (ml)</label>
+          <input type="number" id="realUsedY" class="form-control" min="0" step="0.1" value="250" />
+        </div>
+        <div class="form-group">
+          <label for="realUsedK">Black Nyata Terpakai (ml)</label>
+          <input type="number" id="realUsedK" class="form-control" min="0" step="0.1" value="250" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" id="btnCancelCalib" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmCalib" class="btn btn-success btn-sm">Terapkan Kalibrasi &amp; Mulai Siklus Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SIKLUS BARU / REFILL -->
+  <div id="newCycleModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:460px;">
+      <div class="modal-header">
+        <strong>➕ Mulai Siklus / Refill Tinta Baru</strong>
+        <button type="button" id="btnCloseNewCycleModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="newCycleName">Nama Siklus</label>
+        <input type="text" id="newCycleName" class="form-control" placeholder="Contoh: Siklus #2 - Refill 250ml" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="newCycleCapC">Stok Cyan (ml)</label>
+          <input type="number" id="newCycleCapC" class="form-control" min="1" step="1" value="250" />
+        </div>
+        <div class="form-group">
+          <label for="newCycleCapM">Stok Magenta (ml)</label>
+          <input type="number" id="newCycleCapM" class="form-control" min="1" step="1" value="250" />
+        </div>
+        <div class="form-group">
+          <label for="newCycleCapY">Stok Yellow (ml)</label>
+          <input type="number" id="newCycleCapY" class="form-control" min="1" step="1" value="250" />
+        </div>
+        <div class="form-group">
+          <label for="newCycleCapK">Stok Black (ml)</label>
+          <input type="number" id="newCycleCapK" class="form-control" min="1" step="1" value="250" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" id="btnCancelNewCycle" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmNewCycle" class="btn btn-primary btn-sm">Mulai Siklus Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH ITEM KE KERANJANG NOTA -->
+  <div id="addToCartModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:440px;">
+      <div class="modal-header">
+        <strong>➕ Tambah Buku ke Keranjang Nota</strong>
+        <button type="button" id="btnCloseAddToCartModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="cartItemTitleInput">Judul Buku / Nama Item</label>
+        <input type="text" id="cartItemTitleInput" class="form-control" placeholder="Contoh: Buku Matematika Kelas 10" />
+      </div>
+      <div id="addToCartSummaryText" class="help-text" style="font-size:0.84rem; color:var(--text-main); margin-bottom:10px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="btnCancelAddToCart" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmAddToCart" class="btn btn-primary btn-sm">Tambahkan ke Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN CLOUD SYNC (FIREBASE) -->
+  <div id="cloudSyncModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:520px;">
+      <div class="modal-header">
+        <strong>☁️ Pengaturan Sinkronisasi Cloud (Firebase)</strong>
+        <button type="button" id="btnCloseCloudSyncModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="help-text" style="font-size:0.84rem; margin-bottom:10px; color:var(--text-main);">
+        Tempelkan objek <code>firebaseConfig</code> (JSON) dari project Firebase Anda agar data profil printer, siklus tinta, riwayat cetak, dan kalibrasi otomatis sinkron di laptop &amp; HP.
+      </div>
+      <div class="form-group">
+        <label for="cloudSyncKeyInput">ID Dokumen / Ruang Pribadi</label>
+        <input type="text" id="cloudSyncKeyInput" class="form-control" placeholder="default-pribadi" value="default-pribadi" />
+        <div class="help-text">Gunakan ID yang sama di semua perangkat Anda.</div>
+      </div>
+      <div class="form-group">
+        <label for="cloudFirebaseConfigInput">Firebase Config (JSON)</label>
+        <textarea id="cloudFirebaseConfigInput" class="form-control" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+      </div>
+      <div id="cloudSyncStatusText" class="help-text" style="font-size:0.84rem; font-weight:600; margin-bottom:10px;">Status: Belum terhubung ke cloud (menggunakan penyimpanan lokal).</div>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btnDisconnectCloudSync" class="btn btn-outline btn-sm">Putuskan Cloud</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnCancelCloudSync" class="btn btn-outline btn-sm">Batal</button>
+          <button type="button" id="btnSaveCloudSync" class="btn btn-primary btn-sm">☁️ Simpan &amp; Sinkronkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
   <!-- PDF.JS DARI CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
@@ -1500,8 +1972,23 @@
     }
 
     const STORAGE_KEY = 'cmyk_a5_calculator_settings_v1';
+    const PRINTER_DATA_KEY = 'cmyk_a5_printers_and_cycles_v1';
+    const CLOUD_CONFIG_KEY = 'cmyk_a5_firebase_config_v1';
+    const CLOUD_DOC_KEY = 'cmyk_a5_firebase_doc_id_v1';
     const STORE_NAME_STORAGE_KEY = 'cmyk_a5_saved_printshop_name_v1';
     const STORE_CONTACT_STORAGE_KEY = 'cmyk_a5_saved_printshop_contact_v1';
+    const INVOICE_SEQ_KEY = 'cmyk_a5_invoice_seq_v1';
+
+    // Konfigurasi Firebase default (auto-connect lintas perangkat)
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBPLB2rruSCf6mXBjXcw6TkLT9JEaXBWxc",
+      authDomain: "baarsyah-printing.firebaseapp.com",
+      projectId: "baarsyah-printing",
+      storageBucket: "baarsyah-printing.firebasestorage.app",
+      messagingSenderId: "376551834640",
+      appId: "1:376551834640:web:5530d725c0623cea793695",
+      measurementId: "G-HPKVW3WZYS"
+    };
 
     const state = {
       files: [],
@@ -1515,6 +2002,73 @@
       filterType: 'ALL',
       isProcessing: false
     };
+
+    let printerDb = {
+      activePrinterId: 'prt-wfc5390',
+      invoices: [],
+      printers: [
+        {
+          id: 'prt-wfc5390',
+          name: 'Epson WF-C5390',
+          calib: { c: 1.0, m: 1.0, y: 1.0, k: 1.0 },
+          activeCycle: {
+            id: 'cyc-init-1',
+            name: 'Siklus #1 (250 ml)',
+            startedAt: new Date().toLocaleDateString('id-ID'),
+            cap: { c: 250, m: 250, y: 250, k: 250 }
+          },
+          jobs: [],
+          calibLogs: []
+        }
+      ]
+    };
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'toast-item' + (type === 'success' ? ' toast-success' : type === 'warning' ? ' toast-warning' : type === 'error' ? ' toast-error' : '');
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function getActivePrinter() {
+      if (!printerDb || !Array.isArray(printerDb.printers) || printerDb.printers.length === 0) return null;
+      return printerDb.printers.find(p => p.id === printerDb.activePrinterId) || printerDb.printers[0];
+    }
+
+    function savePrinterDb() {
+      try {
+        localStorage.setItem(PRINTER_DATA_KEY, JSON.stringify(printerDb));
+        const badge = document.getElementById('cloudStatusBadge');
+        if (window.__cloudSyncPush && typeof window.__cloudSyncPush === 'function') {
+          window.__cloudSyncPush(printerDb);
+        } else if (badge) {
+          badge.textContent = '💾 Tersimpan Lokal';
+        }
+      } catch (err) {
+        // Abaikan jika storage dibatasi
+      }
+    }
+
+    function loadPrinterDb() {
+      try {
+        const raw = localStorage.getItem(PRINTER_DATA_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.printers) && parsed.printers.length > 0) {
+          if (!Array.isArray(parsed.invoices)) parsed.invoices = [];
+          printerDb = parsed;
+        }
+      } catch (err) {
+        // Abaikan jika JSON rusak
+      }
+    }
 
     function showAlert(msg) {
       const box = document.getElementById('alertBox');
@@ -1711,7 +2265,8 @@
           'sellPriceLight', 'sellPriceMedium', 'sellPriceHigh', 'sellPriceVeryHigh', 'sellPriceFlat',
           'sellPriceCover', 'sellExtraPerBook', 'bookCopies', 'analysisQuality', 'cropMargin',
           'receiptStoreName', 'receiptStoreContact', 'receiptBuyerName', 'receiptBuyerPhone',
-          'receiptPaymentStatus', 'receiptDpAmount', 'receiptLayoutStyle', 'receiptNotes'
+          'receiptPaymentStatus', 'receiptDpAmount', 'receiptLayoutStyle', 'receiptNotes',
+          'receiptDiscount', 'receiptShipping'
         ];
         const data = {};
         ids.forEach(id => {
@@ -1728,6 +2283,67 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (err) {
         // Abaikan jika storage dibatasi
+      }
+    }
+
+    let receiptCart = [];
+
+    function generateNextInvoiceNo() {
+      const now = new Date();
+      const ym = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+      let seq = 1;
+      try {
+        const raw = localStorage.getItem(INVOICE_SEQ_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.ym === ym) seq = (parsed.seq || 0) + 1;
+        }
+      } catch (e) {}
+      return `INV/${ym}/${String(seq).padStart(3, '0')}`;
+    }
+
+    function commitInvoiceSeq(invNo) {
+      const now = new Date();
+      const ym = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+      try {
+        const raw = localStorage.getItem(INVOICE_SEQ_KEY);
+        let seq = 1;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.ym === ym) seq = (parsed.seq || 0) + 1;
+        }
+        if (String(invNo || '').includes(ym)) {
+          localStorage.setItem(INVOICE_SEQ_KEY, JSON.stringify({ ym, seq }));
+        }
+      } catch (e) {}
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const countEl = document.getElementById('receiptCartCount');
+      const sec = document.getElementById('receiptCartSection');
+      const list = document.getElementById('receiptCartList');
+      if (badge) badge.textContent = String(receiptCart.length);
+      if (countEl) countEl.textContent = String(receiptCart.length);
+      if (sec) sec.classList.toggle('hidden', receiptCart.length === 0);
+      if (list) {
+        list.innerHTML = receiptCart.map((it, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px; background:#f8fafc; font-size:0.82rem;">
+            <div style="min-width:0; flex:1;">
+              <strong>${idx + 1}. ${it.title}</strong><br/>
+              <span style="color:#475569;">${it.pageDimLabel} (${it.printMode === 'duplex' ? 'Duplex' : 'Simplex'}) • ${it.copies} eks • ${it.pageCount} hal (HP: ${it.bwCount}, Warna: ${it.colorCount}) • ${formatRupiah(it.sellOrder)}</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm btn-remove-cart" data-id="${it.id}" style="padding:2px 7px;">✕</button>
+          </div>
+        `).join('');
+        list.querySelectorAll('.btn-remove-cart').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            receiptCart = receiptCart.filter(x => x.id !== id);
+            updateCartUI();
+            renderSummary();
+          });
+        });
       }
     }
 
@@ -2234,6 +2850,24 @@
       const profitOrder = sellOrder - hppOrder;
       const marginPct = sellOrder > 0 ? (profitOrder / sellOrder) * 100 : 0;
 
+      // Hitung estimasi volume tinta (ml) dengan faktor kalibrasi printer aktif
+      const activePrinter = getActivePrinter();
+      const calib = activePrinter ? activePrinter.calib : { c: 1, m: 1, y: 1, k: 1 };
+      const baseMlC = Math.max(0.01, parseNum('inkMlC', 0.10));
+      const baseMlM = Math.max(0.01, parseNum('inkMlM', 0.10));
+      const baseMlY = Math.max(0.01, parseNum('inkMlY', 0.10));
+      const baseMlK = Math.max(0.01, parseNum('inkMlK', 0.30));
+
+      const coverMlC = params.enableCover ? (params.covC / 100) * baseMlC * params.coverAreaMultiplier : 0;
+      const coverMlM = params.enableCover ? (params.covM / 100) * baseMlM * params.coverAreaMultiplier : 0;
+      const coverMlY = params.enableCover ? (params.covY / 100) * baseMlY * params.coverAreaMultiplier : 0;
+      const coverMlK = params.enableCover ? (params.covK / 100) * baseMlK * params.coverAreaMultiplier : 0;
+
+      const mlCPerBook = (((sumC / 100) * baseMlC) + coverMlC) * calib.c;
+      const mlMPerBook = (((sumM / 100) * baseMlM) + coverMlM) * calib.m;
+      const mlYPerBook = (((sumY / 100) * baseMlY) + coverMlY) * calib.y;
+      const mlKPerBook = (((sumK / 100) * baseMlK) + coverMlK) * calib.k;
+
       return {
         params,
         enriched,
@@ -2246,6 +2880,10 @@
         avgM,
         avgY,
         avgK,
+        mlCOrder: mlCPerBook * params.copies,
+        mlMOrder: mlMPerBook * params.copies,
+        mlYOrder: mlYPerBook * params.copies,
+        mlKOrder: mlKPerBook * params.copies,
         inkCostPerBook,
         inkCostOrder: inkCostPerBook * params.copies,
         inkCostCOrder: inkCostCPerBook * params.copies,
@@ -2302,12 +2940,16 @@
 
       setText('cmykAvgC', `${formatDecimal(t.avgC, 2)}%`);
       setText('cmykCostC', formatRupiah(t.inkCostCOrder));
+      setText('cmykMlC', `${formatDecimal(t.mlCOrder, 2)} ml / oplah`);
       setText('cmykAvgM', `${formatDecimal(t.avgM, 2)}%`);
       setText('cmykCostM', formatRupiah(t.inkCostMOrder));
+      setText('cmykMlM', `${formatDecimal(t.mlMOrder, 2)} ml / oplah`);
       setText('cmykAvgY', `${formatDecimal(t.avgY, 2)}%`);
       setText('cmykCostY', formatRupiah(t.inkCostYOrder));
+      setText('cmykMlY', `${formatDecimal(t.mlYOrder, 2)} ml / oplah`);
       setText('cmykAvgK', `${formatDecimal(t.avgK, 2)}%`);
       setText('cmykCostK', formatRupiah(t.inkCostKOrder));
+      setText('cmykMlK', `${formatDecimal(t.mlKOrder, 2)} ml / oplah`);
 
       setText('sellOrderTotalText', `Total Jual (${t.params.copies} buku): ${formatRupiah(t.sellOrder)}`);
       setText('sellProfitDetailText', `HPP Total: ${formatRupiah(t.hppOrder)} • Laba Bersih: ${formatRupiah(t.profitOrder)} (${formatDecimal(t.marginPct, 1)}%)`);
@@ -2316,10 +2958,178 @@
       const btnSum = document.getElementById('btnExportSummary');
       const btnQuote = document.getElementById('btnExportCustomerQuote');
       const btnQuoteAlt = document.getElementById('btnExportCustomerQuoteAlt');
+      const btnSaveCycle = document.getElementById('btnSaveToCycle');
+      const btnAddToCart = document.getElementById('btnAddToCart');
+      const canQuote = hasData || receiptCart.length > 0;
       if (btnCsv) btnCsv.disabled = !hasData;
       if (btnSum) btnSum.disabled = !hasData;
-      if (btnQuote) btnQuote.disabled = !hasData;
-      if (btnQuoteAlt) btnQuoteAlt.disabled = !hasData;
+      if (btnQuote) btnQuote.disabled = !canQuote;
+      if (btnQuoteAlt) btnQuoteAlt.disabled = !canQuote;
+      if (btnSaveCycle) btnSaveCycle.disabled = !hasData;
+      if (btnAddToCart) btnAddToCart.disabled = !hasData;
+    }
+
+    function renderPrinterSelector() {
+      const sel = document.getElementById('activePrinterSelect');
+      const info = document.getElementById('activePrinterCalibInfo');
+      if (!sel) return;
+      sel.innerHTML = printerDb.printers.map(p =>
+        `<option value="${p.id}" ${p.id === printerDb.activePrinterId ? 'selected' : ''}>${p.name}</option>`
+      ).join('');
+      const ap = getActivePrinter();
+      if (ap && info) {
+        info.textContent = `Faktor Kalibrasi: C ${ap.calib.c.toFixed(2)}× • M ${ap.calib.m.toFixed(2)}× • Y ${ap.calib.y.toFixed(2)}× • K ${ap.calib.k.toFixed(2)}×`;
+      }
+    }
+
+    function renderCycleAndHistory() {
+      const ap = getActivePrinter();
+      if (!ap) return;
+      const titleEl = document.getElementById('cyclePrinterTitle');
+      if (titleEl) titleEl.textContent = ap.name;
+
+      const metaEl = document.getElementById('activeCycleMeta');
+      if (metaEl) {
+        metaEl.textContent = `${ap.activeCycle.name} • Mulai: ${ap.activeCycle.startedAt} • Total catatan cetak: ${ap.jobs.length}`;
+      }
+
+      let usedC = 0, usedM = 0, usedY = 0, usedK = 0;
+      ap.jobs.forEach(j => {
+        usedC += j.ml.c; usedM += j.ml.m; usedY += j.ml.y; usedK += j.ml.k;
+      });
+
+      const updateTank = (ch, used, cap) => {
+        const remain = Math.max(0, cap - used);
+        const pct = cap > 0 ? Math.min(100, (remain / cap) * 100) : 0;
+        const rEl = document.getElementById('tankRemain' + ch);
+        const bEl = document.getElementById('tankBar' + ch);
+        const sEl = document.getElementById('tankSub' + ch);
+        if (rEl) rEl.textContent = `${formatDecimal(remain, 1)} ml`;
+        if (bEl) bEl.style.width = `${pct.toFixed(1)}%`;
+        if (sEl) sEl.textContent = `Terpakai ${formatDecimal(used, 2)} / ${cap} ml`;
+      };
+      updateTank('C', usedC, ap.activeCycle.cap.c);
+      updateTank('M', usedM, ap.activeCycle.cap.m);
+      updateTank('Y', usedY, ap.activeCycle.cap.y);
+      updateTank('K', usedK, ap.activeCycle.cap.k);
+
+      const empty = document.getElementById('historyEmptyState');
+      const wrap = document.getElementById('historyTableWrap');
+      const tbody = document.getElementById('historyTableBody');
+      if (tbody) {
+        if (ap.jobs.length === 0) {
+          empty?.classList.remove('hidden');
+          wrap?.classList.add('hidden');
+          tbody.innerHTML = '';
+        } else {
+          empty?.classList.add('hidden');
+          wrap?.classList.remove('hidden');
+          tbody.innerHTML = ap.jobs.slice().reverse().map(j => `
+            <tr>
+              <td>${j.date}</td>
+              <td><strong>${j.title}</strong></td>
+              <td>${j.copies} eks • ${j.pages} hal</td>
+              <td style="font-size:0.78rem;">C:${formatDecimal(j.ml.c, 2)} M:${formatDecimal(j.ml.m, 2)} Y:${formatDecimal(j.ml.y, 2)} K:${formatDecimal(j.ml.k, 2)}</td>
+              <td class="num">${formatRupiah(j.sellOrder)}</td>
+              <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm btn-del-job" data-id="${j.id}">🗑️</button></td>
+            </tr>
+          `).join('');
+          tbody.querySelectorAll('.btn-del-job').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              ap.jobs = ap.jobs.filter(x => x.id !== id);
+              savePrinterDb();
+              renderCycleAndHistory();
+            });
+          });
+        }
+      }
+
+      const logEmpty = document.getElementById('calibLogEmpty');
+      const logList = document.getElementById('calibLogList');
+      if (logList) {
+        if (!ap.calibLogs || ap.calibLogs.length === 0) {
+          logEmpty?.classList.remove('hidden');
+          logList.innerHTML = '';
+        } else {
+          logEmpty?.classList.add('hidden');
+          logList.innerHTML = ap.calibLogs.slice().reverse().map(l => `
+            <div class="kpi-card" style="font-size:0.84rem;">
+              <strong>${l.cycleName}</strong> (${l.closedAt})<br/>
+              Estimasi (ml): C ${formatDecimal(l.est.c, 1)} • M ${formatDecimal(l.est.m, 1)} • Y ${formatDecimal(l.est.y, 1)} • K ${formatDecimal(l.est.k, 1)}<br/>
+              Nyata (ml): C ${l.real.c} • M ${l.real.m} • Y ${l.real.y} • K ${l.real.k}<br/>
+              Faktor Baru: <strong>C ${l.newCalib.c.toFixed(2)}× • M ${l.newCalib.m.toFixed(2)}× • Y ${l.newCalib.y.toFixed(2)}× • K ${l.newCalib.k.toFixed(2)}×</strong>
+            </div>
+          `).join('');
+        }
+      }
+
+      renderInvoiceHistory();
+    }
+
+    function renderInvoiceHistory() {
+      if (!Array.isArray(printerDb.invoices)) printerDb.invoices = [];
+      const empty = document.getElementById('invoiceHistoryEmpty');
+      const wrap = document.getElementById('invoiceHistoryWrap');
+      const tbody = document.getElementById('invoiceHistoryBody');
+      const sumEl = document.getElementById('invoiceSummaryOmzet');
+
+      const totalOmzet = printerDb.invoices.reduce((acc, inv) => acc + (Number(inv.total) || 0), 0);
+      if (sumEl) {
+        sumEl.textContent = `Total Omzet (${printerDb.invoices.length} nota): ${formatRupiah(totalOmzet)}`;
+      }
+      if (!tbody) return;
+
+      if (printerDb.invoices.length === 0) {
+        empty?.classList.remove('hidden');
+        wrap?.classList.add('hidden');
+        tbody.innerHTML = '';
+        return;
+      }
+
+      empty?.classList.add('hidden');
+      wrap?.classList.remove('hidden');
+
+      tbody.innerHTML = printerDb.invoices.slice().reverse().map(inv => `
+        <tr>
+          <td><strong>${inv.invoiceNo}</strong><br/><span class="help-text">${inv.date}</span></td>
+          <td><strong>${inv.buyerName}</strong><br/><span class="help-text">${inv.buyerPhone || '-'}</span></td>
+          <td style="font-size:0.78rem;">${inv.summary}</td>
+          <td class="num"><strong>${formatRupiah(inv.total)}</strong></td>
+          <td>
+            <select class="form-control form-control-sm inv-status-select" data-id="${inv.id}" style="padding:3px 6px; font-size:0.78rem;">
+              <option value="LUNAS" ${inv.status === 'LUNAS' ? 'selected' : ''}>Lunas</option>
+              <option value="DP" ${inv.status === 'DP' ? 'selected' : ''}>DP</option>
+              <option value="BELUM_BAYAR" ${inv.status === 'BELUM_BAYAR' ? 'selected' : ''}>Belum Bayar</option>
+            </select>
+          </td>
+          <td style="text-align:center;">
+            <button type="button" class="btn btn-outline btn-sm btn-del-inv" data-id="${inv.id}" title="Hapus nota">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.inv-status-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const id = sel.getAttribute('data-id');
+          const found = printerDb.invoices.find(x => x.id === id);
+          if (found) {
+            found.status = sel.value;
+            savePrinterDb();
+            showToast(`Status nota ${found.invoiceNo} diubah ke ${sel.value.replace('_', ' ')}.`, 'success');
+          }
+        });
+      });
+
+      tbody.querySelectorAll('.btn-del-inv').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          printerDb.invoices = printerDb.invoices.filter(x => x.id !== id);
+          savePrinterDb();
+          renderInvoiceHistory();
+          showToast('Arsip nota dihapus.', 'info');
+        });
+      });
     }
 
     function renderTable() {
@@ -2512,9 +3322,11 @@
     }
 
     function renderAll() {
+      renderPrinterSelector();
       renderSummary();
       renderTable();
       renderChart();
+      renderCycleAndHistory();
     }
 
     function openPreviewModal(title, imgSrc) {
@@ -2533,10 +3345,15 @@
 
     function openReceiptModal() {
       const t = computeTotals();
-      if (t.pageCount === 0) {
-        showAlert('Belum ada data halaman yang dianalisis untuk membuat kwitansi.');
+      if (t.pageCount === 0 && receiptCart.length === 0) {
+        showAlert('Belum ada data halaman yang dianalisis atau item di keranjang nota.');
         return;
       }
+      const invEl = document.getElementById('receiptInvoiceNo');
+      if (invEl && !invEl.value.trim()) {
+        invEl.value = generateNextInvoiceNo();
+      }
+      updateCartUI();
       updateHelperLabels();
       const modal = document.getElementById('receiptModal');
       if (modal) modal.classList.add('show');
@@ -2570,14 +3387,18 @@
 
     function exportReceiptPng() {
       const t = computeTotals();
-      if (t.pageCount === 0) return;
+      const useCart = receiptCart.length > 0;
+      if (!useCart && t.pageCount === 0) return;
 
       saveParamsToStorage();
 
+      const invoiceNo = (document.getElementById('receiptInvoiceNo')?.value || generateNextInvoiceNo()).trim();
       const storeName = (document.getElementById('receiptStoreName')?.value || 'Percetakan & Penerbitan').trim();
       const storeContact = (document.getElementById('receiptStoreContact')?.value || '').trim();
       const buyerName = (document.getElementById('receiptBuyerName')?.value || 'Pelanggan').trim();
       const buyerPhone = (document.getElementById('receiptBuyerPhone')?.value || '-').trim();
+      const discount = Math.max(0, parseNum('receiptDiscount', 0));
+      const shipping = Math.max(0, parseNum('receiptShipping', 0));
       const payStatus = document.getElementById('receiptPaymentStatus')?.value || 'LUNAS';
       const dpAmount = Math.max(0, parseNum('receiptDpAmount', 0));
       const layoutStyle = document.getElementById('receiptLayoutStyle')?.value || 'modern';
@@ -2588,9 +3409,69 @@
         catCounts[p.categoryName] = (catCounts[p.categoryName] || 0) + 1;
       });
 
+      const items = [];
+      let subtotalOrder = 0;
+
+      if (useCart) {
+        receiptCart.forEach((it, idx) => {
+          items.push({
+            label: `${idx + 1}. ${it.title} (${it.pageDimLabel}, ${it.copies} eks × ${formatRupiah(it.sellPerBook)} | ${it.pageCount} hal: HP ${it.bwCount}, Warna ${it.colorCount})`,
+            val: it.sellOrder
+          });
+          subtotalOrder += it.sellOrder;
+        });
+      } else {
+        if (t.params.sellPriceMode === 'flat') {
+          const isiFlatOrder = t.pageCount * t.params.sellPriceFlat * t.params.copies;
+          items.push({
+            label: `Cetak Isi Buku (${t.pageCount} hal × ${formatRupiah(t.params.sellPriceFlat)} × ${t.params.copies} buku)`,
+            val: isiFlatOrder
+          });
+        } else {
+          const tiers = [
+            { name: 'Ringan', count: catCounts['Ringan'], price: t.params.sellPriceLight },
+            { name: 'Sedang', count: catCounts['Sedang'], price: t.params.sellPriceMedium },
+            { name: 'Tinggi', count: catCounts['Tinggi'], price: t.params.sellPriceHigh },
+            { name: 'Sangat Tinggi', count: catCounts['Sangat Tinggi'], price: t.params.sellPriceVeryHigh }
+          ];
+          tiers.forEach(tr => {
+            if (tr.count > 0) {
+              items.push({
+                label: `Halaman ${tr.name} (${tr.count} hal × ${formatRupiah(tr.price)} × ${t.params.copies} buku)`,
+                val: tr.count * tr.price * t.params.copies
+              });
+            }
+          });
+        }
+
+        if (t.params.enableCover && t.params.sellPriceCover > 0) {
+          items.push({
+            label: `Cover & Jilid (${t.params.copies} buku × ${formatRupiah(t.params.sellPriceCover)})`,
+            val: t.params.sellPriceCover * t.params.copies
+          });
+        }
+
+        if (t.params.sellExtraPerBook > 0) {
+          items.push({
+            label: `Biaya Tambahan / Packing (${t.params.copies} buku × ${formatRupiah(t.params.sellExtraPerBook)})`,
+            val: t.params.sellExtraPerBook * t.params.copies
+          });
+        }
+        subtotalOrder = t.sellOrder;
+      }
+
+      if (shipping > 0) {
+        items.push({ label: 'Ongkos Kirim / Biaya Tambahan', val: shipping });
+      }
+      if (discount > 0) {
+        items.push({ label: 'Diskon / Potongan Harga', val: -discount });
+      }
+
+      const finalTotal = Math.max(0, subtotalOrder + shipping - discount);
+
       const canvas = document.createElement('canvas');
       canvas.width = 900;
-      canvas.height = 1120;
+      canvas.height = Math.max(1120, 760 + items.length * 42);
       const ctx = canvas.getContext('2d');
 
       const isModern = layoutStyle === 'modern';
@@ -2616,11 +3497,12 @@
       ctx.textAlign = 'right';
       ctx.font = 'bold 20px system-ui, sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('KWITANSI CETAK', canvas.width - 40, 50);
+      ctx.fillText('KWITANSI CETAK', canvas.width - 40, 46);
 
       const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       ctx.font = '13px system-ui, sans-serif';
-      ctx.fillText(`Tanggal: ${nowStr}`, canvas.width - 40, 76);
+      ctx.fillText(`No: ${invoiceNo}`, canvas.width - 40, 68);
+      ctx.fillText(`Tanggal: ${nowStr}`, canvas.width - 40, 88);
 
       let y = 152;
 
@@ -2639,23 +3521,31 @@
 
       ctx.font = '14px system-ui, sans-serif';
       ctx.fillStyle = '#334155';
-      ctx.fillText(`Ukuran: ${t.params.pageDim.label} (${t.params.printMode === 'duplex' ? 'Duplex' : 'Simplex'})`, 58, y + 32);
-      ctx.fillText(`Oplah: ${t.params.copies} buku`, 470, y + 32);
+      if (useCart) {
+        const totalEks = receiptCart.reduce((acc, it) => acc + it.copies, 0);
+        ctx.fillText(`Jenis Pesanan: Multi-Item (${receiptCart.length} judul buku)`, 58, y + 32);
+        ctx.fillText(`Total Oplah: ${totalEks} buku`, 470, y + 32);
+      } else {
+        ctx.fillText(`Ukuran: ${t.params.pageDim.label} (${t.params.printMode === 'duplex' ? 'Duplex' : 'Simplex'})`, 58, y + 32);
+        ctx.fillText(`Oplah: ${t.params.copies} buku`, 470, y + 32);
+      }
 
       y += 88;
 
-      // Informasi Jumlah Halaman HP & Warna
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 15px system-ui, sans-serif';
-      ctx.fillText('Informasi Halaman Buku', 40, y);
-      y += 24;
+      if (!useCart) {
+        // Informasi Jumlah Halaman HP & Warna (mode 1 buku)
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px system-ui, sans-serif';
+        ctx.fillText('Informasi Halaman Buku', 40, y);
+        y += 24;
 
-      ctx.font = '14px system-ui, sans-serif';
-      ctx.fillStyle = '#1e293b';
-      ctx.fillText(`• Total Halaman Isi: ${t.pageCount} halaman (Hitam Putih: ${t.bwCount} hal • Berwarna: ${t.colorCount} hal)`, 48, y);
-      y += 24;
-      ctx.fillText(`• Kategori Konsumsi Tinta: Ringan (${catCounts['Ringan']} hal), Sedang (${catCounts['Sedang']} hal), Tinggi (${catCounts['Tinggi']} hal), Sangat Tinggi (${catCounts['Sangat Tinggi']} hal)`, 48, y);
-      y += 34;
+        ctx.font = '14px system-ui, sans-serif';
+        ctx.fillStyle = '#1e293b';
+        ctx.fillText(`• Total Halaman Isi: ${t.pageCount} halaman (Hitam Putih: ${t.bwCount} hal • Berwarna: ${t.colorCount} hal)`, 48, y);
+        y += 24;
+        ctx.fillText(`• Kategori Konsumsi Tinta: Ringan (${catCounts['Ringan']} hal), Sedang (${catCounts['Sedang']} hal), Tinggi (${catCounts['Tinggi']} hal), Sangat Tinggi (${catCounts['Sangat Tinggi']} hal)`, 48, y);
+        y += 34;
+      }
 
       // Tabel Rincian Harga Jual
       ctx.fillStyle = '#0f172a';
@@ -2671,63 +3561,26 @@
       ctx.font = 'bold 13px system-ui, sans-serif';
       ctx.fillText('Uraian Item', 52, y + 22);
       ctx.textAlign = 'right';
-      ctx.fillText('Total Oplah', canvas.width - 52, y + 22);
+      ctx.fillText('Subtotal', canvas.width - 52, y + 22);
       y += 34;
 
-      const items = [];
-      if (t.params.sellPriceMode === 'flat') {
-        const isiFlatOrder = t.pageCount * t.params.sellPriceFlat * t.params.copies;
-        items.push({
-          label: `Cetak Isi Buku (${t.pageCount} hal × ${formatRupiah(t.params.sellPriceFlat)} × ${t.params.copies} buku)`,
-          val: isiFlatOrder
-        });
-      } else {
-        const tiers = [
-          { name: 'Ringan', count: catCounts['Ringan'], price: t.params.sellPriceLight },
-          { name: 'Sedang', count: catCounts['Sedang'], price: t.params.sellPriceMedium },
-          { name: 'Tinggi', count: catCounts['Tinggi'], price: t.params.sellPriceHigh },
-          { name: 'Sangat Tinggi', count: catCounts['Sangat Tinggi'], price: t.params.sellPriceVeryHigh }
-        ];
-        tiers.forEach(tr => {
-          if (tr.count > 0) {
-            items.push({
-              label: `Halaman ${tr.name} (${tr.count} hal × ${formatRupiah(tr.price)} × ${t.params.copies} buku)`,
-              val: tr.count * tr.price * t.params.copies
-            });
-          }
-        });
-      }
-
-      if (t.params.enableCover && t.params.sellPriceCover > 0) {
-        items.push({
-          label: `Cover & Jilid (${t.params.copies} buku × ${formatRupiah(t.params.sellPriceCover)})`,
-          val: t.params.sellPriceCover * t.params.copies
-        });
-      }
-
-      if (t.params.sellExtraPerBook > 0) {
-        items.push({
-          label: `Biaya Tambahan / Packing (${t.params.copies} buku × ${formatRupiah(t.params.sellExtraPerBook)})`,
-          val: t.params.sellExtraPerBook * t.params.copies
-        });
-      }
-
-      ctx.font = '13.5px system-ui, sans-serif';
+      ctx.font = '13px system-ui, sans-serif';
       items.forEach(it => {
         ctx.strokeStyle = '#e2e8f0';
-        ctx.strokeRect(40, y, canvas.width - 80, 36);
+        ctx.strokeRect(40, y, canvas.width - 80, 38);
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#1e293b';
-        ctx.fillText(it.label, 52, y + 23);
+        ctx.fillStyle = it.val < 0 ? '#15803d' : '#1e293b';
+        ctx.fillText(it.label, 52, y + 24);
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(formatRupiah(it.val), canvas.width - 52, y + 23);
-        y += 36;
+        ctx.fillStyle = it.val < 0 ? '#15803d' : '#0f172a';
+        ctx.fillText(it.val < 0 ? `- ${formatRupiah(Math.abs(it.val))}` : formatRupiah(it.val), canvas.width - 52, y + 24);
+        y += 38;
       });
 
-      // Total Tagihan & Harga Satuan (jika oplah > 1)
+      // Total Tagihan & Harga Satuan (jika mode 1 buku oplah > 1)
       y += 8;
-      const totalBoxHeight = t.params.copies > 1 ? 64 : 44;
+      const showUnitPrice = !useCart && t.params.copies > 1;
+      const totalBoxHeight = showUnitPrice ? 64 : 44;
       ctx.fillStyle = softBg;
       ctx.fillRect(40, y, canvas.width - 80, totalBoxHeight);
       ctx.strokeStyle = '#cbd5e1';
@@ -2735,13 +3588,13 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 15px system-ui, sans-serif';
-      ctx.fillText(`Total Tagihan (${t.params.copies} buku)`, 52, y + 27);
+      ctx.fillText(useCart ? `Total Tagihan (${receiptCart.length} judul)` : `Total Tagihan (${t.params.copies} buku)`, 52, y + 27);
       ctx.textAlign = 'right';
       ctx.fillStyle = accentColor;
       ctx.font = 'bold 16px system-ui, sans-serif';
-      ctx.fillText(formatRupiah(t.sellOrder), canvas.width - 52, y + 27);
+      ctx.fillText(formatRupiah(finalTotal), canvas.width - 52, y + 27);
 
-      if (t.params.copies > 1) {
+      if (showUnitPrice) {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#475569';
         ctx.font = '13px system-ui, sans-serif';
@@ -2759,7 +3612,7 @@
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 14px system-ui, sans-serif';
       if (payStatus === 'DP') {
-        const sisa = Math.max(0, t.sellOrder - dpAmount);
+        const sisa = Math.max(0, finalTotal - dpAmount);
         ctx.fillText(`Status Pembayaran: DP (Uang Muka)`, 48, y);
         y += 24;
         ctx.font = '14px system-ui, sans-serif';
@@ -2775,7 +3628,7 @@
         y += 24;
         ctx.font = 'bold 14px system-ui, sans-serif';
         ctx.fillStyle = '#b45309';
-        ctx.fillText(`Total Tagihan Belum Bayar: ${formatRupiah(t.sellOrder)}`, 48, y);
+        ctx.fillText(`Total Tagihan Belum Bayar: ${formatRupiah(finalTotal)}`, 48, y);
         y += 30;
       } else {
         ctx.fillStyle = '#15803d';
@@ -2795,11 +3648,33 @@
       ctx.fillText('Terima kasih atas kepercayaan Anda.', canvas.width / 2, canvas.height - 32);
 
       const link = document.createElement('a');
-      link.download = `kwitansi-cetak-${Date.now()}.png`;
+      link.download = `kwitansi-${invoiceNo.replace(/[^a-zA-Z0-9_-]/g, '-')}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
 
+      // Simpan otomatis ke Arsip & Riwayat Nota
+      if (!Array.isArray(printerDb.invoices)) printerDb.invoices = [];
+      printerDb.invoices.push({
+        id: 'inv-' + Date.now(),
+        invoiceNo,
+        date: nowStr,
+        buyerName,
+        buyerPhone,
+        summary: useCart
+          ? `${receiptCart.length} judul buku (${receiptCart.map(x => x.title).join(', ')})`
+          : `Cetak ${t.params.pageDim.label} (${t.params.copies} eks • ${t.pageCount} hal)`,
+        total: finalTotal,
+        status: payStatus,
+        dpAmount
+      });
+      savePrinterDb();
+      renderInvoiceHistory();
+
+      commitInvoiceSeq(invoiceNo);
+      const invEl = document.getElementById('receiptInvoiceNo');
+      if (invEl) invEl.value = '';
       closeReceiptModal();
+      showToast(`Kwitansi ${invoiceNo} diunduh & diarsipkan!`, 'success');
     }
 
     function downloadTextFile(filename, content, mimeType) {
@@ -2870,25 +3745,29 @@
 
     function switchTab(tabName) {
       const btnDash = document.getElementById('tabBtnDashboard');
+      const btnHist = document.getElementById('tabBtnHistory');
       const btnSett = document.getElementById('tabBtnSettings');
       const panelDash = document.getElementById('tab-dashboard');
+      const panelHist = document.getElementById('tab-history');
       const panelSett = document.getElementById('tab-settings');
 
       const isDash = tabName === 'dashboard';
-      if (btnDash) {
-        btnDash.classList.toggle('active', isDash);
-        btnDash.setAttribute('aria-selected', String(isDash));
-      }
-      if (btnSett) {
-        btnSett.classList.toggle('active', !isDash);
-        btnSett.setAttribute('aria-selected', String(!isDash));
-      }
-      if (panelDash) panelDash.classList.toggle('active', isDash);
-      if (panelSett) panelSett.classList.toggle('active', !isDash);
+      const isHist = tabName === 'history';
+      const isSett = tabName === 'settings';
 
-      if (isDash) {
-        renderChart();
-      }
+      btnDash?.classList.toggle('active', isDash);
+      btnDash?.setAttribute('aria-selected', String(isDash));
+      btnHist?.classList.toggle('active', isHist);
+      btnHist?.setAttribute('aria-selected', String(isHist));
+      btnSett?.classList.toggle('active', isSett);
+      btnSett?.setAttribute('aria-selected', String(isSett));
+
+      panelDash?.classList.toggle('active', isDash);
+      panelHist?.classList.toggle('active', isHist);
+      panelSett?.classList.toggle('active', isSett);
+
+      if (isDash) renderChart();
+      if (isHist) renderCycleAndHistory();
     }
 
     function resetAll() {
@@ -2994,13 +3873,226 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      loadPrinterDb();
       loadParamsFromStorage();
       updateHelperLabels();
       renderAll();
 
       // Navigasi Tab
       document.getElementById('tabBtnDashboard')?.addEventListener('click', () => switchTab('dashboard'));
+      document.getElementById('tabBtnHistory')?.addEventListener('click', () => switchTab('history'));
       document.getElementById('tabBtnSettings')?.addEventListener('click', () => switchTab('settings'));
+
+      // Pemilih Printer & Modal Tambah Printer
+      document.getElementById('activePrinterSelect')?.addEventListener('change', (e) => {
+        printerDb.activePrinterId = e.target.value;
+        savePrinterDb();
+        renderAll();
+      });
+      const addPrinterModal = document.getElementById('addPrinterModal');
+      document.getElementById('btnAddPrinterModal')?.addEventListener('click', () => addPrinterModal?.classList.add('show'));
+      document.getElementById('btnCloseAddPrinterModal')?.addEventListener('click', () => addPrinterModal?.classList.remove('show'));
+      document.getElementById('btnCancelAddPrinter')?.addEventListener('click', () => addPrinterModal?.classList.remove('show'));
+      document.getElementById('btnConfirmAddPrinter')?.addEventListener('click', () => {
+        const name = (document.getElementById('newPrinterName')?.value || '').trim();
+        const cap = Math.max(10, parseNum('newPrinterTankMl', 70));
+        if (!name) return showAlert('Masukkan nama printer terlebih dahulu.');
+        const id = 'prt-' + Date.now();
+        printerDb.printers.push({
+          id,
+          name,
+          calib: { c: 1.0, m: 1.0, y: 1.0, k: 1.0 },
+          activeCycle: { id: 'cyc-' + Date.now(), name: `Siklus #1 (${cap} ml)`, startedAt: new Date().toLocaleDateString('id-ID'), cap: { c: cap, m: cap, y: cap, k: cap } },
+          jobs: [],
+          calibLogs: []
+        });
+        printerDb.activePrinterId = id;
+        savePrinterDb();
+        document.getElementById('newPrinterName').value = '';
+        addPrinterModal?.classList.remove('show');
+        renderAll();
+        showToast(`Printer "${name}" berhasil ditambahkan!`, 'success');
+      });
+
+      // Modal Catat ke Siklus Tinta
+      const saveJobModal = document.getElementById('saveJobModal');
+      document.getElementById('btnSaveToCycle')?.addEventListener('click', () => {
+        const t = computeTotals();
+        if (t.pageCount === 0) return;
+        const ap = getActivePrinter();
+        const sumEl = document.getElementById('saveJobSummaryText');
+        if (sumEl) {
+          sumEl.textContent = `Printer: ${ap.name} • ${t.params.copies} buku (${t.pageCount} hal) • Estimasi potong stok: C ${formatDecimal(t.mlCOrder, 2)} ml, M ${formatDecimal(t.mlMOrder, 2)} ml, Y ${formatDecimal(t.mlYOrder, 2)} ml, K ${formatDecimal(t.mlKOrder, 2)} ml.`;
+        }
+        saveJobModal?.classList.add('show');
+      });
+      document.getElementById('btnCloseSaveJobModal')?.addEventListener('click', () => saveJobModal?.classList.remove('show'));
+      document.getElementById('btnCancelSaveJob')?.addEventListener('click', () => saveJobModal?.classList.remove('show'));
+      document.getElementById('btnConfirmSaveJob')?.addEventListener('click', () => {
+        const t = computeTotals();
+        const ap = getActivePrinter();
+        const title = (document.getElementById('jobTitleInput')?.value || `Cetak ${t.pageCount} hal`).trim();
+        ap.jobs.push({
+          id: 'job-' + Date.now(),
+          date: new Date().toLocaleDateString('id-ID'),
+          title,
+          copies: t.params.copies,
+          pages: t.pageCount,
+          ml: { c: t.mlCOrder, m: t.mlMOrder, y: t.mlYOrder, k: t.mlKOrder },
+          sellOrder: t.sellOrder
+        });
+        savePrinterDb();
+        document.getElementById('jobTitleInput').value = '';
+        saveJobModal?.classList.remove('show');
+        renderCycleAndHistory();
+        switchTab('history');
+        showToast(`Berhasil dicatat ke siklus ${ap.name}!`, 'success');
+      });
+
+      // Modal Tambah ke Keranjang Nota
+      const addToCartModal = document.getElementById('addToCartModal');
+      document.getElementById('btnAddToCart')?.addEventListener('click', () => {
+        const t = computeTotals();
+        if (t.pageCount === 0) return;
+        const sumEl = document.getElementById('addToCartSummaryText');
+        if (sumEl) {
+          sumEl.textContent = `${t.params.pageDim.label} (${t.params.printMode === 'duplex' ? 'Duplex' : 'Simplex'}) • ${t.params.copies} buku × ${formatRupiah(t.sellPerBook)} = ${formatRupiah(t.sellOrder)}`;
+        }
+        addToCartModal?.classList.add('show');
+      });
+      document.getElementById('btnCloseAddToCartModal')?.addEventListener('click', () => addToCartModal?.classList.remove('show'));
+      document.getElementById('btnCancelAddToCart')?.addEventListener('click', () => addToCartModal?.classList.remove('show'));
+      document.getElementById('btnConfirmAddToCart')?.addEventListener('click', () => {
+        const t = computeTotals();
+        if (t.pageCount === 0) return;
+        const title = (document.getElementById('cartItemTitleInput')?.value || `Buku ${t.params.pageDim.label} (${t.pageCount} hal)`).trim();
+        receiptCart.push({
+          id: 'cart-' + Date.now(),
+          title,
+          pageDimLabel: t.params.pageDim.label,
+          printMode: t.params.printMode,
+          copies: t.params.copies,
+          pageCount: t.pageCount,
+          bwCount: t.bwCount,
+          colorCount: t.colorCount,
+          sellPerBook: t.sellPerBook,
+          sellOrder: t.sellOrder
+        });
+        document.getElementById('cartItemTitleInput').value = '';
+        addToCartModal?.classList.remove('show');
+        updateCartUI();
+        renderSummary();
+        showToast(`"${title}" ditambahkan ke keranjang nota.`, 'success');
+      });
+      document.getElementById('btnClearCart')?.addEventListener('click', () => {
+        receiptCart = [];
+        updateCartUI();
+        renderSummary();
+        showToast('Keranjang nota dikosongkan.', 'info');
+      });
+      document.getElementById('btnClearCart')?.addEventListener('click', () => {
+        receiptCart = [];
+        updateCartUI();
+        renderSummary();
+      });
+
+      // Modal Tutup Siklus & Kalibrasi
+      const calibModal = document.getElementById('calibModal');
+      document.getElementById('btnCloseCycleCalib')?.addEventListener('click', () => {
+        const ap = getActivePrinter();
+        document.getElementById('realUsedC').value = ap.activeCycle.cap.c;
+        document.getElementById('realUsedM').value = ap.activeCycle.cap.m;
+        document.getElementById('realUsedY').value = ap.activeCycle.cap.y;
+        document.getElementById('realUsedK').value = ap.activeCycle.cap.k;
+        calibModal?.classList.add('show');
+      });
+      document.getElementById('btnCloseCalibModal')?.addEventListener('click', () => calibModal?.classList.remove('show'));
+      document.getElementById('btnCancelCalib')?.addEventListener('click', () => calibModal?.classList.remove('show'));
+      document.getElementById('btnConfirmCalib')?.addEventListener('click', () => {
+        const ap = getActivePrinter();
+        let estC = 0, estM = 0, estY = 0, estK = 0;
+        ap.jobs.forEach(j => { estC += j.ml.c; estM += j.ml.m; estY += j.ml.y; estK += j.ml.k; });
+        const real = {
+          c: Math.max(0, parseNum('realUsedC', 250)),
+          m: Math.max(0, parseNum('realUsedM', 250)),
+          y: Math.max(0, parseNum('realUsedY', 250)),
+          k: Math.max(0, parseNum('realUsedK', 250))
+        };
+        const newCalib = {
+          c: estC > 0 ? ap.calib.c * (real.c / estC) : ap.calib.c,
+          m: estM > 0 ? ap.calib.m * (real.m / estM) : ap.calib.m,
+          y: estY > 0 ? ap.calib.y * (real.y / estY) : ap.calib.y,
+          k: estK > 0 ? ap.calib.k * (real.k / estK) : ap.calib.k
+        };
+        ap.calibLogs.push({
+          cycleName: ap.activeCycle.name,
+          closedAt: new Date().toLocaleDateString('id-ID'),
+          est: { c: estC, m: estM, y: estY, k: estK },
+          real,
+          newCalib
+        });
+        ap.calib = newCalib;
+        ap.jobs = [];
+        const nextNum = ap.calibLogs.length + 1;
+        ap.activeCycle = {
+          id: 'cyc-' + Date.now(),
+          name: `Siklus #${nextNum} (Terkalibrasi)`,
+          startedAt: new Date().toLocaleDateString('id-ID'),
+          cap: { ...real }
+        };
+        savePrinterDb();
+        calibModal?.classList.remove('show');
+        renderAll();
+        showToast(`Kalibrasi ${ap.name} diterapkan & siklus baru dimulai!`, 'success');
+      });
+
+      // Modal Siklus Baru
+      const newCycleModal = document.getElementById('newCycleModal');
+      document.getElementById('btnStartNewCycle')?.addEventListener('click', () => newCycleModal?.classList.add('show'));
+      document.getElementById('btnCloseNewCycleModal')?.addEventListener('click', () => newCycleModal?.classList.remove('show'));
+      document.getElementById('btnCancelNewCycle')?.addEventListener('click', () => newCycleModal?.classList.remove('show'));
+      document.getElementById('btnConfirmNewCycle')?.addEventListener('click', () => {
+        const ap = getActivePrinter();
+        ap.activeCycle = {
+          id: 'cyc-' + Date.now(),
+          name: (document.getElementById('newCycleName')?.value || `Siklus Baru`).trim(),
+          startedAt: new Date().toLocaleDateString('id-ID'),
+          cap: {
+            c: Math.max(1, parseNum('newCycleCapC', 250)),
+            m: Math.max(1, parseNum('newCycleCapM', 250)),
+            y: Math.max(1, parseNum('newCycleCapY', 250)),
+            k: Math.max(1, parseNum('newCycleCapK', 250))
+          }
+        };
+        ap.jobs = [];
+        savePrinterDb();
+        newCycleModal?.classList.remove('show');
+        renderCycleAndHistory();
+        showToast(`Siklus baru dimulai untuk ${ap.name}.`, 'success');
+      });
+
+      // Backup & Restore JSON
+      document.getElementById('btnExportBackupJson')?.addEventListener('click', () => {
+        downloadTextFile(`backup-percetakan-${Date.now()}.json`, JSON.stringify(printerDb, null, 2), 'application/json');
+      });
+      const importInput = document.getElementById('importBackupFileInput');
+      document.getElementById('btnImportBackupJson')?.addEventListener('click', () => importInput?.click());
+      importInput?.addEventListener('change', async () => {
+        const file = importInput.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (parsed && Array.isArray(parsed.printers)) {
+            printerDb = parsed;
+            savePrinterDb();
+            renderAll();
+          }
+        } catch (err) {
+          showAlert('File backup JSON tidak valid.');
+        }
+        importInput.value = '';
+      });
 
       // Header & Alert
       document.getElementById('btnExample')?.addEventListener('click', loadExampleScenario);
@@ -3151,7 +4243,167 @@
       window.addEventListener('resize', () => {
         renderChart();
       });
+
+      // Modal Cloud Sync Firebase
+      const cloudModal = document.getElementById('cloudSyncModal');
+      const cloudBadge = document.getElementById('cloudStatusBadge');
+      const cfgInput = document.getElementById('cloudFirebaseConfigInput');
+      const docKeyInput = document.getElementById('cloudSyncKeyInput');
+
+      cloudBadge?.addEventListener('click', () => {
+        try {
+          if (cfgInput) {
+            cfgInput.value = localStorage.getItem(CLOUD_CONFIG_KEY) || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+          }
+          if (docKeyInput) docKeyInput.value = localStorage.getItem(CLOUD_DOC_KEY) || 'default-pribadi';
+        } catch (e) {}
+        cloudModal?.classList.add('show');
+      });
+      document.getElementById('btnCloseCloudSyncModal')?.addEventListener('click', () => cloudModal?.classList.remove('show'));
+      document.getElementById('btnCancelCloudSync')?.addEventListener('click', () => cloudModal?.classList.remove('show'));
+      document.getElementById('btnDisconnectCloudSync')?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(CLOUD_CONFIG_KEY);
+        } catch (e) {}
+        if (window.__cloudSyncStop) window.__cloudSyncStop();
+        const st = document.getElementById('cloudSyncStatusText');
+        if (st) st.textContent = 'Status: Diputuskan (kembali ke penyimpanan lokal).';
+        if (cloudBadge) cloudBadge.textContent = '💾 Tersimpan Lokal';
+        cloudModal?.classList.remove('show');
+      });
+      document.getElementById('btnSaveCloudSync')?.addEventListener('click', async () => {
+        const rawCfg = (cfgInput?.value || '').trim();
+        const docKey = (docKeyInput?.value || 'default-pribadi').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'default-pribadi';
+        if (!rawCfg) {
+          showAlert('Masukkan JSON firebaseConfig terlebih dahulu.');
+          return;
+        }
+        try {
+          JSON.parse(rawCfg);
+          localStorage.setItem(CLOUD_CONFIG_KEY, rawCfg);
+          localStorage.setItem(CLOUD_DOC_KEY, docKey);
+          if (window.__cloudSyncInit) {
+            await window.__cloudSyncInit();
+          }
+          cloudModal?.classList.remove('show');
+        } catch (err) {
+          showAlert('Format JSON firebaseConfig tidak valid. Pastikan memakai tanda kutip ganda (").');
+        }
+      });
+
+      window.__onCloudDataReceived = (remoteData) => {
+        if (remoteData && Array.isArray(remoteData.printers) && remoteData.printers.length > 0) {
+          if (!Array.isArray(remoteData.invoices)) remoteData.invoices = [];
+          printerDb = remoteData;
+          try {
+            localStorage.setItem(PRINTER_DATA_KEY, JSON.stringify(printerDb));
+          } catch (e) {}
+          renderAll();
+        }
+      };
+
+      if (window.__cloudSyncInit) {
+        window.__cloudSyncInit();
+      }
     });
+  </script>
+
+  <!-- MODUL SINKRONISASI CLOUD (FIREBASE FIRESTORE) -->
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_CFG = {
+      apiKey: "AIzaSyBPLB2rruSCf6mXBjXcw6TkLT9JEaXBWxc",
+      authDomain: "baarsyah-printing.firebaseapp.com",
+      projectId: "baarsyah-printing",
+      storageBucket: "baarsyah-printing.firebasestorage.app",
+      messagingSenderId: "376551834640",
+      appId: "1:376551834640:web:5530d725c0623cea793695",
+      measurementId: "G-HPKVW3WZYS"
+    };
+
+    let db = null;
+    let unsub = null;
+    let currentDocRef = null;
+    let isRemoteUpdate = false;
+
+    function setCloudUI(badgeText, statusText) {
+      const badge = document.getElementById('cloudStatusBadge');
+      const status = document.getElementById('cloudSyncStatusText');
+      if (badge) badge.textContent = badgeText;
+      if (status) status.textContent = statusText;
+    }
+
+    window.__cloudSyncStop = () => {
+      if (unsub) {
+        unsub();
+        unsub = null;
+      }
+      db = null;
+      currentDocRef = null;
+    };
+
+    window.__cloudSyncPush = async (data) => {
+      if (!currentDocRef || isRemoteUpdate) return;
+      try {
+        setCloudUI('☁️ Menyimpan...', 'Status: Mengirim perubahan ke cloud...');
+        await setDoc(currentDocRef, {
+          payload: JSON.stringify(data),
+          updatedAt: Date.now()
+        }, { merge: true });
+        setCloudUI('☁️ Tersinkron', 'Status: Terhubung & tersinkron ke cloud.');
+      } catch (err) {
+        setCloudUI('⚠️ Gagal Sync', 'Status: Gagal menyimpan ke cloud (tersimpan lokal).');
+      }
+    };
+
+    window.__cloudSyncInit = async () => {
+      let rawCfg = '';
+      let docKey = 'default-pribadi';
+      try {
+        rawCfg = localStorage.getItem('cmyk_a5_firebase_config_v1') || '';
+        docKey = localStorage.getItem('cmyk_a5_firebase_doc_id_v1') || 'default-pribadi';
+      } catch (e) {}
+
+      try {
+        window.__cloudSyncStop();
+        const cfg = rawCfg ? JSON.parse(rawCfg) : DEFAULT_CFG;
+        const appName = 'cmyk-sync-app';
+        const existing = getApps().find(a => a.name === appName);
+        const app = existing || initializeApp(cfg, appName);
+        const auth = getAuth(app);
+        await signInAnonymously(auth);
+
+        db = getFirestore(app);
+        currentDocRef = doc(db, 'artifacts', 'cmyk-a5-app', 'public', 'data', 'printer_sync', docKey);
+
+        setCloudUI('☁️ Menghubungkan...', 'Status: Menghubungkan ke cloud...');
+        unsub = onSnapshot(currentDocRef, (snap) => {
+          if (!snap.exists()) {
+            setCloudUI('☁️ Tersinkron', 'Status: Terhubung (membuat dokumen baru).');
+            return;
+          }
+          const d = snap.data();
+          if (d && d.payload) {
+            try {
+              const parsed = JSON.parse(d.payload);
+              isRemoteUpdate = true;
+              if (window.__onCloudDataReceived) {
+                window.__onCloudDataReceived(parsed);
+              }
+              isRemoteUpdate = false;
+              setCloudUI('☁️ Tersinkron', 'Status: Terhubung & tersinkron real-time.');
+            } catch (e) {}
+          }
+        }, () => {
+          setCloudUI('⚠️ Gagal Sync', 'Status: Gagal membaca dari cloud.');
+        });
+      } catch (err) {
+        setCloudUI('⚠️ Error Cloud', 'Status: Konfigurasi Firebase belum valid / auth anonim belum aktif.');
+      }
+    };
   </script>
 </body>
 </html>

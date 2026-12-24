@@ -1726,6 +1726,10 @@
             <span class="section-label">1. Identitas Toko / Perusahaan &amp; Pembeli</span>
             <div class="receipt-editor-grid">
               <div class="form-group">
+                <label for="receiptInvoiceNo">No. Nota (Otomatis)</label>
+                <input type="text" id="receiptInvoiceNo" class="form-control" placeholder="INV/YYYYMM/001" value="" />
+              </div>
+              <div class="form-group">
                 <label for="receiptStoreName">Nama Toko / Perusahaan</label>
                 <input type="text" id="receiptStoreName" class="form-control" placeholder="Contoh: Percetakan Makmur Jaya" value="Percetakan &amp; Penerbitan A5" />
               </div>
@@ -1860,6 +1864,128 @@
           <button type="button" id="btnCancelCloudSync" class="btn btn-outline btn-sm">Batal</button>
           <button type="button" id="btnSaveCloudSync" class="btn btn-primary btn-sm">Simpan &amp; Sinkronkan</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW GAMBAR HALAMAN / COVER -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-header">
+        <strong id="modalTitle">Preview Halaman</strong>
+        <button type="button" id="btnCloseModal" class="btn btn-sm btn-outline">✕ Tutup</button>
+      </div>
+      <img id="modalImage" class="modal-img" alt="Preview" />
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH PRINTER -->
+  <div id="addPrinterModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:420px;">
+      <div class="modal-header">
+        <strong>➕ Tambah Printer Baru</strong>
+        <button type="button" id="btnCloseAddPrinterModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="newPrinterName">Nama Printer</label>
+        <input type="text" id="newPrinterName" class="form-control" placeholder="Contoh: Epson L3210" />
+      </div>
+      <div class="form-group">
+        <label for="newPrinterTankMl">Kapasitas Tangki per Warna (ml)</label>
+        <input type="number" id="newPrinterTankMl" class="form-control" min="10" step="10" value="70" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="btnCancelAddPrinter" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmAddPrinter" class="btn btn-primary btn-sm">Simpan Printer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CATAT KE SIKLUS TINTA -->
+  <div id="saveJobModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:440px;">
+      <div class="modal-header">
+        <strong>💾 Catat ke Siklus Tinta</strong>
+        <button type="button" id="btnCloseSaveJobModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div id="saveJobSummaryText" class="help-text" style="font-size:0.84rem; margin-bottom:10px; color:var(--text-main);"></div>
+      <div class="form-group">
+        <label for="jobTitleInput">Judul / Nama Pekerjaan</label>
+        <input type="text" id="jobTitleInput" class="form-control" placeholder="Contoh: Buku Panduan A5" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="btnCancelSaveJob" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmSaveJob" class="btn btn-primary btn-sm">Simpan Catatan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH KE KERANJANG NOTA -->
+  <div id="addToCartModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:440px;">
+      <div class="modal-header">
+        <strong>➕ Tambah ke Keranjang Nota</strong>
+        <button type="button" id="btnCloseAddToCartModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div id="addToCartSummaryText" class="help-text" style="font-size:0.84rem; margin-bottom:10px; color:var(--text-main);"></div>
+      <div class="form-group">
+        <label for="cartItemTitleInput">Judul Buku / Item</label>
+        <input type="text" id="cartItemTitleInput" class="form-control" placeholder="Contoh: Modul Bab 1" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="btnCancelAddToCart" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmAddToCart" class="btn btn-success btn-sm">Tambahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TUTUP SIKLUS & KALIBRASI -->
+  <div id="calibModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:440px;">
+      <div class="modal-header">
+        <strong>⚖️ Tutup Siklus &amp; Kalibrasi Tinta</strong>
+        <button type="button" id="btnCloseCalibModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="help-text" style="font-size:0.84rem; margin-bottom:10px; color:var(--text-main);">
+        Masukkan pemakaian tinta nyata (ml) berdasarkan refill untuk menyesuaikan faktor kalibrasi printer ini.
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="realUsedC">Cyan Nyata (ml)</label><input type="number" id="realUsedC" class="form-control" min="0" step="1" value="250" /></div>
+        <div class="form-group"><label for="realUsedM">Magenta Nyata (ml)</label><input type="number" id="realUsedM" class="form-control" min="0" step="1" value="250" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="realUsedY">Yellow Nyata (ml)</label><input type="number" id="realUsedY" class="form-control" min="0" step="1" value="250" /></div>
+        <div class="form-group"><label for="realUsedK">Black Nyata (ml)</label><input type="number" id="realUsedK" class="form-control" min="0" step="1" value="250" /></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="btnCancelCalib" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmCalib" class="btn btn-primary btn-sm">Terapkan Kalibrasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SIKLUS / REFILL BARU -->
+  <div id="newCycleModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:left; max-width:440px;">
+      <div class="modal-header">
+        <strong>➕ Siklus / Refill Baru</strong>
+        <button type="button" id="btnCloseNewCycleModal" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="newCycleName">Nama Siklus</label>
+        <input type="text" id="newCycleName" class="form-control" placeholder="Contoh: Siklus #2 (Refill)" />
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="newCycleCapC">Kapasitas C (ml)</label><input type="number" id="newCycleCapC" class="form-control" min="1" step="1" value="250" /></div>
+        <div class="form-group"><label for="newCycleCapM">Kapasitas M (ml)</label><input type="number" id="newCycleCapM" class="form-control" min="1" step="1" value="250" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="newCycleCapY">Kapasitas Y (ml)</label><input type="number" id="newCycleCapY" class="form-control" min="1" step="1" value="250" /></div>
+        <div class="form-group"><label for="newCycleCapK">Kapasitas K (ml)</label><input type="number" id="newCycleCapK" class="form-control" min="1" step="1" value="250" /></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="btnCancelNewCycle" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmNewCycle" class="btn btn-primary btn-sm">Mulai Siklus</button>
       </div>
     </div>
   </div>
@@ -3407,9 +3533,14 @@
 
       const isMobile = sizeMode === 'mobile';
       const extraPerBookRows = Math.max(0, perBookRows.length - 1);
+      const extraNotesH = (notes ? Math.ceil(notes.length / (isMobile ? 42 : 70)) * 22 + 24 : 0)
+        + (bankAccount ? Math.ceil(bankAccount.length / (isMobile ? 38 : 65)) * 22 + 32 : 0);
       const canvas = document.createElement('canvas');
       canvas.width = isMobile ? 640 : 900;
-      canvas.height = Math.max(isMobile ? 1280 : 1140, (isMobile ? 880 : 810) + items.length * (isMobile ? 54 : 42) + extraPerBookRows * 30);
+      canvas.height = Math.max(
+        isMobile ? 1280 : 1140,
+        (isMobile ? 900 : 830) + items.length * (isMobile ? 56 : 42) + extraPerBookRows * 32 + extraNotesH
+      );
       const ctx = canvas.getContext('2d');
 
       const pad = isMobile ? 24 : 40;
@@ -3965,6 +4096,7 @@
         const t = computeTotals();
         if (t.pageCount === 0) return;
         const ap = getActivePrinter();
+        if (!ap) return showAlert('Tidak ada printer aktif. Silakan tambah printer terlebih dahulu.');
         const sumEl = document.getElementById('saveJobSummaryText');
         if (sumEl) {
           sumEl.textContent = `Printer: ${ap.name} • ${t.params.copies} buku (${t.pageCount} hal) • Estimasi potong stok: C ${formatDecimal(t.mlCOrder, 2)} ml, M ${formatDecimal(t.mlMOrder, 2)} ml, Y ${formatDecimal(t.mlYOrder, 2)} ml, K ${formatDecimal(t.mlKOrder, 2)} ml.`;
@@ -3976,6 +4108,7 @@
       document.getElementById('btnConfirmSaveJob')?.addEventListener('click', () => {
         const t = computeTotals();
         const ap = getActivePrinter();
+        if (!ap) return showAlert('Tidak ada printer aktif.');
         const title = (document.getElementById('jobTitleInput')?.value || `Cetak ${t.pageCount} hal`).trim();
         ap.jobs.push({
           id: 'job-' + Date.now(),
@@ -4042,6 +4175,7 @@
       const calibModal = document.getElementById('calibModal');
       document.getElementById('btnCloseCycleCalib')?.addEventListener('click', () => {
         const ap = getActivePrinter();
+        if (!ap) return showAlert('Tidak ada printer aktif.');
         document.getElementById('realUsedC').value = ap.activeCycle.cap.c;
         document.getElementById('realUsedM').value = ap.activeCycle.cap.m;
         document.getElementById('realUsedY').value = ap.activeCycle.cap.y;
@@ -4052,6 +4186,7 @@
       document.getElementById('btnCancelCalib')?.addEventListener('click', () => calibModal?.classList.remove('show'));
       document.getElementById('btnConfirmCalib')?.addEventListener('click', () => {
         const ap = getActivePrinter();
+        if (!ap) return showAlert('Tidak ada printer aktif.');
         let estC = 0, estM = 0, estY = 0, estK = 0;
         ap.jobs.forEach(j => { estC += j.ml.c; estM += j.ml.m; estY += j.ml.y; estK += j.ml.k; });
         const real = {
@@ -4095,6 +4230,7 @@
       document.getElementById('btnCancelNewCycle')?.addEventListener('click', () => newCycleModal?.classList.remove('show'));
       document.getElementById('btnConfirmNewCycle')?.addEventListener('click', () => {
         const ap = getActivePrinter();
+        if (!ap) return showAlert('Tidak ada printer aktif.');
         ap.activeCycle = {
           id: 'cyc-' + Date.now(),
           name: (document.getElementById('newCycleName')?.value || `Siklus Baru`).trim(),
@@ -4282,9 +4418,10 @@
       document.getElementById('receiptModal')?.addEventListener('click', (e) => {
         if (e.target.id === 'receiptModal') closeReceiptModal();
       });
-
-      window.addEventListener('resize', () => {
-        renderChart();
+      ['addPrinterModal', 'saveJobModal', 'addToCartModal', 'calibModal', 'newCycleModal', 'cloudSyncModal'].forEach(mid => {
+        document.getElementById(mid)?.addEventListener('click', (e) => {
+          if (e.target.id === mid) e.target.classList.remove('show');
+        });
       });
 
       // Modal Cloud Sync Firebase
